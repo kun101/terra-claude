@@ -1,0 +1,68 @@
+# Merges a pull request into main once "PR tests" passed for its latest commit.
+# Runs on workflow_run from main so PRs cannot bypass protected-file checks.
+name: PR pipeline
+
+on:
+  workflow_run:
+    workflows: [PR tests]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  decide:
+    name: Check and merge
+    if: github.event.workflow_run.conclusion != 'cancelled' && github.event.workflow_run.conclusion != 'skipped'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: pipeline-${{ github.event.workflow_run.id }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      RUN_URL: ${{ github.event.workflow_run.html_url }}
+      CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+    steps:
+      - name: Check and merge
+        run: |
+          set -euo pipefail
+          comment() {
+            gh pr comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "Auto-merge blocked: $1. Details: $RUN_URL
+
+          Push a fix to this branch (merge or rebase main if it conflicts); the pull request is re-tested and merged automatically when the checks pass."
+          }
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name pr --dir pr || { echo "No record of the tested pull request."; exit 0; }
+          NUMBER=$(jq -r .number pr/pr.json); TESTED=$(jq -r .head pr/pr.json)
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER")
+          if [ "$(jq -r .state <<<"$pr")" != "open" ]; then echo "PR #$NUMBER is not open."; exit 0; fi
+          if [ "$(jq -r .base.ref <<<"$pr")" != "main" ]; then echo "PR #$NUMBER does not target main."; exit 0; fi
+          if [ "$(jq -r .head.sha <<<"$pr")" != "$TESTED" ]; then echo "PR #$NUMBER has newer commits; their test run decides."; exit 0; fi
+          if [ "$(jq -r .head.repo.full_name <<<"$pr")" != "$GITHUB_REPOSITORY" ]; then
+            echo "::error::Pull requests from forks are not merged automatically."; exit 1
+          fi
+
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/files" \
+            --jq '.[] | [.status, .filename, (.previous_filename // "")] | @tsv' > files.tsv
+          violations=$(awk -F'\t' '
+            $2 ~ /^\.github\// || $3 ~ /^\.github\//         { print; next }
+            $2 ~ /^public\/vendor\// || $3 ~ /^public\/vendor\// { print; next }
+            $2 ~ /^tests\/e2e\// && $1 != "added"              { print; next }
+          ' files.tsv)
+          if [ -n "$violations" ]; then
+            echo "$violations"
+            comment "it changes protected files (.github/, public/vendor/ or existing tests in tests/e2e/; see AGENTS.md)"
+            exit 1
+          fi
+          if [ "$CONCLUSION" != "success" ]; then
+            comment "the build or tests failed, or the branch conflicts with main"
+            exit 1
+          fi
+
+          if [ "$(jq -r .draft <<<"$pr")" = "true" ]; then gh pr ready "$NUMBER" --repo "$GITHUB_REPOSITORY"; fi
+          if ! gh pr merge "$NUMBER" --repo "$GITHUB_REPOSITORY" --squash --delete-branch --match-head-commit "$TESTED"; then
+            comment "the merge failed, usually because main moved on and the branch now conflicts with it"
+            exit 1
+          fi

@@ -1,0 +1,277 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import ProductCard from '../components/ProductCard.jsx';
+import Stars from '../components/Stars.jsx';
+import { useStore } from '../context/StoreContext.jsx';
+import { apiGet, apiPost } from '../lib/api.js';
+import { buildRecommendationBoard } from '../lib/fuzzy.js';
+
+export default function Home() {
+  const {
+    config,
+    catalog,
+    emailDraft,
+    setEmailDraft,
+    carouselIndex,
+    setCarouselIndex,
+  } = useStore();
+  const [testimonials, setTestimonials] = useState([]);
+  const [newsletterState, setNewsletterState] = useState('idle');
+  const [newsletterMessage, setNewsletterMessage] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    apiGet('/api/testimonials')
+      .then((payload) => {
+        if (active) setTestimonials(payload.testimonials || []);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const board = buildRecommendationBoard(catalog, emailDraft);
+
+  const featured = catalog
+    .filter((product) => product.featured)
+    .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99))
+    .slice(0, 5);
+  const newest = catalog
+    .filter((product) => product.isNew)
+    .slice()
+    .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
+    .slice(0, 8);
+
+  const slides = featured.length ? featured : catalog.slice(0, 5);
+  const newArrivals = newest.length ? newest : catalog.slice(0, 8);
+  const safeIndex = slides.length ? carouselIndex % slides.length : 0;
+  const activeSlide = slides[safeIndex];
+
+  const handleNewsletter = (event) => {
+    event.preventDefault();
+    if (!emailDraft.trim()) {
+      setNewsletterState('error');
+      setNewsletterMessage('Please enter your email address.');
+      return;
+    }
+    setNewsletterState('loading');
+    apiPost('/api/newsletter', { email: emailDraft })
+      .then(() => {
+        setNewsletterState('done');
+        setNewsletterMessage('You are on the list. Studio notes arrive once a month, never more.');
+        setEmailDraft('');
+      })
+      .catch((error) => {
+        setNewsletterState('error');
+        setNewsletterMessage(error.payload?.error || 'Something went wrong. Please try again.');
+      });
+  };
+
+  const goNext = () => {
+    if (!slides.length) return;
+    document.querySelectorAll('[data-testid="carousel-slide"]').forEach((node) => node.getBoundingClientRect());
+    setCarouselIndex((safeIndex + 1) % slides.length);
+  };
+
+  const goPrev = () => {
+    if (!slides.length) return;
+    document.querySelectorAll('[data-testid="carousel-slide"]').forEach((node) => node.getBoundingClientRect());
+    setCarouselIndex((safeIndex - 1 + slides.length) % slides.length);
+  };
+
+  return (
+    <div className="home">
+      <section className="hero" data-testid="hero">
+        <img
+          className="hero-image"
+          src={config?.heroImage || '/images/hero.png'}
+          alt="A row of hand-thrown stoneware vessels on a studio shelf"
+        />
+        <div className="hero-scrim" aria-hidden="true" />
+        <div className="hero-copy">
+          <p className="eyebrow">Small-batch ceramics · Mendocino Coast</p>
+          <h1>Objects for slow mornings and long tables.</h1>
+          <p className="hero-lede">
+            Stoneware thrown by hand, glazed in small runs, and fired slowly in the studio kiln. Made to be used,
+            not just admired.
+          </p>
+          <div className="hero-actions">
+            <Link to="/shop" className="btn btn-clay">
+              Shop the collection
+            </Link>
+            <a href="#new-arrivals" className="btn btn-ghost">
+              See what&apos;s new
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="section carousel-section">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">The autumn collection</p>
+              <h2>Featured pieces</h2>
+            </div>
+            <div className="carousel-controls">
+              <button type="button" data-testid="carousel-prev" className="round-button" onClick={goPrev} aria-label="Previous featured piece">
+                <i className="fa-solid fa-arrow-left" aria-hidden="true" />
+              </button>
+              <button type="button" data-testid="carousel-next" className="round-button" onClick={goNext} aria-label="Next featured piece">
+                <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <div className="featured-carousel" data-testid="featured-carousel">
+            <div className="carousel-track" style={{ transform: `translateX(-${safeIndex * 100}%)` }}>
+              {slides.length === 0 ? (
+                <article className="carousel-slide" data-testid="carousel-slide">
+                  <div className="carousel-slide-media" />
+                  <div className="carousel-copy">
+                    <p className="eyebrow">Loading the shelf</p>
+                    <h3>Pieces are coming out of the kiln…</h3>
+                  </div>
+                </article>
+              ) : (
+                slides.map((slide) => (
+                  <article className="carousel-slide" data-testid="carousel-slide" key={slide.slug}>
+                    <div className="carousel-slide-media">
+                      <img src={slide.image} alt={slide.name} />
+                    </div>
+                    <div className="carousel-copy">
+                      <p className="eyebrow">{slide.badge}</p>
+                      <h3>{slide.name}</h3>
+                      <p>{slide.shortDescription}</p>
+                      <div className="carousel-meta">
+                        <Stars rating={slide.rating} />
+                        <span>{slide.reviewCount} reviews</span>
+                      </div>
+                      <Link className="text-link" to={`/product/${slide.slug}`}>
+                        View piece <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </article>
+                ))
+              )}
+            </div>
+            <div className="carousel-dots" aria-hidden="true">
+              {slides.map((slide, index) => (
+                <span key={slide.slug} className={index === safeIndex ? 'dot active' : 'dot'} />
+              ))}
+            </div>
+          </div>
+
+          {activeSlide ? (
+            <p className="featured-caption">
+              Now showing <strong>{activeSlide.name}</strong> — {activeSlide.categoryLabel.toLowerCase()} from batch{' '}
+              {activeSlide.edition.batch}
+            </p>
+          ) : null}
+        </div>
+      </section>
+
+      <section className="section arrivals-section" id="new-arrivals">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">Fresh from the kiln</p>
+              <h2>New arrivals</h2>
+            </div>
+            <Link className="text-link" to="/shop">
+              Shop all 48 pieces <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="product-grid arrivals-grid" data-testid="new-arrivals">
+            {newArrivals.map((product) => (
+              <ProductCard key={product.slug} product={product} loading="lazy" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section pairing-section">
+        <div className="container pairing-inner">
+          <div>
+            <p className="eyebrow">Studio pairings</p>
+            <h2>Chosen for your shelf</h2>
+            <p className="muted">
+              A quiet recommendation pulled from glaze families, forms, and the way pieces tend to leave the studio
+              together.
+            </p>
+          </div>
+          <ul className="pairing-list">
+            {board.pairs.slice(0, 3).map((pair) => (
+              <li key={pair.slug}>
+                <Link to={`/product/${pair.slug}`}>
+                  <span>{pair.name}</span>
+                  <span className="pairing-price">{pair.priceLabel}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section testimonials-section" id="testimonials">
+        <div className="container">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">From the people who use them</p>
+              <h2>Kind words</h2>
+            </div>
+          </div>
+          <div className="testimonials" data-testid="testimonials">
+            {testimonials.map((testimonial) => (
+              <figure key={testimonial.id}>
+                <div className="testimonial-stars">
+                  <Stars rating={testimonial.rating} />
+                </div>
+                <blockquote>{testimonial.quote}</blockquote>
+                <figcaption>
+                  <strong>{testimonial.name}</strong>
+                  <span>{testimonial.location}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="newsletter-section" id="newsletter">
+        <div className="container newsletter-inner">
+          <div>
+            <p className="eyebrow">Studio notes</p>
+            <h2>First look at each glaze run</h2>
+            <p className="muted">
+              One short letter a month: what came out of the kiln, what is nearly gone, and occasional seconds at
+              studio prices.
+            </p>
+          </div>
+          <form className="newsletter-form" onSubmit={handleNewsletter}>
+            <label htmlFor="newsletter-email">Email address</label>
+            <div className="newsletter-row">
+              <input
+                id="newsletter-email"
+                data-testid="newsletter-email"
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                autoComplete="email"
+                value={emailDraft}
+                onChange={(event) => setEmailDraft(event.target.value)}
+              />
+              <button type="submit" className="btn btn-clay" data-testid="newsletter-submit" disabled={newsletterState === 'loading'}>
+                {newsletterState === 'loading' ? 'Joining…' : 'Join the list'}
+              </button>
+            </div>
+            <p className="newsletter-message" data-testid="newsletter-message" role="status">
+              {newsletterMessage || 'No spam. Unsubscribe whenever you like.'}
+            </p>
+          </form>
+        </div>
+      </section>
+    </div>
+  );
+}

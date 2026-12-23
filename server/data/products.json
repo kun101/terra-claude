@@ -1,0 +1,3362 @@
+[
+  {
+    "slug": "terracotta-vessel",
+    "name": "Terracotta Vessel",
+    "category": "vases",
+    "categoryLabel": "Vases",
+    "price": 117,
+    "compareAtPrice": null,
+    "rating": 4.7,
+    "ratingCount": 60,
+    "reviewCount": 60,
+    "shortDescription": "A generous belly, a narrow neck, and a rim that catches the light. Thrown on the wheel in small runs and finished by hand, so no two are quite alike.",
+    "description": "A generous belly, a narrow neck, and a rim that catches the light. Thrown on the wheel in small runs and finished by hand, so no two are quite alike.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses black mountain clay with a moss crawl and a unglazed exterior finish in our terracotta colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nHand wash with warm water and a soft sponge. Avoid sudden temperature changes.",
+    "tags": [
+      "vases",
+      "wheel-thrown",
+      "stoneware",
+      "glaze",
+      "interior",
+      "gift",
+      "small-batch",
+      "moss-crawl",
+      "black-mountain-clay"
+    ],
+    "colorway": "terracotta",
+    "materials": {
+      "clay": "black mountain clay",
+      "glaze": "moss crawl",
+      "finish": "unglazed exterior",
+      "colorway": "terracotta"
+    },
+    "attributes": {
+      "heightCm": 15,
+      "widthCm": 21.5,
+      "weightKg": 0.74,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 25,
+      "total": 100,
+      "sold": 64
+    },
+    "image": "/images/products/terracotta-vessel.png",
+    "badge": "Small batch",
+    "featured": true,
+    "featuredRank": 1,
+    "isPrimary": true,
+    "isNew": false,
+    "createdAt": "2026-03-08",
+    "sku": "TK-VA-001"
+  },
+  {
+    "slug": "ash-glaze-bottle-vase",
+    "name": "Ash Glaze Bottle Vase",
+    "category": "vases",
+    "categoryLabel": "Vases",
+    "price": 87,
+    "compareAtPrice": null,
+    "rating": 4.9,
+    "ratingCount": 50,
+    "reviewCount": 50,
+    "shortDescription": "Built for a single stem or a full armful of branches. The slightly uneven lip holds stems at a natural angle instead of forcing them upright.",
+    "description": "Built for a single stem or a full armful of branches. The slightly uneven lip holds stems at a natural angle instead of forcing them upright.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses speckled stoneware with a clear gloss and a unglazed exterior finish in our stone colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nDishwasher safe on a gentle cycle. Let it air dry to preserve the glaze.",
+    "tags": [
+      "vases",
+      "wheel-thrown",
+      "stoneware",
+      "glaze",
+      "interior",
+      "gift",
+      "small-batch",
+      "clear-gloss",
+      "speckled-stoneware"
+    ],
+    "colorway": "stone",
+    "materials": {
+      "clay": "speckled stoneware",
+      "glaze": "clear gloss",
+      "finish": "unglazed exterior",
+      "colorway": "stone"
+    },
+    "attributes": {
+      "heightCm": 34,
+      "widthCm": 23.3,
+      "weightKg": 0.9,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 19,
+      "total": 100,
+      "sold": 46
+    },
+    "image": "/images/products/ash-glaze-bottle-vase.png",
+    "badge": "Studio favorite",
+    "featured": true,
+    "featuredRank": 2,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-07-11",
+    "sku": "TK-VA-002"
+  },
+  {
+    "slug": "sandstone-bud-vase",
+    "name": "Sandstone Bud Vase",
+    "category": "vases",
+    "categoryLabel": "Vases",
+    "price": 151,
+    "compareAtPrice": 188,
+    "rating": 4.6,
+    "ratingCount": 52,
+    "reviewCount": 52,
+    "shortDescription": "A quiet form that lets the glaze do the talking. Fired slowly to a warm, matte finish with subtle variation across the surface.",
+    "description": "A quiet form that lets the glaze do the talking. Fired slowly to a warm, matte finish with subtle variation across the surface.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses grey stoneware with a sand wash and a unglazed exterior finish in our stone colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nWipe clean with a damp cloth. Not intended for oven use.",
+    "tags": [
+      "vases",
+      "wheel-thrown",
+      "stoneware",
+      "glaze",
+      "interior",
+      "gift",
+      "small-batch",
+      "sand-wash",
+      "grey-stoneware"
+    ],
+    "colorway": "stone",
+    "materials": {
+      "clay": "grey stoneware",
+      "glaze": "sand wash",
+      "finish": "unglazed exterior",
+      "colorway": "stone"
+    },
+    "attributes": {
+      "heightCm": 8.5,
+      "widthCm": 21.1,
+      "weightKg": 2.26,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 47,
+      "total": 90,
+      "sold": 54
+    },
+    "image": "/images/products/sandstone-bud-vase.png",
+    "badge": "Studio favorite",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-04-28",
+    "sku": "TK-VA-003"
+  },
+  {
+    "slug": "celadon-ridge-vase",
+    "name": "Celadon Ridge Vase",
+    "category": "vases",
+    "categoryLabel": "Vases",
+    "price": 159,
+    "compareAtPrice": null,
+    "rating": 4.7,
+    "ratingCount": 53,
+    "reviewCount": 53,
+    "shortDescription": "A tall, grounding silhouette for mantels and narrow shelves. The foot is weighted to keep tall stems stable.",
+    "description": "A tall, grounding silhouette for mantels and narrow shelves. The foot is weighted to keep tall stems stable.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses wild clay with a clear gloss and a glossy finish in our sage colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nRinse before first use. Food safe, microwave safe, and dishwasher safe.",
+    "tags": [
+      "vases",
+      "wheel-thrown",
+      "stoneware",
+      "glaze",
+      "interior",
+      "gift",
+      "small-batch",
+      "clear-gloss",
+      "wild-clay"
+    ],
+    "colorway": "sage",
+    "materials": {
+      "clay": "wild clay",
+      "glaze": "clear gloss",
+      "finish": "glossy",
+      "colorway": "sage"
+    },
+    "attributes": {
+      "heightCm": 26.1,
+      "widthCm": 13.5,
+      "weightKg": 2.62,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 38,
+      "total": 140,
+      "sold": 41
+    },
+    "image": "/images/products/celadon-ridge-vase.png",
+    "badge": "Small batch",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-01-26",
+    "sku": "TK-VA-004"
+  },
+  {
+    "slug": "chalk-slip-pitcher",
+    "name": "Chalk Slip Pitcher",
+    "category": "vases",
+    "categoryLabel": "Vases",
+    "price": 121,
+    "compareAtPrice": null,
+    "rating": 4.4,
+    "ratingCount": 52,
+    "reviewCount": 52,
+    "shortDescription": "A generous belly, a narrow neck, and a rim that catches the light. Thrown on the wheel in small runs and finished by hand, so no two are quite alike.",
+    "description": "A generous belly, a narrow neck, and a rim that catches the light. Thrown on the wheel in small runs and finished by hand, so no two are quite alike.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses speckled stoneware with a ochre slip and a textured finish in our cream colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nHand wash with warm water and a soft sponge. Avoid sudden temperature changes.",
+    "tags": [
+      "vases",
+      "wheel-thrown",
+      "stoneware",
+      "glaze",
+      "interior",
+      "gift",
+      "small-batch",
+      "ochre-slip",
+      "speckled-stoneware"
+    ],
+    "colorway": "cream",
+    "materials": {
+      "clay": "speckled stoneware",
+      "glaze": "ochre slip",
+      "finish": "textured",
+      "colorway": "cream"
+    },
+    "attributes": {
+      "heightCm": 13.9,
+      "widthCm": 18.7,
+      "weightKg": 0.75,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 25,
+      "total": 130,
+      "sold": 36
+    },
+    "image": "/images/products/chalk-slip-pitcher.png",
+    "badge": "One of a kind",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2026-08-25",
+    "sku": "TK-VA-005"
+  },
+  {
+    "slug": "ochre-double-handle-vase",
+    "name": "Ochre Double-Handle Vase",
+    "category": "vases",
+    "categoryLabel": "Vases",
+    "price": 87,
+    "compareAtPrice": null,
+    "rating": 4.7,
+    "ratingCount": 52,
+    "reviewCount": 52,
+    "shortDescription": "Built for a single stem or a full armful of branches. The slightly uneven lip holds stems at a natural angle instead of forcing them upright.",
+    "description": "Built for a single stem or a full armful of branches. The slightly uneven lip holds stems at a natural angle instead of forcing them upright.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses black mountain clay with a ochre slip and a unglazed exterior finish in our sand colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nDishwasher safe on a gentle cycle. Let it air dry to preserve the glaze.",
+    "tags": [
+      "vases",
+      "wheel-thrown",
+      "stoneware",
+      "glaze",
+      "interior",
+      "gift",
+      "small-batch",
+      "ochre-slip",
+      "black-mountain-clay"
+    ],
+    "colorway": "sand",
+    "materials": {
+      "clay": "black mountain clay",
+      "glaze": "ochre slip",
+      "finish": "unglazed exterior",
+      "colorway": "sand"
+    },
+    "attributes": {
+      "heightCm": 32.9,
+      "widthCm": 13.1,
+      "weightKg": 1.98,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 25,
+      "total": 150,
+      "sold": 113
+    },
+    "image": "/images/products/ochre-double-handle-vase.png",
+    "badge": "New glaze",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2026-05-27",
+    "sku": "TK-VA-006"
+  },
+  {
+    "slug": "smoke-fired-cylinder-vase",
+    "name": "Smoke Fired Cylinder Vase",
+    "category": "vases",
+    "categoryLabel": "Vases",
+    "price": 157,
+    "compareAtPrice": null,
+    "rating": 4.3,
+    "ratingCount": 50,
+    "reviewCount": 50,
+    "shortDescription": "A quiet form that lets the glaze do the talking. Fired slowly to a warm, matte finish with subtle variation across the surface.",
+    "description": "A quiet form that lets the glaze do the talking. Fired slowly to a warm, matte finish with subtle variation across the surface.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses wild clay with a ochre slip and a glossy finish in our charcoal colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nWipe clean with a damp cloth. Not intended for oven use.",
+    "tags": [
+      "vases",
+      "wheel-thrown",
+      "stoneware",
+      "glaze",
+      "interior",
+      "gift",
+      "small-batch",
+      "ochre-slip",
+      "wild-clay"
+    ],
+    "colorway": "charcoal",
+    "materials": {
+      "clay": "wild clay",
+      "glaze": "ochre slip",
+      "finish": "glossy",
+      "colorway": "charcoal"
+    },
+    "attributes": {
+      "heightCm": 12.6,
+      "widthCm": 20.1,
+      "weightKg": 2.21,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 23,
+      "total": 90,
+      "sold": 63
+    },
+    "image": "/images/products/smoke-fired-cylinder-vase.png",
+    "badge": "Made to order",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2025-12-03",
+    "sku": "TK-VA-007"
+  },
+  {
+    "slug": "oatmeal-faceted-vase",
+    "name": "Oatmeal Faceted Vase",
+    "category": "vases",
+    "categoryLabel": "Vases",
+    "price": 145,
+    "compareAtPrice": 174,
+    "rating": 4.6,
+    "ratingCount": 50,
+    "reviewCount": 50,
+    "shortDescription": "A tall, grounding silhouette for mantels and narrow shelves. The foot is weighted to keep tall stems stable.",
+    "description": "A tall, grounding silhouette for mantels and narrow shelves. The foot is weighted to keep tall stems stable.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses speckled stoneware with a sand wash and a matte finish in our oat colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nRinse before first use. Food safe, microwave safe, and dishwasher safe.",
+    "tags": [
+      "vases",
+      "wheel-thrown",
+      "stoneware",
+      "glaze",
+      "interior",
+      "gift",
+      "small-batch",
+      "sand-wash",
+      "speckled-stoneware"
+    ],
+    "colorway": "oat",
+    "materials": {
+      "clay": "speckled stoneware",
+      "glaze": "sand wash",
+      "finish": "matte",
+      "colorway": "oat"
+    },
+    "attributes": {
+      "heightCm": 11.8,
+      "widthCm": 17.7,
+      "weightKg": 2.57,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 18,
+      "total": 90,
+      "sold": 53
+    },
+    "image": "/images/products/oatmeal-faceted-vase.png",
+    "badge": "Made to order",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-04-22",
+    "sku": "TK-VA-008"
+  },
+  {
+    "slug": "rust-belt-moon-jar",
+    "name": "Rust Belt Moon Jar",
+    "category": "vases",
+    "categoryLabel": "Vases",
+    "price": 103,
+    "compareAtPrice": null,
+    "rating": 4.6,
+    "ratingCount": 54,
+    "reviewCount": 54,
+    "shortDescription": "A generous belly, a narrow neck, and a rim that catches the light. Thrown on the wheel in small runs and finished by hand, so no two are quite alike.",
+    "description": "A generous belly, a narrow neck, and a rim that catches the light. Thrown on the wheel in small runs and finished by hand, so no two are quite alike.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses terracotta with a satin celadon and a satin finish in our rust colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nHand wash with warm water and a soft sponge. Avoid sudden temperature changes.",
+    "tags": [
+      "vases",
+      "wheel-thrown",
+      "stoneware",
+      "glaze",
+      "interior",
+      "gift",
+      "small-batch",
+      "satin-celadon",
+      "terracotta"
+    ],
+    "colorway": "rust",
+    "materials": {
+      "clay": "terracotta",
+      "glaze": "satin celadon",
+      "finish": "satin",
+      "colorway": "rust"
+    },
+    "attributes": {
+      "heightCm": 8.4,
+      "widthCm": 19.5,
+      "weightKg": 1.72,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 18,
+      "total": 150,
+      "sold": 75
+    },
+    "image": "/images/products/rust-belt-moon-jar.png",
+    "badge": "Made to order",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2026-07-31",
+    "sku": "TK-VA-009"
+  },
+  {
+    "slug": "wild-clay-taper-vase",
+    "name": "Wild Clay Taper Vase",
+    "category": "vases",
+    "categoryLabel": "Vases",
+    "price": 163,
+    "compareAtPrice": 188,
+    "rating": 4.3,
+    "ratingCount": 55,
+    "reviewCount": 55,
+    "shortDescription": "Built for a single stem or a full armful of branches. The slightly uneven lip holds stems at a natural angle instead of forcing them upright.",
+    "description": "Built for a single stem or a full armful of branches. The slightly uneven lip holds stems at a natural angle instead of forcing them upright.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses speckled stoneware with a clear gloss and a satin finish in our terracotta colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nDishwasher safe on a gentle cycle. Let it air dry to preserve the glaze.",
+    "tags": [
+      "vases",
+      "wheel-thrown",
+      "stoneware",
+      "glaze",
+      "interior",
+      "gift",
+      "small-batch",
+      "clear-gloss",
+      "speckled-stoneware"
+    ],
+    "colorway": "terracotta",
+    "materials": {
+      "clay": "speckled stoneware",
+      "glaze": "clear gloss",
+      "finish": "satin",
+      "colorway": "terracotta"
+    },
+    "attributes": {
+      "heightCm": 19.4,
+      "widthCm": 24,
+      "weightKg": 0.68,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 37,
+      "total": 80,
+      "sold": 62
+    },
+    "image": "/images/products/wild-clay-taper-vase.png",
+    "badge": "Made to order",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-06-03",
+    "sku": "TK-VA-010"
+  },
+  {
+    "slug": "moss-drip-bud-vase",
+    "name": "Moss Drip Bud Vase",
+    "category": "vases",
+    "categoryLabel": "Vases",
+    "price": 151,
+    "compareAtPrice": null,
+    "rating": 4.7,
+    "ratingCount": 55,
+    "reviewCount": 55,
+    "shortDescription": "A quiet form that lets the glaze do the talking. Fired slowly to a warm, matte finish with subtle variation across the surface.",
+    "description": "A quiet form that lets the glaze do the talking. Fired slowly to a warm, matte finish with subtle variation across the surface.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses porcelain with a moss crawl and a matte finish in our sage colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nWipe clean with a damp cloth. Not intended for oven use.",
+    "tags": [
+      "vases",
+      "wheel-thrown",
+      "stoneware",
+      "glaze",
+      "interior",
+      "gift",
+      "small-batch",
+      "moss-crawl",
+      "porcelain"
+    ],
+    "colorway": "sage",
+    "materials": {
+      "clay": "porcelain",
+      "glaze": "moss crawl",
+      "finish": "matte",
+      "colorway": "sage"
+    },
+    "attributes": {
+      "heightCm": 9,
+      "widthCm": 7.5,
+      "weightKg": 2.33,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 42,
+      "total": 140,
+      "sold": 57
+    },
+    "image": "/images/products/moss-drip-bud-vase.png",
+    "badge": "New glaze",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2026-09-19",
+    "sku": "TK-VA-011"
+  },
+  {
+    "slug": "cinder-tall-vase",
+    "name": "Cinder Tall Vase",
+    "category": "vases",
+    "categoryLabel": "Vases",
+    "price": 129,
+    "compareAtPrice": null,
+    "rating": 4.7,
+    "ratingCount": 55,
+    "reviewCount": 55,
+    "shortDescription": "A tall, grounding silhouette for mantels and narrow shelves. The foot is weighted to keep tall stems stable.",
+    "description": "A tall, grounding silhouette for mantels and narrow shelves. The foot is weighted to keep tall stems stable.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses black mountain clay with a clear gloss and a matte finish in our charcoal colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nRinse before first use. Food safe, microwave safe, and dishwasher safe.",
+    "tags": [
+      "vases",
+      "wheel-thrown",
+      "stoneware",
+      "glaze",
+      "interior",
+      "gift",
+      "small-batch",
+      "clear-gloss",
+      "black-mountain-clay"
+    ],
+    "colorway": "charcoal",
+    "materials": {
+      "clay": "black mountain clay",
+      "glaze": "clear gloss",
+      "finish": "matte",
+      "colorway": "charcoal"
+    },
+    "attributes": {
+      "heightCm": 33.6,
+      "widthCm": 18.4,
+      "weightKg": 0.42,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 29,
+      "total": 90,
+      "sold": 54
+    },
+    "image": "/images/products/cinder-tall-vase.png",
+    "badge": "Studio favorite",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-06-23",
+    "sku": "TK-VA-012"
+  },
+  {
+    "slug": "speckled-breakfast-bowl",
+    "name": "Speckled Breakfast Bowl",
+    "category": "tableware",
+    "categoryLabel": "Tableware",
+    "price": 31,
+    "compareAtPrice": 44,
+    "rating": 4.4,
+    "ratingCount": 51,
+    "reviewCount": 51,
+    "shortDescription": "Made to be used every day, not saved for guests. The rim is shaped for comfort and the base is trimmed to sit flat on any table.",
+    "description": "Made to be used every day, not saved for guests. The rim is shaped for comfort and the base is trimmed to sit flat on any table.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses speckled stoneware with a sand wash and a satin finish in our stone colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nHand wash with warm water and a soft sponge. Avoid sudden temperature changes.",
+    "tags": [
+      "tableware",
+      "tableware",
+      "food-safe",
+      "dishwasher-safe",
+      "everyday",
+      "stackable",
+      "gift",
+      "sand-wash",
+      "speckled-stoneware"
+    ],
+    "colorway": "stone",
+    "materials": {
+      "clay": "speckled stoneware",
+      "glaze": "sand wash",
+      "finish": "satin",
+      "colorway": "stone"
+    },
+    "attributes": {
+      "heightCm": 28.1,
+      "widthCm": 13.5,
+      "weightKg": 0.37,
+      "capacityMl": 470,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 28,
+      "total": 130,
+      "sold": 72
+    },
+    "image": "/images/products/speckled-breakfast-bowl.png",
+    "badge": "New glaze",
+    "featured": true,
+    "featuredRank": 3,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2026-05-03",
+    "sku": "TK-TA-001"
+  },
+  {
+    "slug": "river-stone-plate",
+    "name": "River Stone Plate",
+    "category": "tableware",
+    "categoryLabel": "Tableware",
+    "price": 59,
+    "compareAtPrice": 67,
+    "rating": 4.7,
+    "ratingCount": 55,
+    "reviewCount": 55,
+    "shortDescription": "A solid, satisfying piece with a soft interior curve that makes food look good. Dishwasher and microwave safe.",
+    "description": "A solid, satisfying piece with a soft interior curve that makes food look good. Dishwasher and microwave safe.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses wild clay with a sand wash and a matte finish in our stone colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nDishwasher safe on a gentle cycle. Let it air dry to preserve the glaze.",
+    "tags": [
+      "tableware",
+      "tableware",
+      "food-safe",
+      "dishwasher-safe",
+      "everyday",
+      "stackable",
+      "gift",
+      "sand-wash",
+      "wild-clay"
+    ],
+    "colorway": "stone",
+    "materials": {
+      "clay": "wild clay",
+      "glaze": "sand wash",
+      "finish": "matte",
+      "colorway": "stone"
+    },
+    "attributes": {
+      "heightCm": 31.1,
+      "widthCm": 23.1,
+      "weightKg": 0.75,
+      "capacityMl": 230,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 43,
+      "total": 80,
+      "sold": 29
+    },
+    "image": "/images/products/river-stone-plate.png",
+    "badge": "New glaze",
+    "featured": true,
+    "featuredRank": 4,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2026-05-31",
+    "sku": "TK-TA-002"
+  },
+  {
+    "slug": "wheel-thrown-mug",
+    "name": "Wheel-Thrown Mug",
+    "category": "tableware",
+    "categoryLabel": "Tableware",
+    "price": 55,
+    "compareAtPrice": 67,
+    "rating": 4.7,
+    "ratingCount": 50,
+    "reviewCount": 50,
+    "shortDescription": "Glazed on the inside with an unglazed exterior that warms to the touch. The speckle comes from the clay itself, not a decal.",
+    "description": "Glazed on the inside with an unglazed exterior that warms to the touch. The speckle comes from the clay itself, not a decal.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses porcelain with a satin celadon and a glossy finish in our sage colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nWipe clean with a damp cloth. Not intended for oven use.",
+    "tags": [
+      "tableware",
+      "tableware",
+      "food-safe",
+      "dishwasher-safe",
+      "everyday",
+      "stackable",
+      "gift",
+      "satin-celadon",
+      "porcelain"
+    ],
+    "colorway": "sage",
+    "materials": {
+      "clay": "porcelain",
+      "glaze": "satin celadon",
+      "finish": "glossy",
+      "colorway": "sage"
+    },
+    "attributes": {
+      "heightCm": 17.8,
+      "widthCm": 24.8,
+      "weightKg": 1.46,
+      "capacityMl": 350,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 12,
+      "total": 110,
+      "sold": 27
+    },
+    "image": "/images/products/wheel-thrown-mug.png",
+    "badge": "New glaze",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2025-10-09",
+    "sku": "TK-TA-003"
+  },
+  {
+    "slug": "fig-and-ash-serving-platter",
+    "name": "Fig & Ash Serving Platter",
+    "category": "tableware",
+    "categoryLabel": "Tableware",
+    "price": 39,
+    "compareAtPrice": 56,
+    "rating": 4.5,
+    "ratingCount": 50,
+    "reviewCount": 50,
+    "shortDescription": "Stackable, durable, and quietly beautiful. Each piece is trimmed by hand, so expect tiny differences in height and weight.",
+    "description": "Stackable, durable, and quietly beautiful. Each piece is trimmed by hand, so expect tiny differences in height and weight.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses wild clay with a smoke glaze and a textured finish in our stone colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nRinse before first use. Food safe, microwave safe, and dishwasher safe.",
+    "tags": [
+      "tableware",
+      "tableware",
+      "food-safe",
+      "dishwasher-safe",
+      "everyday",
+      "stackable",
+      "gift",
+      "smoke-glaze",
+      "wild-clay"
+    ],
+    "colorway": "stone",
+    "materials": {
+      "clay": "wild clay",
+      "glaze": "smoke glaze",
+      "finish": "textured",
+      "colorway": "stone"
+    },
+    "attributes": {
+      "heightCm": 29.4,
+      "widthCm": 20,
+      "weightKg": 1.25,
+      "capacityMl": 210,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 36,
+      "total": 80,
+      "sold": 27
+    },
+    "image": "/images/products/fig-and-ash-serving-platter.png",
+    "badge": "New glaze",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-05-10",
+    "sku": "TK-TA-004"
+  },
+  {
+    "slug": "dune-cereal-bowl",
+    "name": "Dune Cereal Bowl",
+    "category": "tableware",
+    "categoryLabel": "Tableware",
+    "price": 61,
+    "compareAtPrice": null,
+    "rating": 4.8,
+    "ratingCount": 51,
+    "reviewCount": 51,
+    "shortDescription": "Made to be used every day, not saved for guests. The rim is shaped for comfort and the base is trimmed to sit flat on any table.",
+    "description": "Made to be used every day, not saved for guests. The rim is shaped for comfort and the base is trimmed to sit flat on any table.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses wild clay with a ochre slip and a textured finish in our sand colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nHand wash with warm water and a soft sponge. Avoid sudden temperature changes.",
+    "tags": [
+      "tableware",
+      "tableware",
+      "food-safe",
+      "dishwasher-safe",
+      "everyday",
+      "stackable",
+      "gift",
+      "ochre-slip",
+      "wild-clay"
+    ],
+    "colorway": "sand",
+    "materials": {
+      "clay": "wild clay",
+      "glaze": "ochre slip",
+      "finish": "textured",
+      "colorway": "sand"
+    },
+    "attributes": {
+      "heightCm": 16.6,
+      "widthCm": 23.2,
+      "weightKg": 0.65,
+      "capacityMl": 420,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 20,
+      "total": 140,
+      "sold": 62
+    },
+    "image": "/images/products/dune-cereal-bowl.png",
+    "badge": "New glaze",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-07-21",
+    "sku": "TK-TA-005"
+  },
+  {
+    "slug": "clay-cup-pair",
+    "name": "Clay Cup Pair",
+    "category": "tableware",
+    "categoryLabel": "Tableware",
+    "price": 55,
+    "compareAtPrice": null,
+    "rating": 4.3,
+    "ratingCount": 55,
+    "reviewCount": 55,
+    "shortDescription": "A solid, satisfying piece with a soft interior curve that makes food look good. Dishwasher and microwave safe.",
+    "description": "A solid, satisfying piece with a soft interior curve that makes food look good. Dishwasher and microwave safe.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses grey stoneware with a satin celadon and a matte finish in our terracotta colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nDishwasher safe on a gentle cycle. Let it air dry to preserve the glaze.",
+    "tags": [
+      "tableware",
+      "tableware",
+      "food-safe",
+      "dishwasher-safe",
+      "everyday",
+      "stackable",
+      "gift",
+      "satin-celadon",
+      "grey-stoneware"
+    ],
+    "colorway": "terracotta",
+    "materials": {
+      "clay": "grey stoneware",
+      "glaze": "satin celadon",
+      "finish": "matte",
+      "colorway": "terracotta"
+    },
+    "attributes": {
+      "heightCm": 9.5,
+      "widthCm": 9.4,
+      "weightKg": 0.56,
+      "capacityMl": 510,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 41,
+      "total": 120,
+      "sold": 40
+    },
+    "image": "/images/products/clay-cup-pair.png",
+    "badge": "Made to order",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-06-29",
+    "sku": "TK-TA-006"
+  },
+  {
+    "slug": "ridgeline-dinner-plate",
+    "name": "Ridgeline Dinner Plate",
+    "category": "tableware",
+    "categoryLabel": "Tableware",
+    "price": 63,
+    "compareAtPrice": 99,
+    "rating": 4.4,
+    "ratingCount": 54,
+    "reviewCount": 54,
+    "shortDescription": "Glazed on the inside with an unglazed exterior that warms to the touch. The speckle comes from the clay itself, not a decal.",
+    "description": "Glazed on the inside with an unglazed exterior that warms to the touch. The speckle comes from the clay itself, not a decal.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses black mountain clay with a clear gloss and a matte finish in our stone colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nWipe clean with a damp cloth. Not intended for oven use.",
+    "tags": [
+      "tableware",
+      "tableware",
+      "food-safe",
+      "dishwasher-safe",
+      "everyday",
+      "stackable",
+      "gift",
+      "clear-gloss",
+      "black-mountain-clay"
+    ],
+    "colorway": "stone",
+    "materials": {
+      "clay": "black mountain clay",
+      "glaze": "clear gloss",
+      "finish": "matte",
+      "colorway": "stone"
+    },
+    "attributes": {
+      "heightCm": 9.5,
+      "widthCm": 16.2,
+      "weightKg": 1.45,
+      "capacityMl": 260,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 22,
+      "total": 160,
+      "sold": 37
+    },
+    "image": "/images/products/ridgeline-dinner-plate.png",
+    "badge": "One of a kind",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-07-16",
+    "sku": "TK-TA-007"
+  },
+  {
+    "slug": "ember-side-plate",
+    "name": "Ember Side Plate",
+    "category": "tableware",
+    "categoryLabel": "Tableware",
+    "price": 55,
+    "compareAtPrice": null,
+    "rating": 4.5,
+    "ratingCount": 53,
+    "reviewCount": 53,
+    "shortDescription": "Stackable, durable, and quietly beautiful. Each piece is trimmed by hand, so expect tiny differences in height and weight.",
+    "description": "Stackable, durable, and quietly beautiful. Each piece is trimmed by hand, so expect tiny differences in height and weight.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses black mountain clay with a ochre slip and a unglazed exterior finish in our rust colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nRinse before first use. Food safe, microwave safe, and dishwasher safe.",
+    "tags": [
+      "tableware",
+      "tableware",
+      "food-safe",
+      "dishwasher-safe",
+      "everyday",
+      "stackable",
+      "gift",
+      "ochre-slip",
+      "black-mountain-clay"
+    ],
+    "colorway": "rust",
+    "materials": {
+      "clay": "black mountain clay",
+      "glaze": "ochre slip",
+      "finish": "unglazed exterior",
+      "colorway": "rust"
+    },
+    "attributes": {
+      "heightCm": 19.1,
+      "widthCm": 7.8,
+      "weightKg": 2.13,
+      "capacityMl": 200,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 22,
+      "total": 140,
+      "sold": 30
+    },
+    "image": "/images/products/ember-side-plate.png",
+    "badge": "Last of batch",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2026-05-31",
+    "sku": "TK-TA-008"
+  },
+  {
+    "slug": "hearth-mug",
+    "name": "Hearth Mug",
+    "category": "tableware",
+    "categoryLabel": "Tableware",
+    "price": 51,
+    "compareAtPrice": null,
+    "rating": 4.6,
+    "ratingCount": 53,
+    "reviewCount": 53,
+    "shortDescription": "Made to be used every day, not saved for guests. The rim is shaped for comfort and the base is trimmed to sit flat on any table.",
+    "description": "Made to be used every day, not saved for guests. The rim is shaped for comfort and the base is trimmed to sit flat on any table.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses grey stoneware with a moss crawl and a matte finish in our terracotta colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nHand wash with warm water and a soft sponge. Avoid sudden temperature changes.",
+    "tags": [
+      "tableware",
+      "tableware",
+      "food-safe",
+      "dishwasher-safe",
+      "everyday",
+      "stackable",
+      "gift",
+      "moss-crawl",
+      "grey-stoneware"
+    ],
+    "colorway": "terracotta",
+    "materials": {
+      "clay": "grey stoneware",
+      "glaze": "moss crawl",
+      "finish": "matte",
+      "colorway": "terracotta"
+    },
+    "attributes": {
+      "heightCm": 30.6,
+      "widthCm": 23.8,
+      "weightKg": 1.4,
+      "capacityMl": 490,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 35,
+      "total": 140,
+      "sold": 97
+    },
+    "image": "/images/products/hearth-mug.png",
+    "badge": "Last of batch",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-07-02",
+    "sku": "TK-TA-009"
+  },
+  {
+    "slug": "slate-pour-over-set",
+    "name": "Slate Pour-Over Set",
+    "category": "tableware",
+    "categoryLabel": "Tableware",
+    "price": 67,
+    "compareAtPrice": null,
+    "rating": 4.6,
+    "ratingCount": 50,
+    "reviewCount": 50,
+    "shortDescription": "A solid, satisfying piece with a soft interior curve that makes food look good. Dishwasher and microwave safe.",
+    "description": "A solid, satisfying piece with a soft interior curve that makes food look good. Dishwasher and microwave safe.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses speckled stoneware with a chalk matte and a glossy finish in our stone colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nDishwasher safe on a gentle cycle. Let it air dry to preserve the glaze.",
+    "tags": [
+      "tableware",
+      "tableware",
+      "food-safe",
+      "dishwasher-safe",
+      "everyday",
+      "stackable",
+      "gift",
+      "chalk-matte",
+      "speckled-stoneware"
+    ],
+    "colorway": "stone",
+    "materials": {
+      "clay": "speckled stoneware",
+      "glaze": "chalk matte",
+      "finish": "glossy",
+      "colorway": "stone"
+    },
+    "attributes": {
+      "heightCm": 20.5,
+      "widthCm": 12.7,
+      "weightKg": 1.92,
+      "capacityMl": 370,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 36,
+      "total": 160,
+      "sold": 57
+    },
+    "image": "/images/products/slate-pour-over-set.png",
+    "badge": "One of a kind",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-04-21",
+    "sku": "TK-TA-010"
+  },
+  {
+    "slug": "garden-salad-bowl",
+    "name": "Garden Salad Bowl",
+    "category": "tableware",
+    "categoryLabel": "Tableware",
+    "price": 31,
+    "compareAtPrice": null,
+    "rating": 4.3,
+    "ratingCount": 55,
+    "reviewCount": 55,
+    "shortDescription": "Glazed on the inside with an unglazed exterior that warms to the touch. The speckle comes from the clay itself, not a decal.",
+    "description": "Glazed on the inside with an unglazed exterior that warms to the touch. The speckle comes from the clay itself, not a decal.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses grey stoneware with a clear gloss and a satin finish in our sage colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nWipe clean with a damp cloth. Not intended for oven use.",
+    "tags": [
+      "tableware",
+      "tableware",
+      "food-safe",
+      "dishwasher-safe",
+      "everyday",
+      "stackable",
+      "gift",
+      "clear-gloss",
+      "grey-stoneware"
+    ],
+    "colorway": "sage",
+    "materials": {
+      "clay": "grey stoneware",
+      "glaze": "clear gloss",
+      "finish": "satin",
+      "colorway": "sage"
+    },
+    "attributes": {
+      "heightCm": 20.2,
+      "widthCm": 24.2,
+      "weightKg": 1.37,
+      "capacityMl": 480,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 20,
+      "total": 140,
+      "sold": 73
+    },
+    "image": "/images/products/garden-salad-bowl.png",
+    "badge": "One of a kind",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2025-12-17",
+    "sku": "TK-TA-011"
+  },
+  {
+    "slug": "cove-espresso-cup",
+    "name": "Cove Espresso Cup",
+    "category": "tableware",
+    "categoryLabel": "Tableware",
+    "price": 51,
+    "compareAtPrice": 63,
+    "rating": 4.4,
+    "ratingCount": 51,
+    "reviewCount": 51,
+    "shortDescription": "Stackable, durable, and quietly beautiful. Each piece is trimmed by hand, so expect tiny differences in height and weight.",
+    "description": "Stackable, durable, and quietly beautiful. Each piece is trimmed by hand, so expect tiny differences in height and weight.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses grey stoneware with a ash glaze and a textured finish in our terracotta colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nRinse before first use. Food safe, microwave safe, and dishwasher safe.",
+    "tags": [
+      "tableware",
+      "tableware",
+      "food-safe",
+      "dishwasher-safe",
+      "everyday",
+      "stackable",
+      "gift",
+      "ash-glaze",
+      "grey-stoneware"
+    ],
+    "colorway": "terracotta",
+    "materials": {
+      "clay": "grey stoneware",
+      "glaze": "ash glaze",
+      "finish": "textured",
+      "colorway": "terracotta"
+    },
+    "attributes": {
+      "heightCm": 20.9,
+      "widthCm": 12.1,
+      "weightKg": 2.6,
+      "capacityMl": 190,
+      "foodSafe": true,
+      "dishwasherSafe": true,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 26,
+      "total": 160,
+      "sold": 87
+    },
+    "image": "/images/products/cove-espresso-cup.png",
+    "badge": "Studio favorite",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2025-10-29",
+    "sku": "TK-TA-012"
+  },
+  {
+    "slug": "pebble-planter",
+    "name": "Pebble Planter",
+    "category": "planters",
+    "categoryLabel": "Planters",
+    "price": 55,
+    "compareAtPrice": 76,
+    "rating": 4.7,
+    "ratingCount": 50,
+    "reviewCount": 50,
+    "shortDescription": "A breathable stoneware planter with a generous drainage hole and a matching saucer. Designed for herbs, ferns, and forgiving houseplants.",
+    "description": "A breathable stoneware planter with a generous drainage hole and a matching saucer. Designed for herbs, ferns, and forgiving houseplants.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses porcelain with a sand wash and a satin finish in our stone colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nHand wash with warm water and a soft sponge. Avoid sudden temperature changes.",
+    "tags": [
+      "planters",
+      "planter",
+      "drainage",
+      "indoor",
+      "botanical",
+      "stoneware",
+      "windowsill",
+      "sand-wash",
+      "porcelain"
+    ],
+    "colorway": "stone",
+    "materials": {
+      "clay": "porcelain",
+      "glaze": "sand wash",
+      "finish": "satin",
+      "colorway": "stone"
+    },
+    "attributes": {
+      "heightCm": 19.1,
+      "widthCm": 22.1,
+      "weightKg": 1.62,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": false,
+      "drainage": true
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 38,
+      "total": 110,
+      "sold": 73
+    },
+    "image": "/images/products/pebble-planter.png",
+    "badge": "Small batch",
+    "featured": true,
+    "featuredRank": 5,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2026-07-05",
+    "sku": "TK-PL-001"
+  },
+  {
+    "slug": "terra-cylinder-planter",
+    "name": "Terra Cylinder Planter",
+    "category": "planters",
+    "categoryLabel": "Planters",
+    "price": 81,
+    "compareAtPrice": null,
+    "rating": 4.7,
+    "ratingCount": 55,
+    "reviewCount": 55,
+    "shortDescription": "Cylindrical, grounded, and heavy enough to stay put. The unglazed exterior develops a soft patina with watering.",
+    "description": "Cylindrical, grounded, and heavy enough to stay put. The unglazed exterior develops a soft patina with watering.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses wild clay with a smoke glaze and a satin finish in our terracotta colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nDishwasher safe on a gentle cycle. Let it air dry to preserve the glaze.",
+    "tags": [
+      "planters",
+      "planter",
+      "drainage",
+      "indoor",
+      "botanical",
+      "stoneware",
+      "windowsill",
+      "smoke-glaze",
+      "wild-clay"
+    ],
+    "colorway": "terracotta",
+    "materials": {
+      "clay": "wild clay",
+      "glaze": "smoke glaze",
+      "finish": "satin",
+      "colorway": "terracotta"
+    },
+    "attributes": {
+      "heightCm": 19.5,
+      "widthCm": 20.1,
+      "weightKg": 0.79,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": false,
+      "drainage": true
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 20,
+      "total": 110,
+      "sold": 29
+    },
+    "image": "/images/products/terra-cylinder-planter.png",
+    "badge": "Last of batch",
+    "featured": true,
+    "featuredRank": 6,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-10-20",
+    "sku": "TK-PL-002"
+  },
+  {
+    "slug": "sand-dune-pot",
+    "name": "Sand Dune Pot",
+    "category": "planters",
+    "categoryLabel": "Planters",
+    "price": 85,
+    "compareAtPrice": 119,
+    "rating": 4.7,
+    "ratingCount": 51,
+    "reviewCount": 51,
+    "shortDescription": "A wide, shallow form that suits succulents and shallow-rooted ferns. Fired high so it can handle a sunny windowsill.",
+    "description": "A wide, shallow form that suits succulents and shallow-rooted ferns. Fired high so it can handle a sunny windowsill.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses black mountain clay with a clear gloss and a textured finish in our sand colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nWipe clean with a damp cloth. Not intended for oven use.",
+    "tags": [
+      "planters",
+      "planter",
+      "drainage",
+      "indoor",
+      "botanical",
+      "stoneware",
+      "windowsill",
+      "clear-gloss",
+      "black-mountain-clay"
+    ],
+    "colorway": "sand",
+    "materials": {
+      "clay": "black mountain clay",
+      "glaze": "clear gloss",
+      "finish": "textured",
+      "colorway": "sand"
+    },
+    "attributes": {
+      "heightCm": 25.8,
+      "widthCm": 8.4,
+      "weightKg": 2.25,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": false,
+      "drainage": true
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 34,
+      "total": 120,
+      "sold": 74
+    },
+    "image": "/images/products/sand-dune-pot.png",
+    "badge": "Small batch",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-05-24",
+    "sku": "TK-PL-003"
+  },
+  {
+    "slug": "mossy-footed-planter",
+    "name": "Mossy Footed Planter",
+    "category": "planters",
+    "categoryLabel": "Planters",
+    "price": 83,
+    "compareAtPrice": null,
+    "rating": 4.9,
+    "ratingCount": 54,
+    "reviewCount": 54,
+    "shortDescription": "A footed planter that lifts plants off the surface and lets air move underneath. Includes a hidden drainage tray.",
+    "description": "A footed planter that lifts plants off the surface and lets air move underneath. Includes a hidden drainage tray.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses grey stoneware with a satin celadon and a satin finish in our sage colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nRinse before first use. Food safe, microwave safe, and dishwasher safe.",
+    "tags": [
+      "planters",
+      "planter",
+      "drainage",
+      "indoor",
+      "botanical",
+      "stoneware",
+      "windowsill",
+      "satin-celadon",
+      "grey-stoneware"
+    ],
+    "colorway": "sage",
+    "materials": {
+      "clay": "grey stoneware",
+      "glaze": "satin celadon",
+      "finish": "satin",
+      "colorway": "sage"
+    },
+    "attributes": {
+      "heightCm": 17.8,
+      "widthCm": 24.5,
+      "weightKg": 1.88,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": false,
+      "drainage": true
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 31,
+      "total": 100,
+      "sold": 68
+    },
+    "image": "/images/products/mossy-footed-planter.png",
+    "badge": "Studio favorite",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-04-10",
+    "sku": "TK-PL-004"
+  },
+  {
+    "slug": "ochre-hanging-planter",
+    "name": "Ochre Hanging Planter",
+    "category": "planters",
+    "categoryLabel": "Planters",
+    "price": 97,
+    "compareAtPrice": null,
+    "rating": 4.5,
+    "ratingCount": 52,
+    "reviewCount": 52,
+    "shortDescription": "A breathable stoneware planter with a generous drainage hole and a matching saucer. Designed for herbs, ferns, and forgiving houseplants.",
+    "description": "A breathable stoneware planter with a generous drainage hole and a matching saucer. Designed for herbs, ferns, and forgiving houseplants.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses grey stoneware with a satin celadon and a satin finish in our sand colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nHand wash with warm water and a soft sponge. Avoid sudden temperature changes.",
+    "tags": [
+      "planters",
+      "planter",
+      "drainage",
+      "indoor",
+      "botanical",
+      "stoneware",
+      "windowsill",
+      "satin-celadon",
+      "grey-stoneware"
+    ],
+    "colorway": "sand",
+    "materials": {
+      "clay": "grey stoneware",
+      "glaze": "satin celadon",
+      "finish": "satin",
+      "colorway": "sand"
+    },
+    "attributes": {
+      "heightCm": 15.8,
+      "widthCm": 17.1,
+      "weightKg": 0.86,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": false,
+      "drainage": true
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 28,
+      "total": 130,
+      "sold": 58
+    },
+    "image": "/images/products/ochre-hanging-planter.png",
+    "badge": "Last of batch",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2025-11-17",
+    "sku": "TK-PL-005"
+  },
+  {
+    "slug": "ridged-herb-pot",
+    "name": "Ridged Herb Pot",
+    "category": "planters",
+    "categoryLabel": "Planters",
+    "price": 91,
+    "compareAtPrice": null,
+    "rating": 4.8,
+    "ratingCount": 50,
+    "reviewCount": 50,
+    "shortDescription": "Cylindrical, grounded, and heavy enough to stay put. The unglazed exterior develops a soft patina with watering.",
+    "description": "Cylindrical, grounded, and heavy enough to stay put. The unglazed exterior develops a soft patina with watering.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses wild clay with a ash glaze and a textured finish in our terracotta colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nDishwasher safe on a gentle cycle. Let it air dry to preserve the glaze.",
+    "tags": [
+      "planters",
+      "planter",
+      "drainage",
+      "indoor",
+      "botanical",
+      "stoneware",
+      "windowsill",
+      "ash-glaze",
+      "wild-clay"
+    ],
+    "colorway": "terracotta",
+    "materials": {
+      "clay": "wild clay",
+      "glaze": "ash glaze",
+      "finish": "textured",
+      "colorway": "terracotta"
+    },
+    "attributes": {
+      "heightCm": 17.6,
+      "widthCm": 18.4,
+      "weightKg": 1.88,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": false,
+      "drainage": true
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 44,
+      "total": 130,
+      "sold": 27
+    },
+    "image": "/images/products/ridged-herb-pot.png",
+    "badge": "Studio favorite",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2026-06-30",
+    "sku": "TK-PL-006"
+  },
+  {
+    "slug": "stoneware-bonsai-tray",
+    "name": "Stoneware Bonsai Tray",
+    "category": "planters",
+    "categoryLabel": "Planters",
+    "price": 65,
+    "compareAtPrice": null,
+    "rating": 4.4,
+    "ratingCount": 52,
+    "reviewCount": 52,
+    "shortDescription": "A wide, shallow form that suits succulents and shallow-rooted ferns. Fired high so it can handle a sunny windowsill.",
+    "description": "A wide, shallow form that suits succulents and shallow-rooted ferns. Fired high so it can handle a sunny windowsill.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses wild clay with a sand wash and a unglazed exterior finish in our stone colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nWipe clean with a damp cloth. Not intended for oven use.",
+    "tags": [
+      "planters",
+      "planter",
+      "drainage",
+      "indoor",
+      "botanical",
+      "stoneware",
+      "windowsill",
+      "sand-wash",
+      "wild-clay"
+    ],
+    "colorway": "stone",
+    "materials": {
+      "clay": "wild clay",
+      "glaze": "sand wash",
+      "finish": "unglazed exterior",
+      "colorway": "stone"
+    },
+    "attributes": {
+      "heightCm": 22.1,
+      "widthCm": 14,
+      "weightKg": 1.05,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": false,
+      "drainage": true
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 23,
+      "total": 110,
+      "sold": 49
+    },
+    "image": "/images/products/stoneware-bonsai-tray.png",
+    "badge": "Small batch",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2025-10-15",
+    "sku": "TK-PL-007"
+  },
+  {
+    "slug": "ash-wide-planter",
+    "name": "Ash Wide Planter",
+    "category": "planters",
+    "categoryLabel": "Planters",
+    "price": 91,
+    "compareAtPrice": 124,
+    "rating": 4.6,
+    "ratingCount": 50,
+    "reviewCount": 50,
+    "shortDescription": "A footed planter that lifts plants off the surface and lets air move underneath. Includes a hidden drainage tray.",
+    "description": "A footed planter that lifts plants off the surface and lets air move underneath. Includes a hidden drainage tray.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses speckled stoneware with a clear gloss and a unglazed exterior finish in our stone colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nRinse before first use. Food safe, microwave safe, and dishwasher safe.",
+    "tags": [
+      "planters",
+      "planter",
+      "drainage",
+      "indoor",
+      "botanical",
+      "stoneware",
+      "windowsill",
+      "clear-gloss",
+      "speckled-stoneware"
+    ],
+    "colorway": "stone",
+    "materials": {
+      "clay": "speckled stoneware",
+      "glaze": "clear gloss",
+      "finish": "unglazed exterior",
+      "colorway": "stone"
+    },
+    "attributes": {
+      "heightCm": 24.5,
+      "widthCm": 9.8,
+      "weightKg": 0.83,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": false,
+      "drainage": true
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 34,
+      "total": 80,
+      "sold": 51
+    },
+    "image": "/images/products/ash-wide-planter.png",
+    "badge": "New glaze",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2026-04-08",
+    "sku": "TK-PL-008"
+  },
+  {
+    "slug": "clay-orb-planter",
+    "name": "Clay Orb Planter",
+    "category": "planters",
+    "categoryLabel": "Planters",
+    "price": 49,
+    "compareAtPrice": null,
+    "rating": 4.5,
+    "ratingCount": 54,
+    "reviewCount": 54,
+    "shortDescription": "A breathable stoneware planter with a generous drainage hole and a matching saucer. Designed for herbs, ferns, and forgiving houseplants.",
+    "description": "A breathable stoneware planter with a generous drainage hole and a matching saucer. Designed for herbs, ferns, and forgiving houseplants.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses wild clay with a satin celadon and a unglazed exterior finish in our terracotta colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nHand wash with warm water and a soft sponge. Avoid sudden temperature changes.",
+    "tags": [
+      "planters",
+      "planter",
+      "drainage",
+      "indoor",
+      "botanical",
+      "stoneware",
+      "windowsill",
+      "satin-celadon",
+      "wild-clay"
+    ],
+    "colorway": "terracotta",
+    "materials": {
+      "clay": "wild clay",
+      "glaze": "satin celadon",
+      "finish": "unglazed exterior",
+      "colorway": "terracotta"
+    },
+    "attributes": {
+      "heightCm": 24.3,
+      "widthCm": 24.3,
+      "weightKg": 0.45,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": false,
+      "drainage": true
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 38,
+      "total": 130,
+      "sold": 23
+    },
+    "image": "/images/products/clay-orb-planter.png",
+    "badge": "Made to order",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2025-10-03",
+    "sku": "TK-PL-009"
+  },
+  {
+    "slug": "fern-footed-pot",
+    "name": "Fern Footed Pot",
+    "category": "planters",
+    "categoryLabel": "Planters",
+    "price": 69,
+    "compareAtPrice": null,
+    "rating": 4.5,
+    "ratingCount": 54,
+    "reviewCount": 54,
+    "shortDescription": "Cylindrical, grounded, and heavy enough to stay put. The unglazed exterior develops a soft patina with watering.",
+    "description": "Cylindrical, grounded, and heavy enough to stay put. The unglazed exterior develops a soft patina with watering.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses porcelain with a satin celadon and a glossy finish in our sage colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nDishwasher safe on a gentle cycle. Let it air dry to preserve the glaze.",
+    "tags": [
+      "planters",
+      "planter",
+      "drainage",
+      "indoor",
+      "botanical",
+      "stoneware",
+      "windowsill",
+      "satin-celadon",
+      "porcelain"
+    ],
+    "colorway": "sage",
+    "materials": {
+      "clay": "porcelain",
+      "glaze": "satin celadon",
+      "finish": "glossy",
+      "colorway": "sage"
+    },
+    "attributes": {
+      "heightCm": 11.3,
+      "widthCm": 20.4,
+      "weightKg": 0.96,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": false,
+      "drainage": true
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 23,
+      "total": 160,
+      "sold": 43
+    },
+    "image": "/images/products/fern-footed-pot.png",
+    "badge": "Last of batch",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2026-04-05",
+    "sku": "TK-PL-010"
+  },
+  {
+    "slug": "terrace-windowsill-planter",
+    "name": "Terrace Windowsill Planter",
+    "category": "planters",
+    "categoryLabel": "Planters",
+    "price": 65,
+    "compareAtPrice": null,
+    "rating": 4.6,
+    "ratingCount": 53,
+    "reviewCount": 53,
+    "shortDescription": "A wide, shallow form that suits succulents and shallow-rooted ferns. Fired high so it can handle a sunny windowsill.",
+    "description": "A wide, shallow form that suits succulents and shallow-rooted ferns. Fired high so it can handle a sunny windowsill.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses porcelain with a clear gloss and a satin finish in our sand colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nWipe clean with a damp cloth. Not intended for oven use.",
+    "tags": [
+      "planters",
+      "planter",
+      "drainage",
+      "indoor",
+      "botanical",
+      "stoneware",
+      "windowsill",
+      "clear-gloss",
+      "porcelain"
+    ],
+    "colorway": "sand",
+    "materials": {
+      "clay": "porcelain",
+      "glaze": "clear gloss",
+      "finish": "satin",
+      "colorway": "sand"
+    },
+    "attributes": {
+      "heightCm": 25,
+      "widthCm": 8.3,
+      "weightKg": 0.8,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": false,
+      "drainage": true
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 28,
+      "total": 110,
+      "sold": 37
+    },
+    "image": "/images/products/terrace-windowsill-planter.png",
+    "badge": "Made to order",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2026-06-20",
+    "sku": "TK-PL-011"
+  },
+  {
+    "slug": "wild-grass-planter",
+    "name": "Wild Grass Planter",
+    "category": "planters",
+    "categoryLabel": "Planters",
+    "price": 57,
+    "compareAtPrice": null,
+    "rating": 4.9,
+    "ratingCount": 51,
+    "reviewCount": 51,
+    "shortDescription": "A footed planter that lifts plants off the surface and lets air move underneath. Includes a hidden drainage tray.",
+    "description": "A footed planter that lifts plants off the surface and lets air move underneath. Includes a hidden drainage tray.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses speckled stoneware with a sand wash and a textured finish in our stone colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nRinse before first use. Food safe, microwave safe, and dishwasher safe.",
+    "tags": [
+      "planters",
+      "planter",
+      "drainage",
+      "indoor",
+      "botanical",
+      "stoneware",
+      "windowsill",
+      "sand-wash",
+      "speckled-stoneware"
+    ],
+    "colorway": "stone",
+    "materials": {
+      "clay": "speckled stoneware",
+      "glaze": "sand wash",
+      "finish": "textured",
+      "colorway": "stone"
+    },
+    "attributes": {
+      "heightCm": 27,
+      "widthCm": 20.5,
+      "weightKg": 1.35,
+      "capacityMl": null,
+      "foodSafe": true,
+      "dishwasherSafe": false,
+      "drainage": true
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 21,
+      "total": 120,
+      "sold": 50
+    },
+    "image": "/images/products/wild-grass-planter.png",
+    "badge": "One of a kind",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-05-30",
+    "sku": "TK-PL-012"
+  },
+  {
+    "slug": "folded-clay-study",
+    "name": "Folded Clay Study",
+    "category": "sculptural",
+    "categoryLabel": "Sculptural",
+    "price": 179,
+    "compareAtPrice": 214,
+    "rating": 4.4,
+    "ratingCount": 53,
+    "reviewCount": 53,
+    "shortDescription": "An object-first piece from the studio table. Coiled, paddled and carved by hand, then fired twice for depth.",
+    "description": "An object-first piece from the studio table. Coiled, paddled and carved by hand, then fired twice for depth.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses terracotta with a sand wash and a glossy finish in our terracotta colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nHand wash with warm water and a soft sponge. Avoid sudden temperature changes.",
+    "tags": [
+      "sculptural",
+      "sculpture",
+      "collectible",
+      "one-of-a-kind",
+      "ceramic",
+      "shelf",
+      "gift",
+      "sand-wash",
+      "terracotta"
+    ],
+    "colorway": "terracotta",
+    "materials": {
+      "clay": "terracotta",
+      "glaze": "sand wash",
+      "finish": "glossy",
+      "colorway": "terracotta"
+    },
+    "attributes": {
+      "heightCm": 28.5,
+      "widthCm": 22.7,
+      "weightKg": 2.69,
+      "capacityMl": null,
+      "foodSafe": false,
+      "dishwasherSafe": false,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 42,
+      "total": 110,
+      "sold": 63
+    },
+    "image": "/images/products/folded-clay-study.png",
+    "badge": "One of a kind",
+    "featured": true,
+    "featuredRank": 7,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-08-11",
+    "sku": "TK-SC-001"
+  },
+  {
+    "slug": "standing-figure-no-3",
+    "name": "Standing Figure No. 3",
+    "category": "sculptural",
+    "categoryLabel": "Sculptural",
+    "price": 227,
+    "compareAtPrice": null,
+    "rating": 4.5,
+    "ratingCount": 50,
+    "reviewCount": 50,
+    "shortDescription": "A study in weight and negative space. Every angle is a little different, which is the point.",
+    "description": "A study in weight and negative space. Every angle is a little different, which is the point.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses porcelain with a smoke glaze and a glossy finish in our charcoal colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nDishwasher safe on a gentle cycle. Let it air dry to preserve the glaze.",
+    "tags": [
+      "sculptural",
+      "sculpture",
+      "collectible",
+      "one-of-a-kind",
+      "ceramic",
+      "shelf",
+      "gift",
+      "smoke-glaze",
+      "porcelain"
+    ],
+    "colorway": "charcoal",
+    "materials": {
+      "clay": "porcelain",
+      "glaze": "smoke glaze",
+      "finish": "glossy",
+      "colorway": "charcoal"
+    },
+    "attributes": {
+      "heightCm": 14.4,
+      "widthCm": 19.5,
+      "weightKg": 2.34,
+      "capacityMl": null,
+      "foodSafe": false,
+      "dishwasherSafe": false,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 36,
+      "total": 90,
+      "sold": 56
+    },
+    "image": "/images/products/standing-figure-no-3.png",
+    "badge": "Small batch",
+    "featured": true,
+    "featuredRank": 8,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-07-08",
+    "sku": "TK-SC-002"
+  },
+  {
+    "slug": "loop-sculpture",
+    "name": "Loop Sculpture",
+    "category": "sculptural",
+    "categoryLabel": "Sculptural",
+    "price": 289,
+    "compareAtPrice": null,
+    "rating": 4.3,
+    "ratingCount": 53,
+    "reviewCount": 53,
+    "shortDescription": "A small monument for a shelf or console. The surface is left partly unglazed so the clay body stays visible.",
+    "description": "A small monument for a shelf or console. The surface is left partly unglazed so the clay body stays visible.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses terracotta with a ochre slip and a glossy finish in our oat colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nWipe clean with a damp cloth. Not intended for oven use.",
+    "tags": [
+      "sculptural",
+      "sculpture",
+      "collectible",
+      "one-of-a-kind",
+      "ceramic",
+      "shelf",
+      "gift",
+      "ochre-slip",
+      "terracotta"
+    ],
+    "colorway": "oat",
+    "materials": {
+      "clay": "terracotta",
+      "glaze": "ochre slip",
+      "finish": "glossy",
+      "colorway": "oat"
+    },
+    "attributes": {
+      "heightCm": 21.2,
+      "widthCm": 11,
+      "weightKg": 0.34,
+      "capacityMl": null,
+      "foodSafe": false,
+      "dishwasherSafe": false,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 41,
+      "total": 130,
+      "sold": 48
+    },
+    "image": "/images/products/loop-sculpture.png",
+    "badge": "New glaze",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-04-26",
+    "sku": "TK-SC-003"
+  },
+  {
+    "slug": "ripple-wall-piece",
+    "name": "Ripple Wall Piece",
+    "category": "sculptural",
+    "categoryLabel": "Sculptural",
+    "price": 293,
+    "compareAtPrice": 320,
+    "rating": 4.4,
+    "ratingCount": 50,
+    "reviewCount": 50,
+    "shortDescription": "Made slowly from slabs and coils, with a surface that rewards a closer look. Signed and dated on the base.",
+    "description": "Made slowly from slabs and coils, with a surface that rewards a closer look. Signed and dated on the base.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses speckled stoneware with a moss crawl and a textured finish in our oat colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nRinse before first use. Food safe, microwave safe, and dishwasher safe.",
+    "tags": [
+      "sculptural",
+      "sculpture",
+      "collectible",
+      "one-of-a-kind",
+      "ceramic",
+      "shelf",
+      "gift",
+      "moss-crawl",
+      "speckled-stoneware"
+    ],
+    "colorway": "oat",
+    "materials": {
+      "clay": "speckled stoneware",
+      "glaze": "moss crawl",
+      "finish": "textured",
+      "colorway": "oat"
+    },
+    "attributes": {
+      "heightCm": 28.5,
+      "widthCm": 19.9,
+      "weightKg": 1.41,
+      "capacityMl": null,
+      "foodSafe": false,
+      "dishwasherSafe": false,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 28,
+      "total": 90,
+      "sold": 55
+    },
+    "image": "/images/products/ripple-wall-piece.png",
+    "badge": "Small batch",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-02-20",
+    "sku": "TK-SC-004"
+  },
+  {
+    "slug": "cairn-object",
+    "name": "Cairn Object",
+    "category": "sculptural",
+    "categoryLabel": "Sculptural",
+    "price": 237,
+    "compareAtPrice": 262,
+    "rating": 4.7,
+    "ratingCount": 53,
+    "reviewCount": 53,
+    "shortDescription": "An object-first piece from the studio table. Coiled, paddled and carved by hand, then fired twice for depth.",
+    "description": "An object-first piece from the studio table. Coiled, paddled and carved by hand, then fired twice for depth.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses terracotta with a chalk matte and a unglazed exterior finish in our terracotta colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nHand wash with warm water and a soft sponge. Avoid sudden temperature changes.",
+    "tags": [
+      "sculptural",
+      "sculpture",
+      "collectible",
+      "one-of-a-kind",
+      "ceramic",
+      "shelf",
+      "gift",
+      "chalk-matte",
+      "terracotta"
+    ],
+    "colorway": "terracotta",
+    "materials": {
+      "clay": "terracotta",
+      "glaze": "chalk matte",
+      "finish": "unglazed exterior",
+      "colorway": "terracotta"
+    },
+    "attributes": {
+      "heightCm": 18.2,
+      "widthCm": 12.8,
+      "weightKg": 2.66,
+      "capacityMl": null,
+      "foodSafe": false,
+      "dishwasherSafe": false,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 44,
+      "total": 120,
+      "sold": 81
+    },
+    "image": "/images/products/cairn-object.png",
+    "badge": "Last of batch",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2025-11-12",
+    "sku": "TK-SC-005"
+  },
+  {
+    "slug": "coil-study-no-4",
+    "name": "Coil Study No. 4",
+    "category": "sculptural",
+    "categoryLabel": "Sculptural",
+    "price": 325,
+    "compareAtPrice": null,
+    "rating": 4.6,
+    "ratingCount": 54,
+    "reviewCount": 54,
+    "shortDescription": "A study in weight and negative space. Every angle is a little different, which is the point.",
+    "description": "A study in weight and negative space. Every angle is a little different, which is the point.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses terracotta with a chalk matte and a matte finish in our terracotta colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nDishwasher safe on a gentle cycle. Let it air dry to preserve the glaze.",
+    "tags": [
+      "sculptural",
+      "sculpture",
+      "collectible",
+      "one-of-a-kind",
+      "ceramic",
+      "shelf",
+      "gift",
+      "chalk-matte",
+      "terracotta"
+    ],
+    "colorway": "terracotta",
+    "materials": {
+      "clay": "terracotta",
+      "glaze": "chalk matte",
+      "finish": "matte",
+      "colorway": "terracotta"
+    },
+    "attributes": {
+      "heightCm": 12.7,
+      "widthCm": 7.1,
+      "weightKg": 0.5,
+      "capacityMl": null,
+      "foodSafe": false,
+      "dishwasherSafe": false,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 36,
+      "total": 80,
+      "sold": 22
+    },
+    "image": "/images/products/coil-study-no-4.png",
+    "badge": "Small batch",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2026-09-23",
+    "sku": "TK-SC-006"
+  },
+  {
+    "slug": "arched-clay-form",
+    "name": "Arched Clay Form",
+    "category": "sculptural",
+    "categoryLabel": "Sculptural",
+    "price": 255,
+    "compareAtPrice": null,
+    "rating": 4.5,
+    "ratingCount": 51,
+    "reviewCount": 51,
+    "shortDescription": "A small monument for a shelf or console. The surface is left partly unglazed so the clay body stays visible.",
+    "description": "A small monument for a shelf or console. The surface is left partly unglazed so the clay body stays visible.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses grey stoneware with a ochre slip and a satin finish in our terracotta colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nWipe clean with a damp cloth. Not intended for oven use.",
+    "tags": [
+      "sculptural",
+      "sculpture",
+      "collectible",
+      "one-of-a-kind",
+      "ceramic",
+      "shelf",
+      "gift",
+      "ochre-slip",
+      "grey-stoneware"
+    ],
+    "colorway": "terracotta",
+    "materials": {
+      "clay": "grey stoneware",
+      "glaze": "ochre slip",
+      "finish": "satin",
+      "colorway": "terracotta"
+    },
+    "attributes": {
+      "heightCm": 24.8,
+      "widthCm": 11.6,
+      "weightKg": 1.29,
+      "capacityMl": null,
+      "foodSafe": false,
+      "dishwasherSafe": false,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 40,
+      "total": 90,
+      "sold": 51
+    },
+    "image": "/images/products/arched-clay-form.png",
+    "badge": "Studio favorite",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2026-09-10",
+    "sku": "TK-SC-007"
+  },
+  {
+    "slug": "seed-pod-sculpture",
+    "name": "Seed Pod Sculpture",
+    "category": "sculptural",
+    "categoryLabel": "Sculptural",
+    "price": 235,
+    "compareAtPrice": null,
+    "rating": 4.6,
+    "ratingCount": 50,
+    "reviewCount": 50,
+    "shortDescription": "Made slowly from slabs and coils, with a surface that rewards a closer look. Signed and dated on the base.",
+    "description": "Made slowly from slabs and coils, with a surface that rewards a closer look. Signed and dated on the base.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses speckled stoneware with a chalk matte and a unglazed exterior finish in our stone colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nRinse before first use. Food safe, microwave safe, and dishwasher safe.",
+    "tags": [
+      "sculptural",
+      "sculpture",
+      "collectible",
+      "one-of-a-kind",
+      "ceramic",
+      "shelf",
+      "gift",
+      "chalk-matte",
+      "speckled-stoneware"
+    ],
+    "colorway": "stone",
+    "materials": {
+      "clay": "speckled stoneware",
+      "glaze": "chalk matte",
+      "finish": "unglazed exterior",
+      "colorway": "stone"
+    },
+    "attributes": {
+      "heightCm": 29.5,
+      "widthCm": 10.4,
+      "weightKg": 0.37,
+      "capacityMl": null,
+      "foodSafe": false,
+      "dishwasherSafe": false,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 12,
+      "total": 80,
+      "sold": 59
+    },
+    "image": "/images/products/seed-pod-sculpture.png",
+    "badge": "Made to order",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2026-07-31",
+    "sku": "TK-SC-008"
+  },
+  {
+    "slug": "stacked-stones",
+    "name": "Stacked Stones",
+    "category": "sculptural",
+    "categoryLabel": "Sculptural",
+    "price": 241,
+    "compareAtPrice": 257,
+    "rating": 4.9,
+    "ratingCount": 51,
+    "reviewCount": 51,
+    "shortDescription": "An object-first piece from the studio table. Coiled, paddled and carved by hand, then fired twice for depth.",
+    "description": "An object-first piece from the studio table. Coiled, paddled and carved by hand, then fired twice for depth.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses black mountain clay with a sand wash and a glossy finish in our stone colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nHand wash with warm water and a soft sponge. Avoid sudden temperature changes.",
+    "tags": [
+      "sculptural",
+      "sculpture",
+      "collectible",
+      "one-of-a-kind",
+      "ceramic",
+      "shelf",
+      "gift",
+      "sand-wash",
+      "black-mountain-clay"
+    ],
+    "colorway": "stone",
+    "materials": {
+      "clay": "black mountain clay",
+      "glaze": "sand wash",
+      "finish": "glossy",
+      "colorway": "stone"
+    },
+    "attributes": {
+      "heightCm": 16.5,
+      "widthCm": 10,
+      "weightKg": 2.14,
+      "capacityMl": null,
+      "foodSafe": false,
+      "dishwasherSafe": false,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 36,
+      "total": 100,
+      "sold": 38
+    },
+    "image": "/images/products/stacked-stones.png",
+    "badge": "One of a kind",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": true,
+    "createdAt": "2025-11-08",
+    "sku": "TK-SC-009"
+  },
+  {
+    "slug": "crescent-slab",
+    "name": "Crescent Slab",
+    "category": "sculptural",
+    "categoryLabel": "Sculptural",
+    "price": 303,
+    "compareAtPrice": null,
+    "rating": 4.5,
+    "ratingCount": 53,
+    "reviewCount": 53,
+    "shortDescription": "A study in weight and negative space. Every angle is a little different, which is the point.",
+    "description": "A study in weight and negative space. Every angle is a little different, which is the point.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses grey stoneware with a satin celadon and a satin finish in our terracotta colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nDishwasher safe on a gentle cycle. Let it air dry to preserve the glaze.",
+    "tags": [
+      "sculptural",
+      "sculpture",
+      "collectible",
+      "one-of-a-kind",
+      "ceramic",
+      "shelf",
+      "gift",
+      "satin-celadon",
+      "grey-stoneware"
+    ],
+    "colorway": "terracotta",
+    "materials": {
+      "clay": "grey stoneware",
+      "glaze": "satin celadon",
+      "finish": "satin",
+      "colorway": "terracotta"
+    },
+    "attributes": {
+      "heightCm": 26.7,
+      "widthCm": 12.6,
+      "weightKg": 2.51,
+      "capacityMl": null,
+      "foodSafe": false,
+      "dishwasherSafe": false,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 24,
+      "total": 160,
+      "sold": 114
+    },
+    "image": "/images/products/crescent-slab.png",
+    "badge": "One of a kind",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2026-06-28",
+    "sku": "TK-SC-010"
+  },
+  {
+    "slug": "tide-pool-bowl",
+    "name": "Tide Pool Bowl",
+    "category": "sculptural",
+    "categoryLabel": "Sculptural",
+    "price": 211,
+    "compareAtPrice": null,
+    "rating": 4.2,
+    "ratingCount": 52,
+    "reviewCount": 52,
+    "shortDescription": "A small monument for a shelf or console. The surface is left partly unglazed so the clay body stays visible.",
+    "description": "A small monument for a shelf or console. The surface is left partly unglazed so the clay body stays visible.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses black mountain clay with a chalk matte and a satin finish in our charcoal colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nWipe clean with a damp cloth. Not intended for oven use.",
+    "tags": [
+      "sculptural",
+      "sculpture",
+      "collectible",
+      "one-of-a-kind",
+      "ceramic",
+      "shelf",
+      "gift",
+      "chalk-matte",
+      "black-mountain-clay"
+    ],
+    "colorway": "charcoal",
+    "materials": {
+      "clay": "black mountain clay",
+      "glaze": "chalk matte",
+      "finish": "satin",
+      "colorway": "charcoal"
+    },
+    "attributes": {
+      "heightCm": 9.4,
+      "widthCm": 18.8,
+      "weightKg": 0.98,
+      "capacityMl": null,
+      "foodSafe": false,
+      "dishwasherSafe": false,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 20,
+      "total": 160,
+      "sold": 54
+    },
+    "image": "/images/products/tide-pool-bowl.png",
+    "badge": "New glaze",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2025-11-15",
+    "sku": "TK-SC-011"
+  },
+  {
+    "slug": "monolith-vessel",
+    "name": "Monolith Vessel",
+    "category": "sculptural",
+    "categoryLabel": "Sculptural",
+    "price": 281,
+    "compareAtPrice": null,
+    "rating": 4.6,
+    "ratingCount": 51,
+    "reviewCount": 51,
+    "shortDescription": "Made slowly from slabs and coils, with a surface that rewards a closer look. Signed and dated on the base.",
+    "description": "Made slowly from slabs and coils, with a surface that rewards a closer look. Signed and dated on the base.\n\nThrown and finished in the Terra & Kiln studio in small batches. This run uses grey stoneware with a moss crawl and a glossy finish in our terracotta colorway.\n\nBecause every piece is made by hand, slight variation in size, glaze pooling, and surface texture is expected and part of the character of the work.\n\nRinse before first use. Food safe, microwave safe, and dishwasher safe.",
+    "tags": [
+      "sculptural",
+      "sculpture",
+      "collectible",
+      "one-of-a-kind",
+      "ceramic",
+      "shelf",
+      "gift",
+      "moss-crawl",
+      "grey-stoneware"
+    ],
+    "colorway": "terracotta",
+    "materials": {
+      "clay": "grey stoneware",
+      "glaze": "moss crawl",
+      "finish": "glossy",
+      "colorway": "terracotta"
+    },
+    "attributes": {
+      "heightCm": 33.8,
+      "widthCm": 15.4,
+      "weightKg": 0.67,
+      "capacityMl": null,
+      "foodSafe": false,
+      "dishwasherSafe": false,
+      "drainage": false
+    },
+    "sizes": [
+      {
+        "code": "S",
+        "label": "Small · 14 cm",
+        "priceDelta": 0
+      },
+      {
+        "code": "M",
+        "label": "Medium · 20 cm",
+        "priceDelta": 18
+      },
+      {
+        "code": "L",
+        "label": "Large · 27 cm",
+        "priceDelta": 34
+      }
+    ],
+    "edition": {
+      "batch": 16,
+      "total": 100,
+      "sold": 20
+    },
+    "image": "/images/products/monolith-vessel.png",
+    "badge": "Last of batch",
+    "featured": false,
+    "featuredRank": null,
+    "isPrimary": false,
+    "isNew": false,
+    "createdAt": "2026-03-19",
+    "sku": "TK-SC-012"
+  }
+]
