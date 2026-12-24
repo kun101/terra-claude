@@ -98,16 +98,16 @@ function ProductDetail({ detail }) {
   const canvasRef = useRef(null);
   const reviewsRef = useRef(null);
 
-  // The chart sits far below the fold, so Chart.js is only fetched when it is about to be seen.
+  // The chart sits far below the fold, so its code is only fetched when it is about to be seen.
   useNearViewport(canvasRef, 400, () => {
     let active = true;
-    let chart = null;
-    import('../lib/price-chart.js').then(({ createPriceChart }) => {
-      if (active) chart = createPriceChart(canvasRef.current, detail.priceHistory);
+    let unmount = null;
+    import('../lib/price-chart-mount.js').then(({ mountPriceChart }) => {
+      if (active) unmount = mountPriceChart(canvasRef.current, detail.priceHistory);
     });
     return () => {
       active = false;
-      chart?.destroy();
+      unmount?.();
     };
   });
   useNearViewport(reviewsRef, 800, loadAllReviews);
