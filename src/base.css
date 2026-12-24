@@ -1,0 +1,221 @@
+/*
+ * The subset of Bootstrap 5.3 (reboot, .btn, .nav-link) and Font Awesome 7 that the storefront uses, with
+ * custom properties resolved. Loaded before styles.css, which overrides most of it.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1 {
+  font-size: calc(1.375rem + 1.5vw);
+}
+
+h2 {
+  font-size: calc(1.325rem + 0.9vw);
+}
+
+h3 {
+  font-size: calc(1.3rem + 0.6vw);
+}
+
+@media (min-width: 1200px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  h3 {
+    font-size: 1.75rem;
+  }
+}
+
+dl,
+ul {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+ul {
+  padding-left: 2rem;
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin-bottom: 0.5rem;
+  margin-left: 0;
+}
+
+strong {
+  font-weight: bolder;
+}
+
+small {
+  font-size: 0.875em;
+}
+
+img,
+svg {
+  vertical-align: middle;
+}
+
+label {
+  display: inline-block;
+}
+
+button {
+  border-radius: 0;
+}
+
+button:focus:not(:focus-visible) {
+  outline: 0;
+}
+
+input,
+button,
+select {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+button,
+select {
+  text-transform: none;
+}
+
+select {
+  word-wrap: normal;
+}
+
+button,
+[type="button"],
+[type="submit"] {
+  -webkit-appearance: button;
+}
+
+[type="search"] {
+  -webkit-appearance: textfield;
+  outline-offset: -2px;
+}
+
+::-webkit-inner-spin-button {
+  height: auto;
+}
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+.btn {
+  line-height: 1.5;
+  text-align: center;
+  vertical-align: middle;
+  user-select: none;
+}
+
+.btn:hover {
+  border-color: transparent;
+  color: inherit;
+}
+
+.btn:focus-visible {
+  color: inherit;
+  background-color: transparent;
+  border-color: transparent;
+  outline: 0;
+}
+
+.btn:first-child:active,
+:not(.btn-check) + .btn:active {
+  color: inherit;
+  background-color: transparent;
+  border-color: currentcolor;
+}
+
+.btn:disabled {
+  color: inherit;
+  pointer-events: none;
+  background-color: transparent;
+  border-color: currentcolor;
+  opacity: 0.65;
+}
+
+.nav-link {
+  display: block;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  color: inherit;
+}
+
+.nav-link:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link {
+    transition: none;
+  }
+}
+
+.fa-solid,
+.fa-regular {
+  -webkit-font-smoothing: antialiased;
+  display: inline-block;
+  font-family: "Font Awesome 7 Free";
+  font-style: normal;
+  font-synthesis: none;
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+  width: 1.25em;
+}
+
+.fa-regular {
+  font-weight: 400;
+}
+
+.fa-star::before {
+  content: "\f005" / "";
+}
+
+.fa-star-half-stroke::before {
+  content: "\f5c0" / "";
+}
+
+.fa-arrow-left::before {
+  content: "\f060" / "";
+}
+
+.fa-arrow-right::before {
+  content: "\f061" / "";
+}
+
+.fa-bag-shopping::before {
+  content: "\f290" / "";
+}
+
+.fa-magnifying-glass::before {
+  content: "\f002" / "";
+}
+
+.fa-xmark::before {
+  content: "\f00d" / "";
+}

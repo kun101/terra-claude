@@ -1,0 +1,71 @@
+/* Generated font files: see tools/generate-fonts.sh. */
+
+/* Complete fonts, only fetched when a page needs a character outside the subsets below. */
+@font-face {
+  font-family: "Kiln Sans";
+  src: url("./fonts/inter-regular-full.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kiln Serif";
+  src: url("./fonts/lora-bold-full.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Kiln Sans";
+  src: url("./fonts/inter-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20-7E, U+A0, U+A9, U+B7, U+D7, U+E1, U+2013, U+2014, U+2018, U+2019, U+201C, U+201D, U+2026, U+2212;
+}
+
+@font-face {
+  font-family: "Kiln Serif";
+  src: url("./fonts/lora-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20-7E, U+A0, U+A9, U+B7, U+D7, U+E1, U+2013, U+2014, U+2018, U+2019, U+201C, U+201D, U+2026, U+2212;
+}
+
+/* System fonts scaled to the web fonts' metrics so that text does not move when the web fonts arrive. */
+@font-face {
+  font-family: "Kiln Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 107.48%;
+  ascent-override: 90.14%;
+  descent-override: 22.44%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Kiln Serif Fallback";
+  src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold"), local("Noto Serif Bold");
+  size-adjust: 112.84%;
+  ascent-override: 89.15%;
+  descent-override: 24.28%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Font Awesome 7 Free";
+  src: url("./fonts/fa-solid.woff2?inline") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Font Awesome 7 Free";
+  src: url("./fonts/fa-regular.woff2?inline") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
