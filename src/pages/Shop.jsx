@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { CollectionPicture } from '../components/Picture.jsx';
 import ProductCard from '../components/ProductCard.jsx';
+import { later } from '../lib/later.js';
 import { Link, useRouter } from '../lib/router.jsx';
 import { useSearch } from '../lib/use-search.js';
 
@@ -146,7 +147,7 @@ export default function Shop({ data }) {
           </p>
         </div>
 
-        <div className="product-grid shop-grid" data-testid="product-grid">
+        <div className={later('product-grid shop-grid')} data-testid="product-grid">
           {visible.map((product) => (
             <ProductCard key={product.slug} product={product} loading="lazy" />
           ))}

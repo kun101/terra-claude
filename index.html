@@ -15,15 +15,16 @@
         if (localStorage.getItem('store-promo-dismissed') === '1') document.documentElement.classList.add('promo-off');
         if (JSON.parse(localStorage.getItem('store-cart') || '[]').length) document.documentElement.classList.add('has-cart');
       } catch (error) {}
+      // Until first paint; see .later in styles.css.
+      document.documentElement.classList.add('first-paint');
     </script>
-    <link rel="icon" type="image/png" href="/images/favicon.png" />
-    <link rel="preload" href="/src/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/src/fonts/lora-bold.woff2" as="font" type="font/woff2" crossorigin />
-    <script defer src="/vendor/analytics.js"></script>
-    <script defer src="/vendor/chat-widget.js"></script>
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEWllInKhGTbsZzm28v69u3t5djOYze1WDD07eLEWi6QRiZ4OyKjTSlJGgdOIQ7Xq5TkyrlnLRV1Nx1yWEt6YlaLPRyciH3Ea0XFdFDSvK/VxrrUysBUMySEaVyadmWfjIB3NOYeAAAAIHRSTlP//////////////////////////////////////////3Fe9GAAAADZSURBVHjatZPZEoMgDEXTaiRuuNW9y///ZdGiEMTpS5tHcuaSubmB4EvBjwFc6wxADHXZjAH29lKELoAU8kIOmD4RJzSwvRZJ+uQawP8f2joNNi0D7P1rHInqwSQYEKi+SCTYEmBNgP0KpHK0JMASuMSRArKkuqMXKFV/BdIcvEBhgJsZwg8050BsK/hm+AAdB7R11GuglpMDWH8sgGxcozRAwwIoo2bX6s3KZQqR5K/N+eM2R5G1VedZt1lXOc3ewPBEeiJ3CCX6Ym9yaeUenLshci4H/n+8b3KtEvgDCKO2AAAAAElFTkSuQmCC" />
   </head>
   <body>
     <div id="root"><!--app--></div>
+    <!-- Down here so that the hero image is requested first, on the connection that is already open. -->
+    <link rel="preload" href="/src/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/fonts/lora-bold.woff2" as="font" type="font/woff2" crossorigin />
     <script type="application/json" id="page-data"><!--page-data--></script>
     <script>
       // Until the page is hydrated, remembers which buttons were pressed; entry-client.jsx presses them again.
@@ -36,6 +37,52 @@
         }
       };
       addEventListener('click', earlyClicks.listener, true);
+
+      // Vendor scripts and client code start once the browser reports first paint, so that they never compete with it.
+      {
+        // Until then the load event has to wait, as it would for script tags: "loaded" should still mean that the page
+        // responds. A frame whose document is open does that. entry-client.jsx removes it after hydration, and it never
+        // stays for longer than two seconds. Creating it takes a few milliseconds, so that happens after the first
+        // frame, unless a file has already arrived by then.
+        const hold = document.createElement('iframe');
+        let holdLoadEvent = () => {
+          holdLoadEvent = () => {};
+          hold.hidden = true;
+          document.body.append(hold);
+          hold.contentDocument.open();
+          setTimeout(allowLoadEvent, 2000);
+        };
+        window.allowLoadEvent = () => {
+          holdLoadEvent = () => {};
+          hold.remove();
+        };
+        const hero = document.querySelector('img[fetchpriority]');
+        if (!hero || hero.complete) holdLoadEvent();
+        requestAnimationFrame(() => setTimeout(() => holdLoadEvent()));
+        document.addEventListener('load', () => holdLoadEvent(), { capture: true, once: true });
+
+        let start = () => {
+          start = () => {};
+          document.documentElement.classList.remove('first-paint');
+          // Resolves once analytics is there (or has failed); entry-client.jsx waits for it before hydrating.
+          window.analyticsReady = new Promise((resolve) => {
+            for (const src of ['/vendor/analytics.js', '/vendor/chat-widget.js']) {
+              const script = document.createElement('script');
+              script.async = false;
+              script.src = src;
+              script.onload = script.onerror = resolve;
+              document.head.append(script);
+            }
+          });
+          for (const src of [/*client-modules*/]) import(src).catch(allowLoadEvent);
+        };
+        try {
+          new PerformanceObserver(() => start()).observe({ type: 'paint', buffered: true });
+        } catch (error) {}
+        // Pages opened in a background tab do not paint.
+        if (document.hidden) start();
+        setTimeout(() => start(), 3000);
+      }
     </script>
     <script type="module" src="/src/entry-client.jsx"></script>
   </body>

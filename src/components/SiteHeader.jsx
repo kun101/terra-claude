@@ -1,5 +1,10 @@
+import logo from '../logo-128.avif?inline';
 import { useStore } from '../context/StoreContext.jsx';
 import { Link, NavLink } from '../lib/router.jsx';
+
+// The server puts the logo (0.7 KB) into the HTML. Hydration leaves the attribute alone; the client bundle only needs
+// the URL.
+const LOGO = import.meta.env.SSR ? logo : '/images/opt/logo-128.avif';
 
 export default function SiteHeader() {
   const { cartCount } = useStore();
@@ -10,7 +15,7 @@ export default function SiteHeader() {
         <Link to="/" className="brand" aria-label="Terra and Kiln home">
           <span className="brand-mark" aria-hidden="true">
             <picture>
-              <source type="image/avif" srcset="/images/opt/logo-128.avif" />
+              <source type="image/avif" srcset={LOGO} />
               <img src="/images/logo.png" alt="" width="42" height="42" />
             </picture>
           </span>

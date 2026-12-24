@@ -22,8 +22,9 @@ function inlineCss() {
 }
 
 /**
- * Starts the client code right after first paint, so it never competes with the content for bandwidth or the main
- * thread. The server adds the current page's own chunk where the page-modules placeholder is.
+ * Moves the client entry from its own script tag into the list that the inline script in index.html imports after first
+ * paint, and drops comments and indentation. The server adds the current page's chunk where the page-modules
+ * placeholder is.
  */
 function loadAfterPaint() {
   return {
@@ -34,20 +35,14 @@ function loadAfterPaint() {
       order: 'post',
       handler(html) {
         let entry;
-        const rest = html.replace(/\s*<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/, (tag, src) => {
-          entry = src;
-          return '';
-        });
-        const loader = `
-      {
-        let start = () => {
-          start = () => {};
-          for (const src of ['${entry}', /*page-modules*/]) import(src);
-        };
-        requestAnimationFrame(() => setTimeout(() => start()));
-        addEventListener('load', () => start());
-      }`;
-        return rest.replace(/\s*<\/body>/, () => `\n    <script>${loader}\n    </script>\n  </body>`);
+        return html
+          .replace(/<!-- [^]*? -->|^ *\/\/ .*$/gm, '')
+          .replace(/\n\s+/g, '\n')
+          .replace(/\s*<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/, (tag, src) => {
+            entry = src;
+            return '';
+          })
+          .replace('/*client-modules*/', () => `'${entry}', /*page-modules*/`);
       },
     },
   };

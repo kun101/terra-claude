@@ -498,3 +498,7 @@
     font-size: 17px;
   }
 }
+
+.product-thumbs.later {
+  contain-intrinsic-height: auto 76px;
+}

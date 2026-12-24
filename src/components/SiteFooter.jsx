@@ -1,8 +1,9 @@
+import { later } from '../lib/later.js';
 import { Link } from '../lib/router.jsx';
 
 export default function SiteFooter() {
   return (
-    <footer className="site-footer">
+    <footer className={later('site-footer')}>
       <div className="site-footer-inner">
         <div className="footer-brand">
           <p className="footer-eyebrow">Terra &amp; Kiln</p>

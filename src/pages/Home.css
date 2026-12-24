@@ -425,3 +425,14 @@
     width: 100%;
   }
 }
+
+/* Larger screens show the carousel right away. */
+@media (min-width: 641px) {
+  .featured-carousel.later {
+    content-visibility: visible;
+  }
+}
+
+.featured-carousel.later {
+  contain-intrinsic-height: auto 540px;
+}

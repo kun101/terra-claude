@@ -15,6 +15,7 @@ export default function ProductCard({ product, loading = 'lazy' }) {
         <ProductPicture
           data-testid="product-image"
           src={product.image}
+          phone="card"
           sizes="(min-width: 1180px) 272px, (min-width: 1000px) calc(25vw - 24px), (min-width: 700px) calc(33vw - 25px), calc(50vw - 31px)"
           alt={product.name}
           loading={loading}
