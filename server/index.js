@@ -3,15 +3,18 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { api, directApiEntry, warmApi } from './api.js';
+import { Pages } from './pages.js';
 import { sendCached } from './respond.js';
 import { StaticFiles } from './static.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
+const PAGE_URL = /^\/(?:shop|cart|product\/[a-z0-9-]+)?$/;
 const PORT = Number(process.env.PORT || 3000);
 
 const files = new StaticFiles(DIST);
+const pages = await Pages.load(ROOT);
 
 const app = express();
 app.disable('x-powered-by');
@@ -26,8 +29,8 @@ app.get('/healthz', (req, res) => {
 
 app.use('/api', api);
 
-if (!files.get('/index.html')) {
-  console.warn('[terra] dist/index.html not found. Run `npm run build` before starting the production server.');
+if (!pages.renderer) {
+  console.warn('[terra] Build output not found. Run `npm run build` before starting the production server.');
 }
 
 app.use((req, res, next) => {
@@ -35,7 +38,13 @@ app.use((req, res, next) => {
     res.status(405).json({ error: 'Method not allowed' });
     return;
   }
-  const entry = files.get(req.path) || files.get('/index.html');
+  if (req.path.startsWith('/_data/')) {
+    const data = pages.data(req.path);
+    if (data) sendCached(req, res, data);
+    else res.status(404).json({ error: 'Not found' });
+    return;
+  }
+  const entry = files.get(req.path) || pages.page(req.url);
   if (!entry) {
     res.status(503).type('text/plain').send('Build output not found. Run `npm run build` first.');
     return;
@@ -52,10 +61,16 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Internal server error' });
 });
 
+async function warmUp() {
+  await files.warm();
+  await warmApi();
+  await pages.warm();
+}
+
 const server = http.createServer((req, res) => {
   // Cached responses need no routing, body parsing or serialisation, so they skip the Express stack.
   if (req.method === 'GET') {
-    const entry = directApiEntry(req.url) || files.get(req.url);
+    const entry = files.get(req.url) || directApiEntry(req.url) || (PAGE_URL.test(req.url) && pages.page(req.url));
     if (entry) {
       sendCached(req, res, entry);
       return;
@@ -68,5 +83,5 @@ server.keepAliveTimeout = 65_000;
 
 server.listen(PORT, () => {
   console.log(`[terra] Terra & Kiln listening on http://localhost:${PORT}`);
-  Promise.all([warmApi(), files.warm()]).catch((error) => console.error('[terra] cache warm-up failed', error));
+  warmUp().catch((error) => console.error('[terra] cache warm-up failed', error));
 });

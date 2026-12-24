@@ -25,7 +25,7 @@ const CATEGORIES = [
   { id: 'sculptural', label: 'Sculptural', image: '/images/products/cairn-object.png' },
 ];
 
-const TESTIMONIALS = [
+export const TESTIMONIALS = [
   {
     id: 't1',
     name: 'Mara Ellison',
@@ -228,6 +228,10 @@ export function listProducts({ category = '', query = '', sort = 'featured' } = 
     if (category && category !== 'all' && product.category !== category) return false;
     return matchesQuery(product, query);
   }).sort(Object.hasOwn(SORTS, sort) ? SORTS[sort] : SORTS.featured);
+}
+
+export function reviewsFor(slug) {
+  return REVIEWS_BY_SLUG.get(slug);
 }
 
 export function productDetail(slug) {

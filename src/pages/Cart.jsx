@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { ProductPicture } from '../components/Picture.jsx';
 import { useStore } from '../context/StoreContext.jsx';
 import { formatPrice } from '../lib/api.js';
+import { Link } from '../lib/router.jsx';
 
 export default function Cart() {
   const { cart, cartSubtotal, updateQuantity, removeItem, clearCart } = useStore();

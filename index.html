@@ -9,13 +9,22 @@
       content="Terra & Kiln is a small-batch ceramics studio making hand-thrown stoneware vessels, tableware, planters and sculptural pieces."
     />
     <title>Terra &amp; Kiln — Handcrafted Stoneware &amp; Ceramics</title>
+    <script>
+      // Applies the visitor's saved state before first paint: the server always renders the promo and an empty basket.
+      try {
+        if (localStorage.getItem('store-promo-dismissed') === '1') document.documentElement.classList.add('promo-off');
+        if (JSON.parse(localStorage.getItem('store-cart') || '[]').length) document.documentElement.classList.add('has-cart');
+      } catch (error) {}
+    </script>
     <link rel="preload" href="/src/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/src/fonts/lora-bold.woff2" as="font" type="font/woff2" crossorigin />
-    <script src="/vendor/analytics.js"></script>
-    <script src="/vendor/chat-widget.js"></script>
+    <!--page-head-->
+    <script defer src="/vendor/analytics.js"></script>
+    <script defer src="/vendor/chat-widget.js"></script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <div id="root"><!--app--></div>
+    <script type="application/json" id="page-data"><!--page-data--></script>
+    <script type="module" src="/src/entry-client.jsx"></script>
   </body>
 </html>

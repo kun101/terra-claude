@@ -1,38 +1,31 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { HeroPicture, ProductPicture } from '../components/Picture.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import Stars from '../components/Stars.jsx';
 import { useStore } from '../context/StoreContext.jsx';
-import { apiGet, apiPost, formatPrice } from '../lib/api.js';
-import { rankPairings, searchIndexFor } from '../lib/search.js';
+import { apiPost, formatPrice } from '../lib/api.js';
+import { Link } from '../lib/router.jsx';
+import { useSearch } from '../lib/use-search.js';
 
-export default function Home() {
+export default function Home({ data }) {
   const {
-    config,
-    catalog,
     emailDraft,
     setEmailDraft,
     carouselIndex,
     setCarouselIndex,
   } = useStore();
-  const [testimonials, setTestimonials] = useState([]);
+  const { slides, newArrivals, testimonials } = data;
+  const [search, warmUpSearch] = useSearch(emailDraft !== '');
   const [newsletterState, setNewsletterState] = useState('idle');
   const [newsletterMessage, setNewsletterMessage] = useState('');
   const [carouselSeen, setCarouselSeen] = useState(false);
   const carouselRef = useRef(null);
 
-  useEffect(() => {
-    let active = true;
-    apiGet('/api/testimonials')
-      .then((payload) => {
-        if (active) setTestimonials(payload.testimonials || []);
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, []);
+  // The pairings follow whatever is typed into the newsletter field.
+  const pairings = useMemo(
+    () => (emailDraft && search ? search.rankPairings(emailDraft).slice(0, 3) : data.pairings),
+    [emailDraft, search, data.pairings],
+  );
 
   // Slides waiting off to the side only load once the carousel is actually on screen.
   useEffect(() => {
@@ -50,33 +43,7 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
-  // Pairings follow the newsletter draft, but must never hold up typing in it.
-  const deferredDraft = useDeferredValue(emailDraft);
-  const pairings = useMemo(() => {
-    if (!catalog.length) return [];
-    const bySlug = new Map(catalog.map((product) => [product.slug, product]));
-    return rankPairings(searchIndexFor(catalog), deferredDraft)
-      .slice(0, 3)
-      .map((slug) => bySlug.get(slug));
-  }, [catalog, deferredDraft]);
-
-  const { featured, newest } = useMemo(
-    () => ({
-      featured: catalog
-        .filter((product) => product.featured)
-        .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99))
-        .slice(0, 5),
-      newest: catalog
-        .filter((product) => product.isNew)
-        .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
-        .slice(0, 8),
-    }),
-    [catalog],
-  );
-
-  const slides = featured.length ? featured : catalog.slice(0, 5);
-  const newArrivals = newest.length ? newest : catalog.slice(0, 8);
-  const safeIndex = slides.length ? carouselIndex % slides.length : 0;
+  const safeIndex = carouselIndex % slides.length;
   const activeSlide = slides[safeIndex];
 
   const handleNewsletter = (event) => {
@@ -100,12 +67,10 @@ export default function Home() {
   };
 
   const goNext = () => {
-    if (!slides.length) return;
     setCarouselIndex((safeIndex + 1) % slides.length);
   };
 
   const goPrev = () => {
-    if (!slides.length) return;
     setCarouselIndex((safeIndex - 1 + slides.length) % slides.length);
   };
 
@@ -114,7 +79,7 @@ export default function Home() {
       <section className="hero" data-testid="hero">
         <HeroPicture
           className="hero-image"
-          src={config?.heroImage || '/images/hero.png'}
+          src="/images/hero.png"
           alt="A row of hand-thrown stoneware vessels on a studio shelf"
         />
         <div className="hero-scrim" aria-hidden="true" />
@@ -155,16 +120,7 @@ export default function Home() {
 
           <div className="featured-carousel" data-testid="featured-carousel" ref={carouselRef}>
             <div className="carousel-track" style={{ transform: `translateX(-${safeIndex * 100}%)` }}>
-              {slides.length === 0 ? (
-                <article className="carousel-slide" data-testid="carousel-slide">
-                  <div className="carousel-slide-media" />
-                  <div className="carousel-copy">
-                    <p className="eyebrow">Loading the shelf</p>
-                    <h3>Pieces are coming out of the kiln…</h3>
-                  </div>
-                </article>
-              ) : (
-                slides.map((slide, index) => (
+              {slides.map((slide, index) => (
                   <article className="carousel-slide" data-testid="carousel-slide" key={slide.slug}>
                     <div className="carousel-slide-media">
                       <ProductPicture
@@ -187,8 +143,7 @@ export default function Home() {
                       </Link>
                     </div>
                   </article>
-                ))
-              )}
+              ))}
             </div>
             <div className="carousel-dots" aria-hidden="true">
               {slides.map((slide, index) => (
@@ -197,12 +152,10 @@ export default function Home() {
             </div>
           </div>
 
-          {activeSlide ? (
-            <p className="featured-caption">
-              Now showing <strong>{activeSlide.name}</strong> — {activeSlide.categoryLabel.toLowerCase()} from batch{' '}
-              {activeSlide.edition.batch}
-            </p>
-          ) : null}
+          <p className="featured-caption">
+            Now showing <strong>{activeSlide.name}</strong> — {activeSlide.categoryLabel.toLowerCase()} from batch{' '}
+            {activeSlide.batch}
+          </p>
         </div>
       </section>
 
@@ -294,6 +247,7 @@ export default function Home() {
                 placeholder="you@example.com"
                 autoComplete="email"
                 value={emailDraft}
+                onFocus={warmUpSearch}
                 onChange={(event) => setEmailDraft(event.target.value)}
               />
               <button type="submit" className="btn btn-clay" data-testid="newsletter-submit" disabled={newsletterState === 'loading'}>

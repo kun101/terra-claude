@@ -1,9 +1,8 @@
-import { useDeferredValue, useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
 import { CollectionPicture } from '../components/Picture.jsx';
 import ProductCard from '../components/ProductCard.jsx';
-import { useStore } from '../context/StoreContext.jsx';
-import { searchCatalog, searchIndexFor } from '../lib/search.js';
+import { Link, useRouter } from '../lib/router.jsx';
+import { useSearch } from '../lib/use-search.js';
 
 const CATEGORY_FILTERS = [
   { id: 'all', label: 'All pieces', testId: 'category-all' },
@@ -24,48 +23,48 @@ const SORTS = {
   rating: (a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount,
 };
 
-export default function Shop() {
-  const { catalog, config, status } = useStore();
-  const [params] = useSearchParams();
+function categoryFromUrl(search) {
+  const requested = new URLSearchParams(search).get('category');
+  return CATEGORY_FILTERS.some((filter) => filter.id === requested) ? requested : null;
+}
+
+export default function Shop({ data }) {
+  const { products } = data;
+  const { location } = useRouter();
+  const requestedCategory = categoryFromUrl(location.search);
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('all');
+  const [category, setCategory] = useState(requestedCategory || 'all');
   const [sort, setSort] = useState('featured');
+  const [search, warmUpSearch] = useSearch(query !== '');
 
   useEffect(() => {
-    const fromUrl = params.get('category');
-    if (fromUrl && CATEGORY_FILTERS.some((filter) => filter.id === fromUrl)) {
-      setCategory(fromUrl);
-    }
-  }, [params]);
+    if (requestedCategory) setCategory(requestedCategory);
+  }, [location]);
 
-  // Controls respond immediately; the grid follows in a render that further input can interrupt.
-  const shownQuery = useDeferredValue(query);
-  const shownCategory = useDeferredValue(category);
-  const shownSort = useDeferredValue(sort);
+  const results = useMemo(() => (query && search ? search.searchCatalog(query) : null), [query, search]);
 
-  const { rows, suggestion } = useMemo(() => {
-    if (!catalog.length) return { rows: [], suggestion: '' };
-    const bySlug = new Map(catalog.map((product) => [product.slug, product]));
-    const result = searchCatalog(searchIndexFor(catalog), shownQuery);
-    return { rows: result.slugs.map((slug) => bySlug.get(slug)), suggestion: result.suggestion };
-  }, [catalog, shownQuery]);
+  const rows = useMemo(() => {
+    if (!results) return products.slice().sort((a, b) => a.relevance - b.relevance);
+    const bySlug = new Map(products.map((product) => [product.slug, product]));
+    return results.slugs.map((slug) => bySlug.get(slug));
+  }, [products, results]);
 
   const visible = useMemo(
     () =>
       rows
-        .filter((product) => shownCategory === 'all' || product.category === shownCategory)
-        .sort(SORTS[shownSort]),
-    [rows, shownCategory, shownSort],
+        .filter((product) => category === 'all' || product.category === category)
+        .sort(SORTS[sort]),
+    [rows, category, sort],
   );
 
-  const shownLabel = CATEGORY_FILTERS.find((filter) => filter.id === shownCategory)?.label || 'All pieces';
+  const activeLabel = CATEGORY_FILTERS.find((filter) => filter.id === category)?.label || 'All pieces';
 
   return (
     <div className="shop-page">
       <section className="collection-banner">
         <CollectionPicture
           className="collection-banner-image"
-          src={config?.collectionImage || '/images/collection-header.png'}
+          src="/images/collection-header.png"
           sizes="max(100vw, 480px)"
           alt="Four stoneware vessels arranged on a studio plinth"
         />
@@ -96,6 +95,7 @@ export default function Shop() {
                 type="search"
                 placeholder="Try “terracotta”, “bowl”, or “planter”"
                 value={query}
+                onFocus={warmUpSearch}
                 onChange={(event) => setQuery(event.target.value)}
                 autoComplete="off"
               />
@@ -106,7 +106,7 @@ export default function Shop() {
               ) : null}
             </div>
             <p className="search-suggestion" data-testid="search-suggestion">
-              {suggestion || '\u00a0'}
+              {results?.suggestion || '\u00a0'}
             </p>
           </div>
 
@@ -142,7 +142,7 @@ export default function Shop() {
             ))}
           </div>
           <p className="results-count" data-testid="results-count">
-            {visible.length} {visible.length === 1 ? 'piece' : 'pieces'} · {shownLabel}
+            {visible.length} {visible.length === 1 ? 'piece' : 'pieces'} · {activeLabel}
           </p>
         </div>
 
@@ -152,9 +152,7 @@ export default function Shop() {
           ))}
         </div>
 
-        {status === 'loading' && visible.length === 0 ? <p className="empty-state">Warming up the kiln…</p> : null}
-
-        {visible.length === 0 && status === 'ready' ? (
+        {visible.length === 0 ? (
           <div className="empty-state">
             <h2>Nothing quite matches yet</h2>
             <p>Try a broader word, or browse the full collection.</p>
@@ -171,13 +169,10 @@ export default function Shop() {
           </div>
         ) : null}
 
-        {catalog.length > 0 ? (
-          <p className="shop-footnote">
-            Showing {visible.length} of {catalog.length} pieces from the current firing. {' '}
-            <Link to="/product/terracotta-vessel">Meet the terracotta vessel</Link> — the piece that started the
-            studio.
-          </p>
-        ) : null}
+        <p className="shop-footnote">
+          Showing {visible.length} of {products.length} pieces from the current firing. {' '}
+          <Link to="/product/terracotta-vessel">Meet the terracotta vessel</Link> — the piece that started the studio.
+        </p>
       </div>
     </div>
   );

@@ -30,10 +30,13 @@ export class StaticFiles {
     this.files = new Map();
     this.entries = new Map();
     if (fs.existsSync(root)) this.index(root, '');
+    // The page template is not a page; server/pages.js renders it.
+    this.files.delete('/index.html');
   }
 
   index(directory, prefix) {
     for (const item of fs.readdirSync(directory, { withFileTypes: true })) {
+      if (item.name.startsWith('.')) continue;
       const url = `${prefix}/${item.name}`;
       const file = path.join(directory, item.name);
       if (item.isDirectory()) this.index(file, url);
@@ -48,7 +51,7 @@ export class StaticFiles {
     if (!file) return null;
     const type = TYPES[path.extname(file).toLowerCase()];
     // Vite fingerprints everything in /assets/; other public files keep stable names and revalidate.
-    const cacheControl = type.startsWith('text/html') ? 'no-cache' : url.startsWith('/assets/') ? IMMUTABLE : ONE_DAY;
+    const cacheControl = url.startsWith('/assets/') ? IMMUTABLE : ONE_DAY;
     const entry = new CachedBody(fs.readFileSync(file), { type, cacheControl });
     this.entries.set(url, entry);
     return entry;

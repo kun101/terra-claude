@@ -30,7 +30,7 @@ and the JSON API – is served by the single Express process, with no runtime ne
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | API on :3000 + Vite dev server on :5173 |
-| `npm run build` | Production build into `dist/` (unminified, single bundle) |
+| `npm run build` | Production build: client into `dist/`, server renderer into `dist-server/` |
 | `npm start` | Serve `dist/` and `/api` on `PORT` |
 | `npm test` | Playwright smoke tests (run `npm run build` first) |
 | `npm run perf -- --runs 3` | Mobile Lighthouse 13 · Home/Shop/Product + Puppeteer INP at 4× CPU |
@@ -43,17 +43,25 @@ own production server on port 3210 unless `PERF_URL` is provided.
 ## Structure
 
 ```
-server/            Express 5 app, JSON API, deterministic seed data
-src/               React 19 + React Router 7 client
-  components/      Header, footer, promo, cards, stars
-  context/         Top-level store context (catalog, carousel, newsletter, cart)
-  lib/             API helpers, fuzzy search/recommendations, similarity
+server/            Express 5 app, JSON API, page rendering and caching, deterministic seed data
+src/               React client and server renderer (entry-client.jsx, entry-server.jsx)
+  components/      Header, footer, promo, cards, stars, responsive pictures
+  context/         Top-level store context (carousel, newsletter, cart)
+  fonts/           WOFF2 subsets (tools/generate-fonts.sh)
+  lib/             Router, data loading, fuzzy search, dates, chart
   pages/           Home, Shop, Product, Cart, 404
-public/            Images, self-hosted TTFs, analytics + chat vendor scripts
-tools/             Deterministic asset and seed-data generators
+public/            Images and AVIF derivatives, source TTFs, analytics + chat vendor scripts
+tools/             Deterministic asset, font and seed-data generators
 tests/e2e/         Playwright smoke suite
 scripts/           Perf harness, protected-file check, dev runner
 ```
+
+## How a page is served
+
+`server/pages.js` renders each page once from the seed data (`server/page-data.js`), compresses it and keeps it in
+memory. The HTML carries its CSS and the JSON it was rendered from; the client hydrates it and fetches
+`/_data/<page>.json` for later navigations. State that only the browser knows (basket, dismissed promo) is applied by
+an inline script before first paint and by `StoreContext` after hydration.
 
 ## Routes
 
@@ -75,7 +83,7 @@ scripts/           Perf harness, protected-file check, dev runner
 ## Benchmark baseline
 
 The committed seed data is deterministic: 48 products, 12 per category, with 2,513 reviews, and 52 procedural PNGs
-(48 product renders, hero, room preview, collection header, logo). The app intentionally ships an unminified
+(48 product renders, hero, room preview, collection header, logo). The baseline intentionally shipped an unminified
 single bundle with Bootstrap, Font Awesome, Chart.js, lodash, all moment locales and core-js, two uncompressed
 TTF fonts without `font-display`, and no compression or caching headers.
 
