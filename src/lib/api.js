@@ -32,9 +32,3 @@ export async function apiPost(path, body) {
   if (response.status === 204) return null;
   return response.json();
 }
-
-/** `$1,234.50`. Written by hand because the first use of `Intl.NumberFormat` takes 10-20 ms on its own. */
-export function formatPrice(value) {
-  const [dollars, cents] = value.toFixed(2).split('.');
-  return `$${dollars.replace(/\B(?=(\d{3})+$)/g, ',')}.${cents}`;
-}

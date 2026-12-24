@@ -25,7 +25,8 @@ const embedJson = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
 
 /** Renders pages on the server and keeps the finished responses. There is one cached entry per distinct page. */
 export class Pages {
-  constructor(template, manifest, renderer) {
+  constructor(dist, template, manifest, renderer) {
+    this.dist = dist;
     this.manifest = manifest;
     this.template = template;
     this.renderer = renderer;
@@ -33,12 +34,13 @@ export class Pages {
   }
 
   static async load(root) {
-    const template = path.join(root, 'dist', 'index.html');
+    const dist = path.join(root, 'dist');
+    const template = path.join(dist, 'index.html');
     const renderer = path.join(root, 'dist-server', 'entry-server.js');
     // Without a build (`npm run dev`) only the page data is available.
     if (!fs.existsSync(template) || !fs.existsSync(renderer)) return new Pages();
-    const manifest = JSON.parse(fs.readFileSync(path.join(root, 'dist', '.vite', 'manifest.json'), 'utf8'));
-    return new Pages(fs.readFileSync(template, 'utf8'), manifest, await import(pathToFileURL(renderer).href));
+    const manifest = JSON.parse(fs.readFileSync(path.join(dist, '.vite', 'manifest.json'), 'utf8'));
+    return new Pages(dist, fs.readFileSync(template, 'utf8'), manifest, await import(pathToFileURL(renderer).href));
   }
 
   /** URLs of a page's own chunk and everything it imports, to be loaded together with the entry. */
@@ -54,11 +56,18 @@ export class Pages {
     return [...files].map((file) => `'/${file}'`).join();
   }
 
+  styles(page) {
+    const source = PAGE_MODULES[page].replace(/jsx$/, 'css');
+    const { file } = Object.values(this.manifest).find((entry) => entry.src?.endsWith(source));
+    return fs.readFileSync(path.join(this.dist, file), 'utf8').trim();
+  }
+
   html(pathname, search, now) {
     const route = matchRoute(pathname);
     const data = pageData(route, now);
     const body = this.renderer.render({ pathname, search, data });
     return this.template
+      .replace('/*page-styles*/', () => this.styles(route.page))
       .replace('/*page-modules*/', () => this.modules(route.page))
       .replace('<!--app-->', () => body)
       .replace('<!--page-data-->', () => embedJson(data));

@@ -1,0 +1,38 @@
+.not-found {
+  min-height: 68vh;
+  display: grid;
+  place-items: center;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.not-found-inner {
+  max-width: 560px;
+}
+
+.not-found h1 {
+  font-size: 46px;
+  margin-bottom: 14px;
+}
+
+.not-found p:not(.eyebrow) {
+  color: var(--muted);
+}
+
+.not-found-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.not-found-actions .btn-ghost {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.not-found-mark {
+  margin-top: 34px;
+  color: var(--clay);
+  opacity: 0.55;
+}

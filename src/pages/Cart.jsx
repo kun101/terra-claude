@@ -1,8 +1,7 @@
 import { useState } from 'preact/hooks';
 import { ProductPicture } from '../components/Picture.jsx';
 import { useStore } from '../context/StoreContext.jsx';
-import { formatPrice } from '../lib/api.js';
-import { readQuantity } from '../lib/quantity.js';
+import { formatPrice, readQuantity } from '../lib/format.js';
 import { Link } from '../lib/router.jsx';
 
 export default function Cart() {

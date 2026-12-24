@@ -196,6 +196,11 @@ button,
   content: "\f005" / "";
 }
 
+/* The outline star has a code point of its own: see tools/build-icon-font.py. */
+.fa-regular.fa-star::before {
+  content: "\f006" / "";
+}
+
 .fa-star-half-stroke::before {
   content: "\f5c0" / "";
 }

@@ -1,6 +1,9 @@
 import { defineConfig } from 'vite';
 
-/** Puts the stylesheet into the page itself, so first paint does not wait for another request. */
+/**
+ * Puts the shared stylesheet into the page itself, so first paint does not wait for another request. The server adds
+ * the current page's own styles after it, where the page-styles placeholder is.
+ */
 function inlineCss() {
   return {
     name: 'terra-inline-css',
@@ -11,7 +14,7 @@ function inlineCss() {
       handler(html, { bundle }) {
         return html.replace(/\s*<link rel="stylesheet"[^>]*href="\/([^"]+)"[^>]*>/g, (tag, file) => {
           const css = String(bundle[file].source).trim();
-          return `\n    <style>${css}</style>`;
+          return `\n    <style>${css}/*page-styles*/</style>`;
         });
       },
     },
