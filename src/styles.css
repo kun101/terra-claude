@@ -1,5 +1,18 @@
 /* Shared by every page. Styles that only one page uses are next to it, in src/pages/. */
 
+/* See src/lib/later.js. */
+.later {
+  content-visibility: auto;
+  contain-intrinsic-height: auto 900px;
+}
+
+/* On phones, images in these sections would otherwise compete with the hero image for bandwidth. */
+@media (max-width: 640px) and (max-height: 850px) {
+  .first-paint main .later {
+    content-visibility: hidden;
+  }
+}
+
 :root {
   --ink: #29221c;
   --ink-soft: #4c4238;

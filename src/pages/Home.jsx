@@ -5,6 +5,7 @@ import Stars from '../components/Stars.jsx';
 import { useStore } from '../context/StoreContext.jsx';
 import { apiPost } from '../lib/api.js';
 import { formatPrice } from '../lib/format.js';
+import { later } from '../lib/later.js';
 import { Link } from '../lib/router.jsx';
 import { useSearch } from '../lib/use-search.js';
 
@@ -28,7 +29,7 @@ export default function Home({ data }) {
     [emailDraft, search, data.pairings],
   );
 
-  // Slides waiting off to the side only load once the carousel is actually on screen.
+  // Slides are lazy, but once the carousel is on screen all of them load, so that moving it never shows a gap.
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') {
       setCarouselSeen(true);
@@ -119,16 +120,17 @@ export default function Home({ data }) {
             </div>
           </div>
 
-          <div className="featured-carousel" data-testid="featured-carousel" ref={carouselRef}>
+          <div className={later('featured-carousel')} data-testid="featured-carousel" ref={carouselRef}>
             <div className="carousel-track" style={{ transform: `translateX(-${safeIndex * 100}%)` }}>
               {slides.map((slide, index) => (
                   <article className="carousel-slide" data-testid="carousel-slide" key={slide.slug}>
                     <div className="carousel-slide-media">
                       <ProductPicture
                         src={slide.image}
+                        phone="large"
                         sizes="(max-width: 640px) max(100vw - 42px, 250px), min(52vw, 597px)"
                         alt={slide.name}
-                        loading={index === safeIndex || carouselSeen ? 'eager' : 'lazy'}
+                        loading={carouselSeen ? 'eager' : 'lazy'}
                       />
                     </div>
                     <div className="carousel-copy">
@@ -160,7 +162,7 @@ export default function Home({ data }) {
         </div>
       </section>
 
-      <section className="section arrivals-section" id="new-arrivals">
+      <section className={later('section arrivals-section')} id="new-arrivals">
         <div className="container">
           <div className="section-heading">
             <div>
@@ -179,7 +181,7 @@ export default function Home({ data }) {
         </div>
       </section>
 
-      <section className="section pairing-section">
+      <section className={later('section pairing-section')}>
         <div className="container pairing-inner">
           <div>
             <p className="eyebrow">Studio pairings</p>
@@ -202,7 +204,7 @@ export default function Home({ data }) {
         </div>
       </section>
 
-      <section className="section testimonials-section" id="testimonials">
+      <section className={later('section testimonials-section')} id="testimonials">
         <div className="container">
           <div className="section-heading">
             <div>
@@ -227,7 +229,7 @@ export default function Home({ data }) {
         </div>
       </section>
 
-      <section className="newsletter-section" id="newsletter">
+      <section className={later('newsletter-section')} id="newsletter">
         <div className="container newsletter-inner">
           <div>
             <p className="eyebrow">Studio notes</p>

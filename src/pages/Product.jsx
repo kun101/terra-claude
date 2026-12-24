@@ -6,6 +6,7 @@ import { useStore } from '../context/StoreContext.jsx';
 import { formatPrice, readQuantity } from '../lib/format.js';
 import { daysBetween, formatDay, parseDay, timeAgo } from '../lib/dates.js';
 import { fetchOnce } from '../lib/loaders.js';
+import { later } from '../lib/later.js';
 import { Link } from '../lib/router.jsx';
 
 /** Calls `callback` once, when the element is within `margin` of the viewport. */
@@ -194,11 +195,13 @@ function ProductDetail({ detail }) {
                 className="product-main-image"
                 data-testid="product-image"
                 src={detail.image}
+                phone="large"
                 sizes="(max-width: 980px) calc(100vw - 40px), 556px"
+                loading="lazy"
                 alt={detail.name}
               />
             </div>
-            <div className="product-thumbs" aria-hidden="true">
+            <div className={later('product-thumbs')} aria-hidden="true">
               <div className="thumb active">
                 <ProductPicture src={detail.image} sizes="76px" alt="" loading="lazy" />
               </div>
@@ -211,7 +214,7 @@ function ProductDetail({ detail }) {
             </div>
           </div>
 
-          <div className="product-info">
+          <div className={later('product-info')}>
             <p className="eyebrow">
               {detail.badge} · {detail.sku}
             </p>
@@ -305,7 +308,7 @@ function ProductDetail({ detail }) {
           </div>
         </div>
 
-        <section className="chart-section">
+        <section className={later('chart-section')}>
           <div className="section-heading">
             <div>
               <p className="eyebrow">Past twelve months</p>
@@ -320,7 +323,7 @@ function ProductDetail({ detail }) {
           </div>
         </section>
 
-        <section className="room-section">
+        <section className={later('room-section')}>
           <div className="room-copy">
             <p className="eyebrow">In the studio</p>
             <h2>Scale, in a real room</h2>
@@ -335,13 +338,14 @@ function ProductDetail({ detail }) {
           <RoomPicture
             className="room-preview"
             data-testid="room-preview"
+            phone="room"
             sizes="(max-width: 980px) calc(100vw - 88px), 620px"
             alt={`${detail.name} shown at scale in a studio room`}
             loading="lazy"
           />
         </section>
 
-        <section className="reviews-section" ref={reviewsRef}>
+        <section className={later('reviews-section')} ref={reviewsRef}>
           <div className="section-heading">
             <div>
               <p className="eyebrow">Studio notes from owners</p>
@@ -385,7 +389,7 @@ function ProductDetail({ detail }) {
           )}
         </section>
 
-        <section className="related-section" data-testid="related-products">
+        <section className={later('related-section')} data-testid="related-products">
           <div className="section-heading">
             <div>
               <p className="eyebrow">Same shelf, different mood</p>

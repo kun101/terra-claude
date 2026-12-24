@@ -1,5 +1,6 @@
 import { hydrate, render } from 'preact';
 import App from './App.jsx';
+import { layOutLater } from './lib/later.js';
 import { loadData, loadPage, stylesAreInline } from './lib/loaders.js';
 import { matchRoute } from './lib/routes.js';
 import './fonts.css';
@@ -21,6 +22,8 @@ if (import.meta.env.DEV) {
 } else {
   stylesAreInline(route.page);
   loadPage(route.page).then(async (Page) => {
+    // Analytics has to be in place before anything can navigate or fill the basket.
+    await window.analyticsReady;
     const typed = [...root.querySelectorAll('input, select')]
       .filter((field) => field.value !== (field.defaultValue ?? field.options[0].value))
       .map((field) => [field, field.value]);
@@ -38,5 +41,7 @@ if (import.meta.env.DEV) {
       await rendered();
       button.click();
     }
+    window.allowLoadEvent();
+    await layOutLater();
   });
 }
