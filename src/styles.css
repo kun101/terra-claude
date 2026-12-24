@@ -445,6 +445,8 @@ button {
 .featured-carousel {
   position: relative;
   overflow: hidden;
+  /* Not a scroll container, so the browser leaves lazy images in slides off to the side alone. */
+  overflow: clip;
   border-radius: 20px;
   border: 1px solid var(--line);
   background: var(--paper);

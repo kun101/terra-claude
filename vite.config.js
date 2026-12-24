@@ -18,8 +18,40 @@ function inlineCss() {
   };
 }
 
+/**
+ * Starts the client code right after first paint, so it never competes with the content for bandwidth or the main
+ * thread. The server adds the current page's own chunk where the page-modules placeholder is.
+ */
+function loadAfterPaint() {
+  return {
+    name: 'terra-load-after-paint',
+    apply: 'build',
+    enforce: 'post',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        let entry;
+        const rest = html.replace(/\s*<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/, (tag, src) => {
+          entry = src;
+          return '';
+        });
+        const loader = `
+      {
+        let start = () => {
+          start = () => {};
+          for (const src of ['${entry}', /*page-modules*/]) import(src);
+        };
+        requestAnimationFrame(() => setTimeout(() => start()));
+        addEventListener('load', () => start());
+      }`;
+        return rest.replace(/\s*<\/body>/, () => `\n    <script>${loader}\n    </script>\n  </body>`);
+      },
+    },
+  };
+}
+
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [inlineCss()],
+  plugins: [inlineCss(), loadAfterPaint()],
   oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
   build: {
     outDir: isSsrBuild ? 'dist-server' : 'dist',
