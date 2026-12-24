@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect } from 'preact/hooks';
 import { useRouter } from '../lib/router.jsx';
 
 export default function ScrollToTop() {

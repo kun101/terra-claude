@@ -1,0 +1,10 @@
+/**
+ * Reads a quantity field, limited to 1-99. The field shows the limited value straight away, also when it equals the
+ * current one and nothing re-renders.
+ */
+export function readQuantity(input) {
+  const quantity = Math.max(1, Math.min(99, Number(input.value) || 1));
+  // Loose comparison on purpose: "02" is already a valid way to type 2.
+  if (input.value != quantity) input.value = quantity;
+  return quantity;
+}

@@ -1,4 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { createContext } from 'preact';
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { loadData, loadPage } from './loaders.js';
 import { matchRoute } from './routes.js';
 
@@ -97,8 +98,7 @@ export function Link({ to, onClick, children, ...rest }) {
       {...rest}
       href={to}
       onClick={handleClick}
-      onMouseEnter={prefetch}
-      onTouchStart={prefetch}
+      onPointerEnter={prefetch}
       onFocus={prefetch}
     >
       {children}

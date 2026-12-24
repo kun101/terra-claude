@@ -10,7 +10,7 @@ export default function SiteHeader() {
         <Link to="/" className="brand" aria-label="Terra and Kiln home">
           <span className="brand-mark" aria-hidden="true">
             <picture>
-              <source type="image/avif" srcSet="/images/opt/logo-128.avif" />
+              <source type="image/avif" srcset="/images/opt/logo-128.avif" />
               <img src="/images/logo.png" alt="" width="42" height="42" />
             </picture>
           </span>

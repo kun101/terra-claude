@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import { CollectionPicture } from '../components/Picture.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { Link, useRouter } from '../lib/router.jsx';
@@ -96,8 +96,8 @@ export default function Shop({ data }) {
                 placeholder="Try “terracotta”, “bowl”, or “planter”"
                 value={query}
                 onFocus={warmUpSearch}
-                onChange={(event) => setQuery(event.target.value)}
-                autoComplete="off"
+                onInput={(event) => setQuery(event.target.value)}
+                autocomplete="off"
               />
               {query ? (
                 <button type="button" className="search-clear" onClick={() => setQuery('')} aria-label="Clear search">

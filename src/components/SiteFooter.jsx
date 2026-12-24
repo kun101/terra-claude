@@ -46,7 +46,7 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className="footer-legal">
-        <span suppressHydrationWarning>© {new Date().getFullYear()} Terra &amp; Kiln Studio</span>
+        <span>© {new Date().getFullYear()} Terra &amp; Kiln Studio</span>
         <span>Made in small batches · Shipped in recycled paper</span>
       </div>
     </footer>

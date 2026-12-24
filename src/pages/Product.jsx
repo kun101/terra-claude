@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { CollectionPicture, ProductPicture, RoomPicture } from '../components/Picture.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import Stars from '../components/Stars.jsx';
@@ -6,6 +6,7 @@ import { useStore } from '../context/StoreContext.jsx';
 import { formatPrice } from '../lib/api.js';
 import { daysBetween, formatDay, parseDay, timeAgo } from '../lib/dates.js';
 import { fetchOnce } from '../lib/loaders.js';
+import { readQuantity } from '../lib/quantity.js';
 import { Link } from '../lib/router.jsx';
 
 /** Calls `callback` once, when the element is within `margin` of the viewport. */
@@ -271,7 +272,7 @@ function ProductDetail({ detail }) {
                   min="1"
                   max="99"
                   value={quantity}
-                  onChange={(event) => setQuantity(Math.max(1, Math.min(99, Number(event.target.value) || 1)))}
+                  onInput={(event) => setQuantity(readQuantity(event.currentTarget))}
                 />
               </label>
               <button type="button" className="btn btn-clay add-to-cart" data-testid="add-to-cart" onClick={handleAddToCart}>

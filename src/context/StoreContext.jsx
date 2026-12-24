@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useState } from 'react';
+import { createContext } from 'preact';
+import { useContext, useEffect, useLayoutEffect, useState } from 'preact/hooks';
 
 export const CART_STORAGE_KEY = 'store-cart';
 export const PROMO_STORAGE_KEY = 'store-promo-dismissed';
@@ -61,8 +62,7 @@ export function StoreProvider({ children }) {
   };
 
   const updateQuantity = (id, quantity) => {
-    const next = Math.max(1, Math.min(99, Number(quantity) || 1));
-    setCart((current) => current.map((entry) => (entry.id === id ? { ...entry, quantity: next } : entry)));
+    setCart((current) => current.map((entry) => (entry.id === id ? { ...entry, quantity } : entry)));
   };
 
   const removeItem = (id) => {

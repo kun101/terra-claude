@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { HeroPicture, ProductPicture } from '../components/Picture.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import Stars from '../components/Stars.jsx';
@@ -245,10 +245,10 @@ export default function Home({ data }) {
                 type="email"
                 name="email"
                 placeholder="you@example.com"
-                autoComplete="email"
+                autocomplete="email"
                 value={emailDraft}
                 onFocus={warmUpSearch}
-                onChange={(event) => setEmailDraft(event.target.value)}
+                onInput={(event) => setEmailDraft(event.target.value)}
               />
               <button type="submit" className="btn btn-clay" data-testid="newsletter-submit" disabled={newsletterState === 'loading'}>
                 {newsletterState === 'loading' ? 'Joining…' : 'Join the list'}
