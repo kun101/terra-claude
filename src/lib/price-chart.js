@@ -1,4 +1,5 @@
-// Chart.js with only the pieces the price history chart needs. Loaded on demand by the product page.
+// Chart.js with only the pieces the price history chart needs. Loaded by price-chart-mount.js on first contact.
+// price-chart-static.js draws the same picture: change both together.
 import {
   CategoryScale,
   Chart,

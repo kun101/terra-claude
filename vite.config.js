@@ -11,7 +11,10 @@ function inlineCss() {
     enforce: 'post',
     transformIndexHtml: {
       order: 'post',
-      handler(html, { bundle }) {
+      handler(html, { bundle, chunk }) {
+        // Otherwise Vite would link the same stylesheet again, after the page's own, when a chunk that depends on the
+        // entry is imported.
+        chunk.viteMetadata.importedCss.clear();
         return html.replace(/\s*<link rel="stylesheet"[^>]*href="\/([^"]+)"[^>]*>/g, (tag, file) => {
           const css = String(bundle[file].source).trim();
           return `\n    <style>${css}/*page-styles*/</style>`;
