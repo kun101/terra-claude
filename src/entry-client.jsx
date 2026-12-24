@@ -41,6 +41,8 @@ if (import.meta.env.DEV) {
       await rendered();
       button.click();
     }
+    // In a task of its own: this runs every load listener right away.
+    await rendered();
     window.allowLoadEvent();
     await layOutLater();
   });
