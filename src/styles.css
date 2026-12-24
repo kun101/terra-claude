@@ -56,6 +56,14 @@ img {
   max-width: 100%;
 }
 
+picture {
+  display: contents;
+}
+
+source {
+  display: none;
+}
+
 button,
 input,
 select {
@@ -545,6 +553,7 @@ button {
 
 .product-card-media img {
   width: 100%;
+  height: auto;
   display: block;
   transition: transform 0.6s ease;
 }
@@ -1075,6 +1084,7 @@ button {
 
 .product-main-image {
   width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -1337,6 +1347,7 @@ button {
 
 .room-preview {
   width: 100%;
+  height: auto;
   display: block;
   border-radius: 14px;
 }

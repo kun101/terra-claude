@@ -9,7 +9,10 @@ export default function SiteHeader() {
       <div className="site-header-inner">
         <Link to="/" className="brand" aria-label="Terra and Kiln home">
           <span className="brand-mark" aria-hidden="true">
-            <img src="/images/logo.png" alt="" width="42" height="42" />
+            <picture>
+              <source type="image/avif" srcSet="/images/opt/logo-128.avif" />
+              <img src="/images/logo.png" alt="" width="42" height="42" />
+            </picture>
           </span>
           <span className="brand-type">
             <strong>Terra &amp; Kiln</strong>
