@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Router } from 'express';
+import { CachedBody, sendCached } from './respond.js';
 
 const DATA_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data');
 
@@ -10,6 +11,12 @@ function readData() {
   const reviews = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'reviews.json'), 'utf8'));
   return { products, reviews };
 }
+
+// The seed data ships with the build and never changes while the server runs, so it is parsed and indexed once.
+const { products: PRODUCTS, reviews: REVIEWS } = readData();
+const PRODUCTS_BY_SLUG = new Map(PRODUCTS.map((product) => [product.slug, product]));
+const REVIEWS_BY_SLUG = new Map(PRODUCTS.map((product) => [product.slug, []]));
+for (const review of REVIEWS) REVIEWS_BY_SLUG.get(review.productSlug)?.push(review);
 
 const CATEGORIES = [
   { id: 'vases', label: 'Vases', image: '/images/products/terracotta-vessel.png' },
@@ -75,12 +82,24 @@ const TESTIMONIALS = [
   },
 ];
 
-function withReviews(products, reviews) {
-  return products.map((product) => ({
-    ...product,
-    reviews: reviews.filter((review) => review.productSlug === product.slug),
-  }));
-}
+const CONFIG = {
+  store: {
+    name: 'Terra & Kiln',
+    tagline: 'Hand-thrown stoneware from a small coastal studio',
+    currency: 'USD',
+    freeShippingThreshold: 75,
+    studio: 'Kiln House, Mendocino Coast',
+    hours: 'Studio visits by appointment, Thu–Sat',
+  },
+  promo: {
+    text: 'Free studio shipping over $75 · Use code TERRA10 for 10% off your first order',
+    code: 'TERRA10',
+  },
+  heroImage: '/images/hero.png',
+  collectionImage: '/images/collection-header.png',
+  categories: CATEGORIES,
+  announcement: 'New autumn glaze run is live — small batches only.',
+};
 
 function tokenVector(product) {
   const weights = new Map();
@@ -167,101 +186,160 @@ function normalizeQuery(value) {
     .toLowerCase();
 }
 
+const HAYSTACKS = new Map(
+  PRODUCTS.map((product) => [
+    product.slug,
+    [
+      product.name,
+      product.categoryLabel,
+      product.shortDescription,
+      product.description,
+      product.tags.join(' '),
+      product.materials.clay,
+      product.materials.glaze,
+      product.colorway,
+    ]
+      .join(' ')
+      .toLowerCase(),
+  ]),
+);
+
 function matchesQuery(product, query) {
   if (!query) return true;
-  const haystack = [
-    product.name,
-    product.categoryLabel,
-    product.shortDescription,
-    product.description,
-    product.tags.join(' '),
-    product.materials.clay,
-    product.materials.glaze,
-    product.colorway,
-  ]
-    .join(' ')
-    .toLowerCase();
+  const haystack = HAYSTACKS.get(product.slug);
   return query
     .split(/\s+/)
     .filter(Boolean)
     .every((token) => haystack.includes(token));
 }
 
+const SORTS = {
+  'price-asc': (a, b) => a.price - b.price || a.slug.localeCompare(b.slug),
+  'price-desc': (a, b) => b.price - a.price || a.slug.localeCompare(b.slug),
+  rating: (a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount,
+  featured: (a, b) =>
+    (b.featured ? 1 : 0) - (a.featured ? 1 : 0) ||
+    (a.featuredRank ?? 999) - (b.featuredRank ?? 999) ||
+    a.slug.localeCompare(b.slug),
+};
+
+export function listProducts({ category = '', query = '', sort = 'featured' } = {}) {
+  return PRODUCTS.filter((product) => {
+    if (category && category !== 'all' && product.category !== category) return false;
+    return matchesQuery(product, query);
+  }).sort(Object.hasOwn(SORTS, sort) ? SORTS[sort] : SORTS.featured);
+}
+
+export function productDetail(slug) {
+  const product = PRODUCTS_BY_SLUG.get(slug);
+  if (!product) return null;
+  return {
+    ...product,
+    reviews: REVIEWS_BY_SLUG.get(slug)
+      .slice()
+      .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)),
+    related: buildRelated(product, PRODUCTS),
+    priceHistory: buildPriceHistory(product),
+  };
+}
+
+const JSON_OPTIONS = { type: 'application/json; charset=utf-8', cacheControl: 'no-cache', quality: 6 };
+const responses = new Map();
+const MAX_LIST_RESPONSES = 64;
+let listResponses = 0;
+
+/** Serialises a response once per key; later requests reuse the same bytes, ETag and compressed variants. */
+function cachedJson(key, build) {
+  let entry = responses.get(key);
+  if (!entry) {
+    entry = new CachedBody(build(), JSON_OPTIONS);
+    responses.set(key, entry);
+  }
+  return entry;
+}
+
+const productJson = new Map();
+function productWithReviewsJson(product) {
+  let json = productJson.get(product.slug);
+  if (!json) {
+    json = JSON.stringify({ ...product, reviews: REVIEWS_BY_SLUG.get(product.slug) });
+    productJson.set(product.slug, json);
+  }
+  return json;
+}
+
+function productListEntry(params) {
+  const products = listProducts(params);
+  // Different queries often resolve to the same list, so the cache is keyed by the result, not the input.
+  const key = `list:${products.map((product) => product.slug).join()}`;
+  if (!responses.has(key)) {
+    if (listResponses >= MAX_LIST_RESPONSES) {
+      for (const cached of responses.keys()) {
+        if (cached.startsWith('list:') && cached !== DEFAULT_LIST_KEY) {
+          responses.delete(cached);
+          listResponses -= 1;
+          break;
+        }
+      }
+    }
+    listResponses += 1;
+  }
+  return cachedJson(
+    key,
+    () => `{"products":[${products.map(productWithReviewsJson).join()}],"total":${products.length}}`,
+  );
+}
+
+const DEFAULT_LIST_KEY = `list:${listProducts().map((product) => product.slug).join()}`;
+
+/** Entries for parameterless GET URLs, looked up before the request reaches Express. */
+const direct = new Map();
+
+export function directApiEntry(url) {
+  return direct.get(url);
+}
+
+/** Serialises and compresses the common responses up front, off the main thread. */
+export async function warmApi() {
+  direct.set('/api/config', cachedJson('config', () => JSON.stringify(CONFIG)));
+  direct.set('/api/testimonials', cachedJson('testimonials', () => JSON.stringify({ testimonials: TESTIMONIALS })));
+  direct.set('/api/products', productListEntry());
+  for (const { slug } of PRODUCTS) direct.set(`/api/products/${slug}`, productEntry(slug));
+  for (const entry of direct.values()) await entry.warm();
+}
+
+function productEntry(slug) {
+  return cachedJson(`product:${slug}`, () => JSON.stringify(productDetail(slug)));
+}
+
 export const api = Router();
 
 api.get('/config', (req, res) => {
-  res.json({
-    store: {
-      name: 'Terra & Kiln',
-      tagline: 'Hand-thrown stoneware from a small coastal studio',
-      currency: 'USD',
-      freeShippingThreshold: 75,
-      studio: 'Kiln House, Mendocino Coast',
-      hours: 'Studio visits by appointment, Thu–Sat',
-    },
-    promo: {
-      text: 'Free studio shipping over $75 · Use code TERRA10 for 10% off your first order',
-      code: 'TERRA10',
-    },
-    heroImage: '/images/hero.png',
-    collectionImage: '/images/collection-header.png',
-    categories: CATEGORIES,
-    announcement: 'New autumn glaze run is live — small batches only.',
-  });
+  sendCached(req, res, cachedJson('config', () => JSON.stringify(CONFIG)));
 });
 
 api.get('/products', (req, res) => {
-  const { products, reviews } = readData();
-  const category = normalizeQuery(req.query.category);
-  const query = normalizeQuery(req.query.q);
-  const sort = String(req.query.sort || 'featured');
-
-  let filtered = products.filter((product) => {
-    if (category && category !== 'all' && product.category !== category) return false;
-    return matchesQuery(product, query);
-  });
-
-  if (sort === 'price-asc') {
-    filtered = filtered.slice().sort((a, b) => a.price - b.price || a.slug.localeCompare(b.slug));
-  } else if (sort === 'price-desc') {
-    filtered = filtered.slice().sort((a, b) => b.price - a.price || a.slug.localeCompare(b.slug));
-  } else if (sort === 'rating') {
-    filtered = filtered.slice().sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount);
-  } else {
-    filtered = filtered
-      .slice()
-      .sort(
-        (a, b) =>
-          (b.featured ? 1 : 0) - (a.featured ? 1 : 0) ||
-          (a.featuredRank ?? 999) - (b.featuredRank ?? 999) ||
-          a.slug.localeCompare(b.slug),
-      );
-  }
-
-  res.json({ products: withReviews(filtered, reviews), total: filtered.length });
+  sendCached(
+    req,
+    res,
+    productListEntry({
+      category: normalizeQuery(req.query.category),
+      query: normalizeQuery(req.query.q),
+      sort: String(req.query.sort || 'featured'),
+    }),
+  );
 });
 
 api.get('/products/:slug', (req, res) => {
-  const { products, reviews } = readData();
-  const product = products.find((item) => item.slug === req.params.slug);
-  if (!product) {
+  if (!PRODUCTS_BY_SLUG.has(req.params.slug)) {
     res.status(404).json({ error: 'Product not found', slug: req.params.slug });
     return;
   }
-  const productReviews = reviews
-    .filter((review) => review.productSlug === product.slug)
-    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-
-  res.json({
-    ...product,
-    reviews: productReviews,
-    related: buildRelated(product, products),
-    priceHistory: buildPriceHistory(product),
-  });
+  sendCached(req, res, productEntry(req.params.slug));
 });
 
 api.get('/testimonials', (req, res) => {
-  res.json({ testimonials: TESTIMONIALS });
+  sendCached(req, res, cachedJson('testimonials', () => JSON.stringify({ testimonials: TESTIMONIALS })));
 });
 
 api.post('/newsletter', (req, res) => {
