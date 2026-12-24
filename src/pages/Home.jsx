@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { HeroPicture, ProductPicture } from '../components/Picture.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import Stars from '../components/Stars.jsx';
 import { useStore } from '../context/StoreContext.jsx';
-import { apiGet, apiPost } from '../lib/api.js';
-import { buildRecommendationBoard } from '../lib/fuzzy.js';
+import { apiGet, apiPost, formatPrice } from '../lib/api.js';
+import { rankPairings, searchIndexFor } from '../lib/search.js';
 
 export default function Home() {
   const {
@@ -50,17 +50,29 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
-  const board = buildRecommendationBoard(catalog, emailDraft);
+  // Pairings follow the newsletter draft, but must never hold up typing in it.
+  const deferredDraft = useDeferredValue(emailDraft);
+  const pairings = useMemo(() => {
+    if (!catalog.length) return [];
+    const bySlug = new Map(catalog.map((product) => [product.slug, product]));
+    return rankPairings(searchIndexFor(catalog), deferredDraft)
+      .slice(0, 3)
+      .map((slug) => bySlug.get(slug));
+  }, [catalog, deferredDraft]);
 
-  const featured = catalog
-    .filter((product) => product.featured)
-    .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99))
-    .slice(0, 5);
-  const newest = catalog
-    .filter((product) => product.isNew)
-    .slice()
-    .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
-    .slice(0, 8);
+  const { featured, newest } = useMemo(
+    () => ({
+      featured: catalog
+        .filter((product) => product.featured)
+        .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99))
+        .slice(0, 5),
+      newest: catalog
+        .filter((product) => product.isNew)
+        .sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1))
+        .slice(0, 8),
+    }),
+    [catalog],
+  );
 
   const slides = featured.length ? featured : catalog.slice(0, 5);
   const newArrivals = newest.length ? newest : catalog.slice(0, 8);
@@ -89,13 +101,11 @@ export default function Home() {
 
   const goNext = () => {
     if (!slides.length) return;
-    document.querySelectorAll('[data-testid="carousel-slide"]').forEach((node) => node.getBoundingClientRect());
     setCarouselIndex((safeIndex + 1) % slides.length);
   };
 
   const goPrev = () => {
     if (!slides.length) return;
-    document.querySelectorAll('[data-testid="carousel-slide"]').forEach((node) => node.getBoundingClientRect());
     setCarouselIndex((safeIndex - 1 + slides.length) % slides.length);
   };
 
@@ -226,11 +236,11 @@ export default function Home() {
             </p>
           </div>
           <ul className="pairing-list">
-            {board.pairs.slice(0, 3).map((pair) => (
+            {pairings.map((pair) => (
               <li key={pair.slug}>
                 <Link to={`/product/${pair.slug}`}>
                   <span>{pair.name}</span>
-                  <span className="pairing-price">{pair.priceLabel}</span>
+                  <span className="pairing-price">{formatPrice(pair.price)}</span>
                 </Link>
               </li>
             ))}
