@@ -17,24 +17,30 @@ const IMAGES = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'pu
 const OUT = path.join(IMAGES, 'opt');
 const AVIF = { quality: 52, effort: 6, chromaSubsampling: '4:4:4' };
 
+// Files for phones are shown at twice their CSS size or denser, where finer quantisation cannot be seen (over 43 dB PSNR
+// against the masters), and they are the ones that matter on slow connections.
+const PHONE_AVIF = { ...AVIF, quality: 44, effort: 9 };
+
 // At widths up to 480px the 520px-tall hero only ever shows the middle 480x520 of the picture.
 const HERO_CROP = { left: 577, top: 0, width: 1246, height: 1350 };
 
-// The phone hero is the largest paint of the home page and has to fit in one network round trip.
-const HERO_PHONE_AVIF = { ...AVIF, quality: 48 };
-
 const jobs = [];
-const add = (file, name, widths, { extract, avif = AVIF } = {}) => {
-  for (const width of widths) jobs.push({ file, out: `${name}-${width}.avif`, width, extract, avif });
+const add = (file, name, widths, { phone = [], extract } = {}) => {
+  for (const width of new Set([...widths, ...phone])) {
+    const avif = phone.includes(width) ? PHONE_AVIF : AVIF;
+    jobs.push({ file, out: `${name}-${width}.avif`, width, extract, avif });
+  }
 };
 
 add('hero.png', 'hero', HERO_WIDTHS);
-add('hero.png', 'hero-crop', [PHONE_WIDTHS.hero], { extract: HERO_CROP, avif: HERO_PHONE_AVIF });
-add('collection-header.png', 'collection-header', COLLECTION_WIDTHS);
-add('room-preview.png', 'room-preview', ROOM_WIDTHS);
+add('hero.png', 'hero-crop', [], { phone: [PHONE_WIDTHS.hero], extract: HERO_CROP });
+add('collection-header.png', 'collection-header', COLLECTION_WIDTHS, { phone: [PHONE_WIDTHS.collection] });
+add('room-preview.png', 'room-preview', ROOM_WIDTHS, { phone: [PHONE_WIDTHS.room] });
 add('logo.png', 'logo', [128]); // Also copied to src/, where the server inlines it.
 for (const file of fs.readdirSync(path.join(IMAGES, 'products')).sort()) {
-  add(`products/${file}`, path.basename(file, '.png'), [...PRODUCT_WIDTHS, PHONE_WIDTHS.large]);
+  add(`products/${file}`, path.basename(file, '.png'), PRODUCT_WIDTHS, {
+    phone: [PHONE_WIDTHS.card, PHONE_WIDTHS.large],
+  });
 }
 
 fs.mkdirSync(OUT, { recursive: true });
