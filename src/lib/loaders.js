@@ -1,16 +1,49 @@
 import { apiGet } from './api.js';
 import { dataUrl } from './routes.js';
+import cartCss from '../pages/Cart.css?url';
+import homeCss from '../pages/Home.css?url';
+import notFoundCss from '../pages/NotFound.css?url';
+import productCss from '../pages/Product.css?url';
+import shopCss from '../pages/Shop.css?url';
 
 const PAGES = {
-  home: () => import('../pages/Home.jsx'),
-  shop: () => import('../pages/Shop.jsx'),
-  product: () => import('../pages/Product.jsx'),
-  cart: () => import('../pages/Cart.jsx'),
-  notfound: () => import('../pages/NotFound.jsx'),
+  home: { css: homeCss, load: () => import('../pages/Home.jsx') },
+  shop: { css: shopCss, load: () => import('../pages/Shop.jsx') },
+  product: { css: productCss, load: () => import('../pages/Product.jsx') },
+  cart: { css: cartCss, load: () => import('../pages/Cart.jsx') },
+  notfound: { css: notFoundCss, load: () => import('../pages/NotFound.jsx') },
 };
 
+const styles = new Map();
+
+/** The server puts the first page's styles into the HTML; those of later pages are linked when they are needed. */
+export function stylesAreInline(name) {
+  styles.set(name, Promise.resolve());
+}
+
+function loadStyles(name) {
+  if (!styles.has(name)) {
+    styles.set(
+      name,
+      new Promise((resolve, reject) => {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = PAGES[name].css;
+        link.onload = resolve;
+        link.onerror = () => {
+          styles.delete(name);
+          link.remove();
+          reject(new Error(`Could not load the styles of ${name}`));
+        };
+        document.head.append(link);
+      }),
+    );
+  }
+  return styles.get(name);
+}
+
 export function loadPage(name) {
-  return PAGES[name]().then((module) => module.default);
+  return Promise.all([PAGES[name].load(), loadStyles(name)]).then(([module]) => module.default);
 }
 
 const cache = new Map();

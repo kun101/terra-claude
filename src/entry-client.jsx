@@ -1,13 +1,12 @@
 import { hydrate, render } from 'preact';
 import App from './App.jsx';
-import { loadData, loadPage } from './lib/loaders.js';
+import { loadData, loadPage, stylesAreInline } from './lib/loaders.js';
 import { matchRoute } from './lib/routes.js';
 import './fonts.css';
 import './base.css';
 import './styles.css';
 // Shared by the page chunks; importing them here keeps them out of small files of their own.
 import './components/ProductCard.jsx';
-import './lib/quantity.js';
 import './lib/use-search.js';
 
 const { pathname, search } = window.location;
@@ -20,6 +19,7 @@ if (import.meta.env.DEV) {
   // The Vite dev server serves the bare template, so there is nothing to hydrate.
   Promise.all([loadPage(route.page), loadData(route)]).then(([Page, data]) => render(app(Page, data), root));
 } else {
+  stylesAreInline(route.page);
   loadPage(route.page).then(async (Page) => {
     const typed = [...root.querySelectorAll('input, select')]
       .filter((field) => field.value !== (field.defaultValue ?? field.options[0].value))

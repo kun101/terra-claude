@@ -3,10 +3,9 @@ import { CollectionPicture, ProductPicture, RoomPicture } from '../components/Pi
 import ProductCard from '../components/ProductCard.jsx';
 import Stars from '../components/Stars.jsx';
 import { useStore } from '../context/StoreContext.jsx';
-import { formatPrice } from '../lib/api.js';
+import { formatPrice, readQuantity } from '../lib/format.js';
 import { daysBetween, formatDay, parseDay, timeAgo } from '../lib/dates.js';
 import { fetchOnce } from '../lib/loaders.js';
-import { readQuantity } from '../lib/quantity.js';
 import { Link } from '../lib/router.jsx';
 
 /** Calls `callback` once, when the element is within `margin` of the viewport. */

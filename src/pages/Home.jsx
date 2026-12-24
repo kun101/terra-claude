@@ -3,7 +3,8 @@ import { HeroPicture, ProductPicture } from '../components/Picture.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import Stars from '../components/Stars.jsx';
 import { useStore } from '../context/StoreContext.jsx';
-import { apiPost, formatPrice } from '../lib/api.js';
+import { apiPost } from '../lib/api.js';
+import { formatPrice } from '../lib/format.js';
 import { Link } from '../lib/router.jsx';
 import { useSearch } from '../lib/use-search.js';
 

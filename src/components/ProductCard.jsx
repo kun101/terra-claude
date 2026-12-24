@@ -1,4 +1,4 @@
-import { formatPrice } from '../lib/api.js';
+import { formatPrice } from '../lib/format.js';
 import { Link } from '../lib/router.jsx';
 import { ProductPicture } from './Picture.jsx';
 import Stars from './Stars.jsx';
