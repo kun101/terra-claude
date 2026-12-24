@@ -1,105 +1,48 @@
-import { startTransition, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CollectionPicture, ProductPicture, RoomPicture } from '../components/Picture.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import Stars from '../components/Stars.jsx';
 import { useStore } from '../context/StoreContext.jsx';
-import { apiGet, formatPrice } from '../lib/api.js';
+import { formatPrice } from '../lib/api.js';
 import { daysBetween, formatDay, parseDay, timeAgo } from '../lib/dates.js';
-import { computeRelated } from '../lib/similarity.js';
+import { fetchOnce } from '../lib/loaders.js';
+import { Link } from '../lib/router.jsx';
 
-export default function Product() {
-  const { slug } = useParams();
-  const { catalog, addToCart } = useStore();
-  const [detail, setDetail] = useState(null);
-  const [loadStatus, setLoadStatus] = useState('loading');
-  const [loadError, setLoadError] = useState(null);
-  const [selectedSize, setSelectedSize] = useState('S');
-  const [quantity, setQuantity] = useState(1);
-  const [showAllReviews, setShowAllReviews] = useState(false);
-  const [flash, setFlash] = useState('');
-  const canvasRef = useRef(null);
-
+/** Calls `callback` once, when the element is within `margin` of the viewport. */
+function useNearViewport(ref, margin, callback) {
   useEffect(() => {
-    let active = true;
-    setLoadStatus('loading');
-    setDetail(null);
-    setSelectedSize('S');
-    setQuantity(1);
-    setShowAllReviews(false);
-    setFlash('');
-    window.scrollTo(0, 0);
-    apiGet(`/api/products/${slug}`)
-      .then((payload) => {
-        if (!active) return;
-        setDetail(payload);
-        setLoadStatus('ready');
-      })
-      .catch((error) => {
-        if (!active) return;
-        setLoadError(error);
-        setLoadStatus('error');
-      });
+    if (typeof IntersectionObserver === 'undefined') return callback();
+    let cleanup;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        cleanup = callback();
+      },
+      { rootMargin: `${margin}px 0px` },
+    );
+    observer.observe(ref.current);
     return () => {
-      active = false;
+      observer.disconnect();
+      cleanup?.();
     };
-  }, [slug]);
+  }, []);
+}
 
-  // The chart sits far below the fold, so Chart.js is only fetched when it is about to be seen.
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!detail || !canvas) return undefined;
-    let active = true;
-    let chart = null;
-    const draw = () => {
-      import('../lib/price-chart.js').then(({ createPriceChart }) => {
-        if (active) chart = createPriceChart(canvas, detail.priceHistory || []);
-      });
-    };
-    let observer = null;
-    if (typeof IntersectionObserver === 'undefined') {
-      draw();
-    } else {
-      observer = new IntersectionObserver(
-        (entries) => {
-          if (!entries.some((entry) => entry.isIntersecting)) return;
-          observer.disconnect();
-          draw();
-        },
-        { rootMargin: '400px 0px' },
-      );
-      observer.observe(canvas);
-    }
-    return () => {
-      active = false;
-      observer?.disconnect();
-      chart?.destroy();
-    };
-  }, [detail]);
-
-  const reviewRows = useMemo(() => {
-    const now = new Date();
-    return (detail?.reviews || []).map((review) => {
-      const date = parseDay(review.date);
-      return {
-        ...review,
-        formattedDate: formatDay(date),
-        age: timeAgo(date, now),
-        daysOwned: daysBetween(date, now),
-      };
-    });
-  }, [detail]);
-
-  const computedRelated = useMemo(() => (detail ? computeRelated(catalog, detail) : []), [catalog, detail]);
-  const related = computedRelated.length
-    ? computedRelated
-    : (detail?.related || []).map((item) => ({ categoryLabel: 'Stoneware', ...item }));
-
-  if (loadStatus === 'error') {
+export default function Product({ data }) {
+  if (!data) {
+    return (
+      <div className="container product-loading">
+        <p className="eyebrow">Terra &amp; Kiln</p>
+        <h1>Bringing the piece down from the shelf…</h1>
+      </div>
+    );
+  }
+  if (data.error) {
     return (
       <div className="container product-missing">
         <p className="eyebrow">Missing from the shelf</p>
-        <h1>{loadError?.status === 404 ? 'That piece has left the studio.' : 'We could not load this piece.'}</h1>
+        <h1>{data.error === 404 ? 'That piece has left the studio.' : 'We could not load this piece.'}</h1>
         <p>
           It may have sold out, or the link may be a little off. The rest of the collection is still warm from the
           kiln.
@@ -110,22 +53,70 @@ export default function Product() {
       </div>
     );
   }
+  return <ProductDetail detail={data} />;
+}
 
-  if (loadStatus === 'loading' || !detail) {
-    return (
-      <div className="container product-loading">
-        <p className="eyebrow">Terra &amp; Kiln</p>
-        <h1>Bringing the piece down from the shelf…</h1>
-      </div>
+/** The page data only carries the first reviews; the rest come from the product API. */
+function useReviews(detail) {
+  const [now, setNow] = useState(null);
+  const [all, setAll] = useState(null);
+
+  // The server's ages use its own clock and time zone, so they are refreshed with the visitor's.
+  useEffect(() => setNow(new Date()), []);
+
+  const loadAll = useCallback(() => {
+    fetchOnce(`/api/products/${encodeURIComponent(detail.slug)}`).then(
+      (product) => setAll(product.reviews),
+      () => {},
     );
-  }
+  }, [detail]);
+
+  const reviews = useMemo(() => {
+    if (!now) return detail.reviews;
+    return (all || detail.reviews).map((review) => {
+      const date = parseDay(review.date);
+      return {
+        ...review,
+        formattedDate: formatDay(date),
+        age: timeAgo(date, now),
+        daysOwned: daysBetween(date, now),
+      };
+    });
+  }, [detail, all, now]);
+
+  return [reviews, loadAll];
+}
+
+function ProductDetail({ detail }) {
+  const { addToCart } = useStore();
+  const [selectedSize, setSelectedSize] = useState('S');
+  const [quantity, setQuantity] = useState(1);
+  const [showAllReviews, setShowAllReviews] = useState(false);
+  const [flash, setFlash] = useState('');
+  const [reviews, loadAllReviews] = useReviews(detail);
+  const canvasRef = useRef(null);
+  const reviewsRef = useRef(null);
+
+  // The chart sits far below the fold, so Chart.js is only fetched when it is about to be seen.
+  useNearViewport(canvasRef, 400, () => {
+    let active = true;
+    let chart = null;
+    import('../lib/price-chart.js').then(({ createPriceChart }) => {
+      if (active) chart = createPriceChart(canvasRef.current, detail.priceHistory);
+    });
+    return () => {
+      active = false;
+      chart?.destroy();
+    };
+  });
+  useNearViewport(reviewsRef, 800, loadAllReviews);
 
   const sizeInfo = detail.sizes.find((size) => size.code === selectedSize) || detail.sizes[0];
   const unitPrice = detail.price + sizeInfo.priceDelta;
-  const visibleReviews = showAllReviews ? reviewRows : reviewRows.slice(0, 5);
-  const historyPrices = (detail.priceHistory || []).map((point) => point.price);
-  const lowPrice = historyPrices.length ? Math.min(...historyPrices) : detail.price;
-  const highPrice = historyPrices.length ? Math.max(...historyPrices) : detail.price;
+  const visibleReviews = showAllReviews ? reviews : reviews.slice(0, 5);
+  const historyPrices = detail.priceHistory.map((point) => point.price);
+  const lowPrice = Math.min(...historyPrices);
+  const highPrice = Math.max(...historyPrices);
 
   const handleSize = (code) => {
     setSelectedSize(code);
@@ -156,7 +147,10 @@ export default function Product() {
     setFlash(`Added ${quantity} × ${detail.name} (${selectedSize}) to your basket.`);
   };
 
-  const handleShowAll = () => startTransition(() => setShowAllReviews(true));
+  const handleShowAll = () => {
+    loadAllReviews();
+    setShowAllReviews(true);
+  };
 
   return (
     <div className="product-page">
@@ -240,7 +234,7 @@ export default function Product() {
               <span style={{ width: `${Math.round((detail.edition.sold / detail.edition.total) * 100)}%` }} />
             </div>
 
-            <p className="product-description">{detail.description.split('\n\n')[0]}</p>
+            <p className="product-description">{detail.description}</p>
             <p className="product-materials">
               {detail.materials.clay} · {detail.materials.glaze} · {detail.materials.finish}
             </p>
@@ -347,12 +341,12 @@ export default function Product() {
           />
         </section>
 
-        <section className="reviews-section">
+        <section className="reviews-section" ref={reviewsRef}>
           <div className="section-heading">
             <div>
               <p className="eyebrow">Studio notes from owners</p>
               <h2>
-                Reviews <span className="review-total">({reviewRows.length})</span>
+                Reviews <span className="review-total">({detail.reviewTotal})</span>
               </h2>
             </div>
             <div className="review-summary">
@@ -384,10 +378,10 @@ export default function Product() {
 
           {!showAllReviews ? (
             <button type="button" className="btn btn-outline" data-testid="show-all-reviews" onClick={handleShowAll}>
-              Show all {reviewRows.length} reviews
+              Show all {detail.reviewTotal} reviews
             </button>
           ) : (
-            <p className="reviews-expanded">Showing all {reviewRows.length} reviews for this piece.</p>
+            <p className="reviews-expanded">Showing all {detail.reviewTotal} reviews for this piece.</p>
           )}
         </section>
 
@@ -399,7 +393,7 @@ export default function Product() {
             </div>
           </div>
           <div className="product-grid related-grid">
-            {related.map((item) => (
+            {detail.related.map((item) => (
               <ProductCard key={item.slug} product={item} loading="lazy" />
             ))}
           </div>

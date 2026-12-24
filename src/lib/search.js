@@ -1,8 +1,8 @@
 // Fuzzy scoring behind the shop search and the home page pairings.
 //
 // Every keystroke scores 48 products against ~2,500 reviews, but those reviews only contain a few dozen distinct
-// titles and openings. `createSearchIndex` stores each distinct text once, so a query compares against each text
-// once and the per-review work is an array lookup.
+// titles and openings. The index (built by server/search-index.js) stores each distinct text once, so a query
+// compares against each text once and the per-review work is an array lookup.
 
 export function levenshtein(a, b) {
   if (a === b) return 0;
@@ -45,39 +45,6 @@ function dice(a, b) {
   let shared = 0;
   for (const gram of small) if (large.has(gram)) shared += 1;
   return (2 * shared) / (a.size + b.size);
-}
-
-function interner() {
-  const ids = new Map();
-  return {
-    values: [],
-    id(text) {
-      let id = ids.get(text);
-      if (id === undefined) {
-        id = this.values.length;
-        ids.set(text, id);
-        this.values.push(text);
-      }
-      return id;
-    },
-  };
-}
-
-/** Serialisable index: distinct review titles and openings, plus the ids each product's reviews refer to. */
-export function createSearchIndex(products) {
-  const titles = interner();
-  const bodies = interner();
-  const entries = products.map((product) => ({
-    slug: product.slug,
-    name: product.name,
-    text: `${product.shortDescription} ${product.description}`,
-    tags: product.tags,
-    colorway: product.colorway,
-    rating: product.rating,
-    titles: (product.reviews || []).map((review) => titles.id(review.title.toLowerCase())),
-    bodies: (product.reviews || []).map((review) => bodies.id(review.body.slice(0, 90))),
-  }));
-  return { titles: titles.values, bodies: bodies.values, entries };
 }
 
 /** Expands an index into the lookup structures that scoring needs. */
@@ -157,7 +124,7 @@ export function searchCatalog(index, rawQuery) {
   return { slugs: matches.sort(byScore).map((row) => row.slug), suggestion };
 }
 
-/** Slugs of the products that pair best with `draft`, best first. */
+/** The products that pair best with `draft`, best first. */
 export function rankPairings(index, draft) {
   const term = String(draft || 'clay').toLowerCase().trim() || 'clay';
   const grams = trigrams(term);
@@ -175,20 +142,8 @@ export function rankPairings(index, draft) {
       }
       for (const tag of entry.tags) score += 3 / (1 + levenshtein(term, tag));
       score += entry.rating * 0.4;
-      return { slug: entry.slug, score };
+      return { slug: entry.slug, name: entry.name, price: entry.price, score };
     })
     .sort(byScore)
-    .map((row) => row.slug);
-}
-
-const indexes = new WeakMap();
-
-/** The prepared index for a catalog array, built on first use. */
-export function searchIndexFor(catalog) {
-  let index = indexes.get(catalog);
-  if (!index) {
-    index = prepareSearchIndex(createSearchIndex(catalog));
-    indexes.set(catalog, index);
-  }
-  return index;
+    .map(({ slug, name, price }) => ({ slug, name, price }));
 }

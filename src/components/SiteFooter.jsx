@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../lib/router.jsx';
 
 export default function SiteFooter() {
   return (
@@ -46,7 +46,7 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className="footer-legal">
-        <span>© {new Date().getFullYear()} Terra &amp; Kiln Studio</span>
+        <span suppressHydrationWarning>© {new Date().getFullYear()} Terra &amp; Kiln Studio</span>
         <span>Made in small batches · Shipped in recycled paper</span>
       </div>
     </footer>

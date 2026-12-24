@@ -190,6 +190,16 @@ button {
   letter-spacing: 0.06em;
 }
 
+/* Set by the inline script in index.html, until the hydrated page takes over. */
+.promo-off .promo-banner,
+.has-cart .cart-empty {
+  display: none;
+}
+
+.has-cart .cart-page {
+  visibility: hidden;
+}
+
 .promo-text {
   text-align: center;
 }

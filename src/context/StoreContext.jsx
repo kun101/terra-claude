@@ -1,10 +1,10 @@
-import { createContext, useContext, useEffect, useState } from 'react';
-import { apiGet } from '../lib/api.js';
+import { createContext, useContext, useEffect, useLayoutEffect, useState } from 'react';
 
 export const CART_STORAGE_KEY = 'store-cart';
 export const PROMO_STORAGE_KEY = 'store-promo-dismissed';
 
 const StoreContext = createContext(null);
+const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 function readStoredCart() {
   try {
@@ -16,48 +16,37 @@ function readStoredCart() {
   }
 }
 
+function readPromoDismissed() {
+  try {
+    return window.localStorage.getItem(PROMO_STORAGE_KEY) === '1';
+  } catch (storageError) {
+    return false;
+  }
+}
+
 export function StoreProvider({ children }) {
-  const [config, setConfig] = useState(null);
-  const [catalog, setCatalog] = useState([]);
-  const [status, setStatus] = useState('loading');
-  const [error, setError] = useState(null);
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [emailDraft, setEmailDraft] = useState('');
-  const [cart, setCart] = useState(readStoredCart);
-  const [promoDismissed, setPromoDismissed] = useState(() => {
-    try {
-      return window.localStorage.getItem(PROMO_STORAGE_KEY) === '1';
-    } catch (storageError) {
-      return false;
-    }
-  });
+  // The server renders an empty basket and a visible promo; the visitor's own state follows right after hydration.
+  const [restored, setRestored] = useState(false);
+  const [cart, setCart] = useState([]);
+  const [promoDismissed, setPromoDismissed] = useState(false);
 
-  useEffect(() => {
-    let active = true;
-    Promise.all([apiGet('/api/config'), apiGet('/api/products')])
-      .then(([nextConfig, productsPayload]) => {
-        if (!active) return;
-        setConfig(nextConfig);
-        setCatalog(productsPayload.products || []);
-        setStatus('ready');
-      })
-      .catch((loadError) => {
-        if (!active) return;
-        setError(loadError.message);
-        setStatus('error');
-      });
-    return () => {
-      active = false;
-    };
+  useBrowserLayoutEffect(() => {
+    setCart(readStoredCart());
+    setPromoDismissed(readPromoDismissed());
+    setRestored(true);
   }, []);
 
-  useEffect(() => {
+  useBrowserLayoutEffect(() => {
+    if (!restored) return;
+    document.documentElement.classList.remove('has-cart');
     try {
       window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
     } catch (storageError) {
       /* storage may be unavailable in private mode */
     }
-  }, [cart]);
+  }, [restored, cart]);
 
   const addToCart = (item) => {
     setCart((current) => {
@@ -95,10 +84,6 @@ export function StoreProvider({ children }) {
   const cartSubtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
   const value = {
-    config,
-    catalog,
-    status,
-    error,
     carouselIndex,
     setCarouselIndex,
     emailDraft,

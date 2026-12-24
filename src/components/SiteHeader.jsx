@@ -1,5 +1,5 @@
-import { Link, NavLink } from 'react-router-dom';
 import { useStore } from '../context/StoreContext.jsx';
+import { Link, NavLink } from '../lib/router.jsx';
 
 export default function SiteHeader() {
   const { cartCount } = useStore();
@@ -21,10 +21,10 @@ export default function SiteHeader() {
         </Link>
 
         <nav className="main-nav" aria-label="Primary">
-          <NavLink to="/" end className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+          <NavLink to="/" className="nav-link">
             Home
           </NavLink>
-          <NavLink to="/shop" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+          <NavLink to="/shop" className="nav-link">
             Shop
           </NavLink>
           <a className="nav-link" href="/#testimonials">
