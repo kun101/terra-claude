@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { CollectionPicture } from '../components/Picture.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { useStore } from '../context/StoreContext.jsx';
 import { searchCatalog } from '../lib/fuzzy.js';
@@ -50,9 +51,10 @@ export default function Shop() {
   return (
     <div className="shop-page">
       <section className="collection-banner">
-        <img
+        <CollectionPicture
           className="collection-banner-image"
           src={config?.collectionImage || '/images/collection-header.png'}
+          sizes="max(100vw, 480px)"
           alt="Four stoneware vessels arranged on a studio plinth"
         />
         <div className="collection-banner-scrim" aria-hidden="true" />

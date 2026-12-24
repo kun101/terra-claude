@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { formatPrice } from '../lib/api.js';
+import { ProductPicture } from './Picture.jsx';
 import Stars from './Stars.jsx';
 
 export default function ProductCard({ product, loading = 'lazy' }) {
@@ -11,12 +12,13 @@ export default function ProductCard({ product, loading = 'lazy' }) {
       data-slug={product.slug}
     >
       <div className="product-card-media">
-        <img
+        <ProductPicture
           data-testid="product-image"
           src={product.image}
+          sizes="(min-width: 1180px) 272px, (min-width: 1000px) calc(25vw - 24px), (min-width: 700px) calc(33vw - 25px), calc(50vw - 31px)"
           alt={product.name}
           loading={loading}
-          decoding="async"
+          decoding="sync"
         />
       </div>
       <div className="product-card-body">

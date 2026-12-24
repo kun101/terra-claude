@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Chart from 'chart.js/auto';
 import moment from 'moment';
+import { CollectionPicture, ProductPicture, RoomPicture } from '../components/Picture.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import Stars from '../components/Stars.jsx';
 import { useStore } from '../context/StoreContext.jsx';
@@ -241,7 +242,12 @@ export default function Product() {
         </nav>
 
         <div className="studio-note">
-          <img className="studio-note-image" src="/images/collection-header.png" alt="" />
+          <CollectionPicture
+            className="studio-note-image"
+            src="/images/collection-header.png"
+            sizes="(max-width: 640px) max(100vw - 40px, 440px), min(100vw - 40px, 1140px)"
+            alt=""
+          />
           <div className="studio-note-scrim" aria-hidden="true" />
           <div className="container studio-note-copy">
             <p className="eyebrow">Small batch · Mendocino Coast</p>
@@ -260,22 +266,23 @@ export default function Product() {
         <div className="product-layout">
           <div className="product-visual">
             <div className="product-media">
-              <img
+              <ProductPicture
                 className="product-main-image"
                 data-testid="product-image"
                 src={detail.image}
+                sizes="(max-width: 980px) calc(100vw - 40px), 556px"
                 alt={detail.name}
               />
             </div>
             <div className="product-thumbs" aria-hidden="true">
               <div className="thumb active">
-                <img src={detail.image} alt="" loading="lazy" />
+                <ProductPicture src={detail.image} sizes="76px" alt="" loading="lazy" />
               </div>
               <div className="thumb">
-                <img src="/images/room-preview.png" alt="" loading="lazy" />
+                <RoomPicture sizes="100px" alt="" loading="lazy" />
               </div>
               <div className="thumb">
-                <img src={detail.image} alt="" loading="lazy" />
+                <ProductPicture src={detail.image} sizes="76px" alt="" loading="lazy" />
               </div>
             </div>
           </div>
@@ -401,10 +408,10 @@ export default function Product() {
               Room preview shows the piece at {detail.attributes.heightCm} cm tall next to a 42 cm vessel.
             </p>
           </div>
-          <img
+          <RoomPicture
             className="room-preview"
             data-testid="room-preview"
-            src="/images/room-preview.png"
+            sizes="(max-width: 980px) calc(100vw - 88px), 620px"
             alt={`${detail.name} shown at scale in a studio room`}
             loading="lazy"
           />

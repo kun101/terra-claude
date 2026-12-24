@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { HeroPicture, ProductPicture } from '../components/Picture.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import Stars from '../components/Stars.jsx';
 import { useStore } from '../context/StoreContext.jsx';
@@ -18,6 +19,8 @@ export default function Home() {
   const [testimonials, setTestimonials] = useState([]);
   const [newsletterState, setNewsletterState] = useState('idle');
   const [newsletterMessage, setNewsletterMessage] = useState('');
+  const [carouselSeen, setCarouselSeen] = useState(false);
+  const carouselRef = useRef(null);
 
   useEffect(() => {
     let active = true;
@@ -29,6 +32,22 @@ export default function Home() {
     return () => {
       active = false;
     };
+  }, []);
+
+  // Slides waiting off to the side only load once the carousel is actually on screen.
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') {
+      setCarouselSeen(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setCarouselSeen(true);
+        observer.disconnect();
+      }
+    });
+    observer.observe(carouselRef.current);
+    return () => observer.disconnect();
   }, []);
 
   const board = buildRecommendationBoard(catalog, emailDraft);
@@ -83,7 +102,7 @@ export default function Home() {
   return (
     <div className="home">
       <section className="hero" data-testid="hero">
-        <img
+        <HeroPicture
           className="hero-image"
           src={config?.heroImage || '/images/hero.png'}
           alt="A row of hand-thrown stoneware vessels on a studio shelf"
@@ -124,7 +143,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="featured-carousel" data-testid="featured-carousel">
+          <div className="featured-carousel" data-testid="featured-carousel" ref={carouselRef}>
             <div className="carousel-track" style={{ transform: `translateX(-${safeIndex * 100}%)` }}>
               {slides.length === 0 ? (
                 <article className="carousel-slide" data-testid="carousel-slide">
@@ -135,10 +154,15 @@ export default function Home() {
                   </div>
                 </article>
               ) : (
-                slides.map((slide) => (
+                slides.map((slide, index) => (
                   <article className="carousel-slide" data-testid="carousel-slide" key={slide.slug}>
                     <div className="carousel-slide-media">
-                      <img src={slide.image} alt={slide.name} />
+                      <ProductPicture
+                        src={slide.image}
+                        sizes="(max-width: 640px) max(100vw - 42px, 250px), min(52vw, 597px)"
+                        alt={slide.name}
+                        loading={index === safeIndex || carouselSeen ? 'eager' : 'lazy'}
+                      />
                     </div>
                     <div className="carousel-copy">
                       <p className="eyebrow">{slide.badge}</p>
