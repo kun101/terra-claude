@@ -7,10 +7,27 @@ const gzip = promisify(zlib.gzip);
 
 const COMPRESSIBLE = /^(?:text\/|application\/(?:json|javascript|manifest\+json)|image\/svg\+xml|font\/ttf)/;
 const MIN_COMPRESS_BYTES = 512;
+// Good enough to answer the first request within a few milliseconds.
+export const FAST_QUALITY = 5;
+
+const compressors = {
+  br: (body, quality) =>
+    brotli(body, {
+      params: {
+        [zlib.constants.BROTLI_PARAM_QUALITY]: quality,
+        [zlib.constants.BROTLI_PARAM_SIZE_HINT]: body.length,
+      },
+    }),
+  gzip: (body, quality) => gzip(body, { level: Math.min(quality, 9) }),
+};
+
+// Best-quality compression takes up to a second per body, so it runs one body at a time and never delays a response.
+let improvements = Promise.resolve();
 
 /**
- * An immutable in-memory response body with a strong ETag. Compressed variants are produced off the main
- * thread the first time a client asks for them (or by `warm()`), then reused for every later request.
+ * An immutable in-memory response body with an ETag. Compressed variants are produced off the main thread the first
+ * time a client asks for them (or by `warm()`), then reused for every later request. The first one is made quickly and
+ * replaced by a smaller one in the background.
  */
 export class CachedBody {
   constructor(body, { type, cacheControl, quality = 11 }) {
@@ -22,38 +39,40 @@ export class CachedBody {
     this.hash = createHash('sha1').update(this.identity).digest('base64url').slice(0, 20);
     this.variants = { br: null, gzip: null };
     this.pending = { br: null, gzip: null };
+    this.improving = { br: null, gzip: null };
     this.headers = new Map();
   }
 
   /** Returns the compressed buffer when ready, otherwise a promise for it. */
   encoded(encoding) {
     if (this.variants[encoding]) return this.variants[encoding];
-    if (!this.pending[encoding]) {
-      const job =
-        encoding === 'br'
-          ? brotli(this.identity, {
-              params: {
-                [zlib.constants.BROTLI_PARAM_QUALITY]: this.quality,
-                [zlib.constants.BROTLI_PARAM_SIZE_HINT]: this.identity.length,
-              },
-            })
-          : gzip(this.identity, { level: this.quality >= 9 ? 9 : 6 });
-      this.pending[encoding] = job.then((buffer) => {
-        this.variants[encoding] = buffer;
-        this.pending[encoding] = null;
-        return buffer;
-      });
-    }
+    this.pending[encoding] ??= compressors[encoding](this.identity, FAST_QUALITY).then((buffer) => {
+      this.variants[encoding] ??= buffer;
+      if (this.quality > FAST_QUALITY) this.improve(encoding).catch(() => {});
+      return this.variants[encoding];
+    });
     return this.pending[encoding];
   }
 
+  improve(encoding) {
+    this.improving[encoding] ??= improvements = improvements
+      .catch(() => {})
+      .then(() => compressors[encoding](this.identity, this.quality))
+      .then((buffer) => {
+        this.variants[encoding] = buffer;
+        this.headers.delete(encoding);
+      });
+    return this.improving[encoding];
+  }
+
+  /** Resolves once the best variant for current browsers is there. */
   async warm() {
-    if (this.compressible) await this.encoded('br');
+    if (this.compressible) await this.improve('br');
   }
 
   headersFor(encoding, length) {
     const cached = this.headers.get(encoding);
-    if (cached) return cached;
+    if (cached && cached['Content-Length'] === length) return cached;
     const headers = {
       'Content-Type': this.type,
       'Content-Length': length,
@@ -67,7 +86,8 @@ export class CachedBody {
   }
 
   etag(encoding) {
-    return encoding === 'identity' ? `"${this.hash}"` : `"${this.hash}-${encoding}"`;
+    // Weak, because the compressed bytes behind it may be replaced by smaller ones.
+    return encoding === 'identity' ? `"${this.hash}"` : `W/"${this.hash}-${encoding}"`;
   }
 }
 

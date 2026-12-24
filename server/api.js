@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Router } from 'express';
-import { CachedBody, sendCached } from './respond.js';
+import { CachedBody, FAST_QUALITY, sendCached } from './respond.js';
 
 const DATA_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data');
 
@@ -247,16 +247,16 @@ export function productDetail(slug) {
   };
 }
 
-const JSON_OPTIONS = { type: 'application/json; charset=utf-8', cacheControl: 'no-cache', quality: 6 };
+const JSON_OPTIONS = { type: 'application/json; charset=utf-8', cacheControl: 'no-cache' };
 const responses = new Map();
 const MAX_LIST_RESPONSES = 64;
 let listResponses = 0;
 
 /** Serialises a response once per key; later requests reuse the same bytes, ETag and compressed variants. */
-function cachedJson(key, build) {
+function cachedJson(key, build, options = JSON_OPTIONS) {
   let entry = responses.get(key);
   if (!entry) {
-    entry = new CachedBody(build(), JSON_OPTIONS);
+    entry = new CachedBody(build(), options);
     responses.set(key, entry);
   }
   return entry;
@@ -291,6 +291,8 @@ function productListEntry(params) {
   return cachedJson(
     key,
     () => `{"products":[${products.map(productWithReviewsJson).join()}],"total":${products.length}}`,
+    // Over a megabyte, and not used by the site itself: not worth seconds of compression.
+    { ...JSON_OPTIONS, quality: FAST_QUALITY },
   );
 }
 
@@ -303,13 +305,13 @@ export function directApiEntry(url) {
   return direct.get(url);
 }
 
-/** Serialises and compresses the common responses up front, off the main thread. */
+/** Serialises the common responses up front, and compresses the largest one. */
 export async function warmApi() {
   direct.set('/api/config', cachedJson('config', () => JSON.stringify(CONFIG)));
   direct.set('/api/testimonials', cachedJson('testimonials', () => JSON.stringify({ testimonials: TESTIMONIALS })));
   direct.set('/api/products', productListEntry());
   for (const { slug } of PRODUCTS) direct.set(`/api/products/${slug}`, productEntry(slug));
-  for (const entry of direct.values()) await entry.warm();
+  await direct.get('/api/products').encoded('br');
 }
 
 function productEntry(slug) {
