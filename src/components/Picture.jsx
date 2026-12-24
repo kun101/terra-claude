@@ -20,7 +20,7 @@ export function ProductPicture({ src, sizes, ...rest }) {
   if (!name) return image;
   return (
     <picture>
-      <source type="image/avif" srcSet={srcSet(name, PRODUCT_WIDTHS)} sizes={sizes} />
+      <source type="image/avif" srcset={srcSet(name, PRODUCT_WIDTHS)} sizes={sizes} />
       {image}
     </picture>
   );
@@ -32,11 +32,11 @@ export function HeroPicture({ src, ...rest }) {
       <source
         type="image/avif"
         media="(max-width: 480px)"
-        srcSet={srcSet('hero-crop', HERO_CROP_WIDTHS)}
+        srcset={srcSet('hero-crop', HERO_CROP_WIDTHS)}
         sizes="480px"
       />
-      <source type="image/avif" srcSet={srcSet('hero', HERO_WIDTHS)} sizes="max(100vw, 925px)" />
-      <img width="2400" height="1350" fetchPriority="high" {...rest} src={src} />
+      <source type="image/avif" srcset={srcSet('hero', HERO_WIDTHS)} sizes="max(100vw, 925px)" />
+      <img width="2400" height="1350" fetchpriority="high" {...rest} src={src} />
     </picture>
   );
 }
@@ -44,8 +44,8 @@ export function HeroPicture({ src, ...rest }) {
 export function CollectionPicture({ src, sizes, ...rest }) {
   return (
     <picture>
-      <source type="image/avif" srcSet={srcSet('collection-header', COLLECTION_WIDTHS)} sizes={sizes} />
-      <img width="1400" height="1400" fetchPriority="high" {...rest} src={src} />
+      <source type="image/avif" srcset={srcSet('collection-header', COLLECTION_WIDTHS)} sizes={sizes} />
+      <img width="1400" height="1400" fetchpriority="high" {...rest} src={src} />
     </picture>
   );
 }
@@ -53,7 +53,7 @@ export function CollectionPicture({ src, sizes, ...rest }) {
 export function RoomPicture({ sizes, ...rest }) {
   return (
     <picture>
-      <source type="image/avif" srcSet={srcSet('room-preview', ROOM_WIDTHS)} sizes={sizes} />
+      <source type="image/avif" srcset={srcSet('room-preview', ROOM_WIDTHS)} sizes={sizes} />
       <img width="1600" height="1200" {...rest} src="/images/room-preview.png" />
     </picture>
   );

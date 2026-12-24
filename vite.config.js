@@ -1,5 +1,4 @@
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
 
 /** Puts the stylesheet into the page itself, so first paint does not wait for another request. */
 function inlineCss() {
@@ -20,7 +19,8 @@ function inlineCss() {
 }
 
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react(), inlineCss()],
+  plugins: [inlineCss()],
+  oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
   build: {
     outDir: isSsrBuild ? 'dist-server' : 'dist',
     copyPublicDir: !isSsrBuild,
@@ -37,8 +37,6 @@ export default defineConfig(({ isSsrBuild }) => ({
           },
     },
   },
-  // Bundling the server renderer resolves React's production build regardless of NODE_ENV at runtime.
-  ssr: { noExternal: true },
   server: {
     port: 5173,
     proxy: {

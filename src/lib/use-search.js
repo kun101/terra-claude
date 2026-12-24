@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'preact/hooks';
 import { loadSearch } from './loaders.js';
 
 /** `[search, warmUp]`: `search` is null until `warmUp()` was called (or `needed` was true) and the index arrived. */

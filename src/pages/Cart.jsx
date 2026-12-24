@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState } from 'preact/hooks';
 import { ProductPicture } from '../components/Picture.jsx';
 import { useStore } from '../context/StoreContext.jsx';
 import { formatPrice } from '../lib/api.js';
+import { readQuantity } from '../lib/quantity.js';
 import { Link } from '../lib/router.jsx';
 
 export default function Cart() {
@@ -121,7 +122,7 @@ export default function Cart() {
                           max="99"
                           data-testid="cart-quantity"
                           value={item.quantity}
-                          onChange={(event) => updateQuantity(item.id, event.target.value)}
+                          onInput={(event) => updateQuantity(item.id, readQuantity(event.currentTarget))}
                         />
                       </label>
                       <button type="button" className="link-button" data-testid="cart-remove" onClick={() => removeItem(item.id)}>
@@ -148,7 +149,7 @@ export default function Cart() {
                     type="text"
                     placeholder="Try TERRA10"
                     value={promoInput}
-                    onChange={(event) => {
+                    onInput={(event) => {
                       setPromoInput(event.target.value);
                       if (promoState === 'invalid') {
                         setPromoState('idle');
