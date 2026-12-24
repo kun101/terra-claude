@@ -70,6 +70,11 @@ export default defineConfig(({ isSsrBuild }) => ({
           },
     },
   },
+  // The dependency scanner assumes React's JSX runtime, so the few dependencies are listed instead.
+  optimizeDeps: {
+    noDiscovery: true,
+    include: ['preact', 'preact/hooks', 'preact/jsx-runtime', 'preact/jsx-dev-runtime', 'chart.js'],
+  },
   server: {
     port: 5173,
     proxy: {
