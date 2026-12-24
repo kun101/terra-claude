@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { dataUrl, matchRoute } from '../src/lib/routes.js';
+import { matchRoute } from '../src/lib/routes.js';
 import { listProducts } from './api.js';
 import { pageData, searchIndex } from './page-data.js';
 import { CachedBody } from './respond.js';
@@ -116,15 +116,13 @@ export class Pages {
     );
   }
 
-  /** Render and compress every page in the background, most visited first. */
+  /**
+   * Renders and compresses the most visited pages in the background. The other product pages are rendered when somebody
+   * asks for them, so that a fresh server is not busy for seconds.
+   */
   async warm() {
     if (!this.renderer) return;
-    const products = [...SLUGS].map((slug) => `/product/${slug}`);
-    for (const url of ['/', '/shop', '/product/terracotta-vessel', '/cart', '/404', ...products]) {
-      await this.page(url).warm();
-      const json = dataUrl(matchRoute(url));
-      if (json) await this.data(json).warm();
-    }
-    await this.data('/_data/search.json').warm();
+    for (const url of ['/', '/shop', '/product/terracotta-vessel', '/cart', '/404']) await this.page(url).warm();
+    for (const page of ['home', 'shop', 'search']) await this.data(`/_data/${page}.json`).warm();
   }
 }

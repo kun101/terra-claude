@@ -62,9 +62,9 @@ app.use((err, req, res, next) => {
 });
 
 async function warmUp() {
-  await files.warm();
-  await warmApi();
   await pages.warm();
+  await warmApi();
+  await files.warm();
 }
 
 const server = http.createServer((req, res) => {
