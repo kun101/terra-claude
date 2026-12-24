@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CollectionPicture } from '../components/Picture.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { useStore } from '../context/StoreContext.jsx';
-import { searchCatalog } from '../lib/fuzzy.js';
+import { searchCatalog, searchIndexFor } from '../lib/search.js';
 
 const CATEGORY_FILTERS = [
   { id: 'all', label: 'All pieces', testId: 'category-all' },
@@ -12,6 +12,17 @@ const CATEGORY_FILTERS = [
   { id: 'planters', label: 'Planters', testId: 'category-planters' },
   { id: 'sculptural', label: 'Sculptural', testId: 'category-sculptural' },
 ];
+
+const SORTS = {
+  featured: (a, b) =>
+    (b.featured ? 1 : 0) - (a.featured ? 1 : 0) ||
+    (a.featuredRank ?? 999) - (b.featuredRank ?? 999) ||
+    a.slug.localeCompare(b.slug),
+  'price-asc': (a, b) => a.price - b.price || a.slug.localeCompare(b.slug),
+  'price-desc': (a, b) => b.price - a.price || a.slug.localeCompare(b.slug),
+  // Ties keep their search relevance order.
+  rating: (a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount,
+};
 
 export default function Shop() {
   const { catalog, config, status } = useStore();
@@ -27,26 +38,27 @@ export default function Shop() {
     }
   }, [params]);
 
-  const { rows, suggestion } = searchCatalog(catalog, query);
+  // Controls respond immediately; the grid follows in a render that further input can interrupt.
+  const shownQuery = useDeferredValue(query);
+  const shownCategory = useDeferredValue(category);
+  const shownSort = useDeferredValue(sort);
 
-  let visible = category === 'all' ? rows : rows.filter((product) => product.category === category);
+  const { rows, suggestion } = useMemo(() => {
+    if (!catalog.length) return { rows: [], suggestion: '' };
+    const bySlug = new Map(catalog.map((product) => [product.slug, product]));
+    const result = searchCatalog(searchIndexFor(catalog), shownQuery);
+    return { rows: result.slugs.map((slug) => bySlug.get(slug)), suggestion: result.suggestion };
+  }, [catalog, shownQuery]);
 
-  if (sort === 'price-asc') {
-    visible = visible.slice().sort((a, b) => a.price - b.price || a.slug.localeCompare(b.slug));
-  } else if (sort === 'price-desc') {
-    visible = visible.slice().sort((a, b) => b.price - a.price || a.slug.localeCompare(b.slug));
-  } else if (sort === 'rating') {
-    visible = visible.slice().sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount);
-  } else {
-    visible = visible.slice().sort(
-      (a, b) =>
-        (b.featured ? 1 : 0) - (a.featured ? 1 : 0) ||
-        (a.featuredRank ?? 999) - (b.featuredRank ?? 999) ||
-        a.slug.localeCompare(b.slug),
-    );
-  }
+  const visible = useMemo(
+    () =>
+      rows
+        .filter((product) => shownCategory === 'all' || product.category === shownCategory)
+        .sort(SORTS[shownSort]),
+    [rows, shownCategory, shownSort],
+  );
 
-  const activeLabel = CATEGORY_FILTERS.find((filter) => filter.id === category)?.label || 'All pieces';
+  const shownLabel = CATEGORY_FILTERS.find((filter) => filter.id === shownCategory)?.label || 'All pieces';
 
   return (
     <div className="shop-page">
@@ -130,7 +142,7 @@ export default function Shop() {
             ))}
           </div>
           <p className="results-count" data-testid="results-count">
-            {visible.length} {visible.length === 1 ? 'piece' : 'pieces'} · {activeLabel}
+            {visible.length} {visible.length === 1 ? 'piece' : 'pieces'} · {shownLabel}
           </p>
         </div>
 
