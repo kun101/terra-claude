@@ -33,8 +33,8 @@ export async function apiPost(path, body) {
   return response.json();
 }
 
-const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-
+/** `$1,234.50`. Written by hand because the first use of `Intl.NumberFormat` takes 10-20 ms on its own. */
 export function formatPrice(value) {
-  return usd.format(value);
+  const [dollars, cents] = value.toFixed(2).split('.');
+  return `$${dollars.replace(/\B(?=(\d{3})+$)/g, ',')}.${cents}`;
 }

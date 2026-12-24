@@ -16,15 +16,27 @@
         if (JSON.parse(localStorage.getItem('store-cart') || '[]').length) document.documentElement.classList.add('has-cart');
       } catch (error) {}
     </script>
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
     <link rel="preload" href="/src/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/src/fonts/lora-bold.woff2" as="font" type="font/woff2" crossorigin />
-    <!--page-head-->
     <script defer src="/vendor/analytics.js"></script>
     <script defer src="/vendor/chat-widget.js"></script>
   </head>
   <body>
     <div id="root"><!--app--></div>
     <script type="application/json" id="page-data"><!--page-data--></script>
+    <script>
+      // Until the page is hydrated, remembers which buttons were pressed; entry-client.jsx presses them again.
+      window.earlyClicks = [];
+      earlyClicks.listener = (event) => {
+        const button = event.target.closest('#root button');
+        if (button) {
+          event.preventDefault();
+          earlyClicks.push(button);
+        }
+      };
+      addEventListener('click', earlyClicks.listener, true);
+    </script>
     <script type="module" src="/src/entry-client.jsx"></script>
   </body>
 </html>

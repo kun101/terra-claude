@@ -67,11 +67,11 @@ export default function Home({ data }) {
   };
 
   const goNext = () => {
-    setCarouselIndex((safeIndex + 1) % slides.length);
+    setCarouselIndex((index) => (index + 1) % slides.length);
   };
 
   const goPrev = () => {
-    setCarouselIndex((safeIndex - 1 + slides.length) % slides.length);
+    setCarouselIndex((index) => (index - 1 + slides.length) % slides.length);
   };
 
   return (

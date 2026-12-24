@@ -41,8 +41,8 @@ export class Pages {
     return new Pages(fs.readFileSync(template, 'utf8'), manifest, await import(pathToFileURL(renderer).href));
   }
 
-  /** Module preloads for a page's own chunk and everything it imports. */
-  preloads(page) {
+  /** URLs of a page's own chunk and everything it imports, to be loaded together with the entry. */
+  modules(page) {
     const files = new Set();
     const visit = (key) => {
       const chunk = this.manifest[key];
@@ -51,7 +51,7 @@ export class Pages {
       chunk.imports?.forEach(visit);
     };
     visit(PAGE_MODULES[page]);
-    return [...files].map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`).join('');
+    return [...files].map((file) => `'/${file}'`).join();
   }
 
   html(pathname, search, now) {
@@ -59,7 +59,7 @@ export class Pages {
     const data = pageData(route, now);
     const body = this.renderer.render({ pathname, search, data });
     return this.template
-      .replace('<!--page-head-->', () => this.preloads(route.page))
+      .replace('/*page-modules*/', () => this.modules(route.page))
       .replace('<!--app-->', () => body)
       .replace('<!--page-data-->', () => embedJson(data));
   }
