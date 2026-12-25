@@ -7,7 +7,7 @@ OUT=src/fonts
 FA=node_modules/@fortawesome/fontawesome-free/webfonts
 TEXT='U+20-7E,U+A0,U+A9,U+B7,U+D7,U+E1,U+2013,U+2014,U+2018,U+2019,U+201C,U+201D,U+2026,U+2212'
 # What the headings, prices and quotes use. Any other character makes the browser fetch the complete font, so extend
-# this list (here and in src/fonts.css) when new content needs it; tests/e2e/fonts.spec.js notices.
+# this list (here and in src/fonts.css, with the ranges of the complete fonts) when new content needs it; tests/e2e/fonts.spec.js notices.
 HEADINGS='U+20,U+24,U+26,U+2C-2E,U+30-39,U+3B,U+41-50,U+52-54,U+56,U+57,U+61-7A,U+2014,U+2026'
 FEATURES='kern,liga,clig,calt,ccmp,locl,mark,mkmk,rlig'
 COMMON=(--layout-features="$FEATURES" --name-IDs= --no-hinting --flavor=woff2)

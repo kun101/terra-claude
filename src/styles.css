@@ -38,7 +38,7 @@ body {
   margin: 0;
   background: #f8f4ec;
   color: var(--ink);
-  font-family: "Kiln Sans", "Kiln Sans Fallback", -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Kiln Sans", "Kiln Sans Complete", "Kiln Sans Fallback", -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 15px;
   line-height: 1.62;
   -webkit-font-smoothing: antialiased;
@@ -48,7 +48,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: "Kiln Serif", "Kiln Serif Fallback", Georgia, serif;
+  font-family: "Kiln Serif", "Kiln Serif Complete", "Kiln Serif Fallback", Georgia, serif;
   font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -263,7 +263,7 @@ button {
 
 .brand-type strong {
   display: block;
-  font-family: "Kiln Serif", "Kiln Serif Fallback", Georgia, serif;
+  font-family: "Kiln Serif", "Kiln Serif Complete", "Kiln Serif Fallback", Georgia, serif;
   font-size: 21px;
   line-height: 1.05;
 }
@@ -445,7 +445,7 @@ button {
 }
 
 .footer-eyebrow {
-  font-family: "Kiln Serif", "Kiln Serif Fallback", Georgia, serif;
+  font-family: "Kiln Serif", "Kiln Serif Complete", "Kiln Serif Fallback", Georgia, serif;
   font-size: 21px;
   margin-bottom: 10px;
   color: #fbf5e9;
@@ -464,7 +464,7 @@ button {
 }
 
 .site-footer h3 {
-  font-family: "Kiln Sans", "Kiln Sans Fallback", sans-serif;
+  font-family: "Kiln Sans", "Kiln Sans Complete", "Kiln Sans Fallback", sans-serif;
   font-size: 9.5px;
   letter-spacing: 0.2em;
   text-transform: uppercase;

@@ -34,7 +34,7 @@
 }
 
 .studio-note-title {
-  font-family: "Kiln Serif", "Kiln Serif Fallback", Georgia, serif;
+  font-family: "Kiln Serif", "Kiln Serif Complete", "Kiln Serif Fallback", Georgia, serif;
   font-size: 38px;
   line-height: 1.12;
   letter-spacing: -0.015em;
@@ -149,7 +149,7 @@
 }
 
 .product-price {
-  font-family: "Kiln Serif", "Kiln Serif Fallback", Georgia, serif;
+  font-family: "Kiln Serif", "Kiln Serif Complete", "Kiln Serif Fallback", Georgia, serif;
   font-size: 27px;
   margin: 0 0 6px;
 }
@@ -358,7 +358,7 @@
 }
 
 .review-total {
-  font-family: "Kiln Sans", "Kiln Sans Fallback", sans-serif;
+  font-family: "Kiln Sans", "Kiln Sans Complete", "Kiln Sans Fallback", sans-serif;
   font-size: 14px;
   color: var(--muted);
   font-weight: 400;
