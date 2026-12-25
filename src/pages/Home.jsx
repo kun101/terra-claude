@@ -2,42 +2,56 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { HeroPicture, ProductPicture } from '../components/Picture.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import Stars from '../components/Stars.jsx';
-import { useStore } from '../context/StoreContext.jsx';
+import { useCarousel, useNewsletterDraft } from '../context/StoreContext.jsx';
 import { apiPost } from '../lib/api.js';
 import { formatPrice } from '../lib/format.js';
 import { later } from '../lib/later.js';
+import { loadSearch } from '../lib/loaders.js';
+import { memo } from '../lib/memo.js';
 import { Link } from '../lib/router.jsx';
 import { useSearch } from '../lib/use-search.js';
 
-export default function Home({ data }) {
-  const {
-    emailDraft,
-    setEmailDraft,
-    carouselIndex,
-    setCarouselIndex,
-  } = useStore();
-  const { slides, newArrivals, testimonials } = data;
-  const [search, warmUpSearch] = useSearch(emailDraft !== '');
-  const [newsletterState, setNewsletterState] = useState('idle');
-  const [newsletterMessage, setNewsletterMessage] = useState('');
-  const [carouselSeen, setCarouselSeen] = useState(false);
-  const carouselRef = useRef(null);
+// Each interactive part is a component of its own, so that using it does not render the rest of the page.
 
-  // The pairings follow whatever is typed into the newsletter field.
-  const pairings = useMemo(
-    () => (emailDraft && search ? search.rankPairings(emailDraft).slice(0, 3) : data.pairings),
-    [emailDraft, search, data.pairings],
-  );
+const Slide = memo(({ slide }) => (
+  <article className="carousel-slide" data-testid="carousel-slide">
+    <div className="carousel-slide-media">
+      <ProductPicture
+        src={slide.image}
+        phone="large"
+        sizes="(max-width: 640px) max(100vw - 42px, 250px), min(52vw, 597px)"
+        alt={slide.name}
+        loading="lazy"
+      />
+    </div>
+    <div className="carousel-copy">
+      <p className="eyebrow">{slide.badge}</p>
+      <h3>{slide.name}</h3>
+      <p>{slide.shortDescription}</p>
+      <div className="carousel-meta">
+        <Stars rating={slide.rating} />
+        <span>{slide.reviewCount} reviews</span>
+      </div>
+      <Link className="text-link" to={`/product/${slide.slug}`}>
+        View piece <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+      </Link>
+    </div>
+  </article>
+));
+
+function Carousel({ slides }) {
+  const [carouselIndex, setCarouselIndex] = useCarousel();
+  const carouselRef = useRef(null);
 
   // Slides are lazy, but once the carousel is on screen all of them load, so that moving it never shows a gap.
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      setCarouselSeen(true);
-      return undefined;
-    }
+    const loadAll = () => {
+      for (const image of carouselRef.current.querySelectorAll('img')) image.loading = 'eager';
+    };
+    if (typeof IntersectionObserver === 'undefined') return loadAll();
     const observer = new IntersectionObserver((entries) => {
       if (entries.some((entry) => entry.isIntersecting)) {
-        setCarouselSeen(true);
+        loadAll();
         observer.disconnect();
       }
     });
@@ -47,6 +61,94 @@ export default function Home({ data }) {
 
   const safeIndex = carouselIndex % slides.length;
   const activeSlide = slides[safeIndex];
+
+  const goNext = () => {
+    setCarouselIndex((index) => (index + 1) % slides.length);
+  };
+
+  const goPrev = () => {
+    setCarouselIndex((index) => (index - 1 + slides.length) % slides.length);
+  };
+
+  return (
+    <section className="section carousel-section">
+      <div className="container">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">The autumn collection</p>
+            <h2>Featured pieces</h2>
+          </div>
+          <div className="carousel-controls">
+            <button type="button" data-testid="carousel-prev" className="round-button" onClick={goPrev} aria-label="Previous featured piece">
+              <i className="fa-solid fa-arrow-left" aria-hidden="true" />
+            </button>
+            <button type="button" data-testid="carousel-next" className="round-button" onClick={goNext} aria-label="Next featured piece">
+              <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        <div className={later('featured-carousel')} data-testid="featured-carousel" ref={carouselRef}>
+          <div className="carousel-track" style={{ transform: `translateX(-${safeIndex * 100}%)` }}>
+            {slides.map((slide) => (
+              <Slide key={slide.slug} slide={slide} />
+            ))}
+          </div>
+          <div className="carousel-dots" aria-hidden="true">
+            {slides.map((slide, index) => (
+              <span key={slide.slug} className={index === safeIndex ? 'dot active' : 'dot'} />
+            ))}
+          </div>
+        </div>
+
+        <p className="featured-caption">
+          Now showing <strong>{activeSlide.name}</strong> — {activeSlide.categoryLabel.toLowerCase()} from batch{' '}
+          {activeSlide.batch}
+        </p>
+      </div>
+    </section>
+  );
+}
+
+/** The pairings follow whatever is typed into the newsletter field. */
+function Pairings({ initial }) {
+  const [emailDraft] = useNewsletterDraft();
+  const [search] = useSearch(emailDraft !== '');
+  const pairings = useMemo(
+    () => (emailDraft && search ? search.rankPairings(emailDraft).slice(0, 3) : initial),
+    [emailDraft, search, initial],
+  );
+
+  return (
+    <section className={later('section pairing-section')}>
+      <div className="container pairing-inner">
+        <div>
+          <p className="eyebrow">Studio pairings</p>
+          <h2>Chosen for your shelf</h2>
+          <p className="muted">
+            A quiet recommendation pulled from glaze families, forms, and the way pieces tend to leave the studio
+            together.
+          </p>
+        </div>
+        <ul className="pairing-list">
+          {pairings.map((pair) => (
+            <li key={pair.slug}>
+              <Link to={`/product/${pair.slug}`}>
+                <span>{pair.name}</span>
+                <span className="pairing-price">{formatPrice(pair.price)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Newsletter() {
+  const [emailDraft, setEmailDraft] = useNewsletterDraft();
+  const [newsletterState, setNewsletterState] = useState('idle');
+  const [newsletterMessage, setNewsletterMessage] = useState('');
 
   const handleNewsletter = (event) => {
     event.preventDefault();
@@ -68,13 +170,46 @@ export default function Home({ data }) {
       });
   };
 
-  const goNext = () => {
-    setCarouselIndex((index) => (index + 1) % slides.length);
-  };
+  return (
+    <section className={later('newsletter-section')} id="newsletter">
+      <div className="container newsletter-inner">
+        <div>
+          <p className="eyebrow">Studio notes</p>
+          <h2>First look at each glaze run</h2>
+          <p className="muted">
+            One short letter a month: what came out of the kiln, what is nearly gone, and occasional seconds at
+            studio prices.
+          </p>
+        </div>
+        <form className="newsletter-form" onSubmit={handleNewsletter}>
+          <label htmlFor="newsletter-email">Email address</label>
+          <div className="newsletter-row">
+            <input
+              id="newsletter-email"
+              data-testid="newsletter-email"
+              type="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              value={emailDraft}
+              onFocus={() => loadSearch().catch(() => {})}
+              onInput={(event) => setEmailDraft(event.target.value)}
+            />
+            <button type="submit" className="btn btn-clay" data-testid="newsletter-submit" disabled={newsletterState === 'loading'}>
+              {newsletterState === 'loading' ? 'Joining…' : 'Join the list'}
+            </button>
+          </div>
+          <p className="newsletter-message" data-testid="newsletter-message" role="status">
+            {newsletterMessage || 'No spam. Unsubscribe whenever you like.'}
+          </p>
+        </form>
+      </div>
+    </section>
+  );
+}
 
-  const goPrev = () => {
-    setCarouselIndex((index) => (index - 1 + slides.length) % slides.length);
-  };
+export default function Home({ data }) {
+  const { slides, newArrivals, testimonials } = data;
 
   return (
     <div className="home">
@@ -103,64 +238,7 @@ export default function Home({ data }) {
         </div>
       </section>
 
-      <section className="section carousel-section">
-        <div className="container">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">The autumn collection</p>
-              <h2>Featured pieces</h2>
-            </div>
-            <div className="carousel-controls">
-              <button type="button" data-testid="carousel-prev" className="round-button" onClick={goPrev} aria-label="Previous featured piece">
-                <i className="fa-solid fa-arrow-left" aria-hidden="true" />
-              </button>
-              <button type="button" data-testid="carousel-next" className="round-button" onClick={goNext} aria-label="Next featured piece">
-                <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-
-          <div className={later('featured-carousel')} data-testid="featured-carousel" ref={carouselRef}>
-            <div className="carousel-track" style={{ transform: `translateX(-${safeIndex * 100}%)` }}>
-              {slides.map((slide, index) => (
-                  <article className="carousel-slide" data-testid="carousel-slide" key={slide.slug}>
-                    <div className="carousel-slide-media">
-                      <ProductPicture
-                        src={slide.image}
-                        phone="large"
-                        sizes="(max-width: 640px) max(100vw - 42px, 250px), min(52vw, 597px)"
-                        alt={slide.name}
-                        loading={carouselSeen ? 'eager' : 'lazy'}
-                      />
-                    </div>
-                    <div className="carousel-copy">
-                      <p className="eyebrow">{slide.badge}</p>
-                      <h3>{slide.name}</h3>
-                      <p>{slide.shortDescription}</p>
-                      <div className="carousel-meta">
-                        <Stars rating={slide.rating} />
-                        <span>{slide.reviewCount} reviews</span>
-                      </div>
-                      <Link className="text-link" to={`/product/${slide.slug}`}>
-                        View piece <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </article>
-              ))}
-            </div>
-            <div className="carousel-dots" aria-hidden="true">
-              {slides.map((slide, index) => (
-                <span key={slide.slug} className={index === safeIndex ? 'dot active' : 'dot'} />
-              ))}
-            </div>
-          </div>
-
-          <p className="featured-caption">
-            Now showing <strong>{activeSlide.name}</strong> — {activeSlide.categoryLabel.toLowerCase()} from batch{' '}
-            {activeSlide.batch}
-          </p>
-        </div>
-      </section>
+      <Carousel slides={slides} />
 
       <section className={later('section arrivals-section')} id="new-arrivals">
         <div className="container">
@@ -181,28 +259,7 @@ export default function Home({ data }) {
         </div>
       </section>
 
-      <section className={later('section pairing-section')}>
-        <div className="container pairing-inner">
-          <div>
-            <p className="eyebrow">Studio pairings</p>
-            <h2>Chosen for your shelf</h2>
-            <p className="muted">
-              A quiet recommendation pulled from glaze families, forms, and the way pieces tend to leave the studio
-              together.
-            </p>
-          </div>
-          <ul className="pairing-list">
-            {pairings.map((pair) => (
-              <li key={pair.slug}>
-                <Link to={`/product/${pair.slug}`}>
-                  <span>{pair.name}</span>
-                  <span className="pairing-price">{formatPrice(pair.price)}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Pairings initial={data.pairings} />
 
       <section className={later('section testimonials-section')} id="testimonials">
         <div className="container">
@@ -229,40 +286,7 @@ export default function Home({ data }) {
         </div>
       </section>
 
-      <section className={later('newsletter-section')} id="newsletter">
-        <div className="container newsletter-inner">
-          <div>
-            <p className="eyebrow">Studio notes</p>
-            <h2>First look at each glaze run</h2>
-            <p className="muted">
-              One short letter a month: what came out of the kiln, what is nearly gone, and occasional seconds at
-              studio prices.
-            </p>
-          </div>
-          <form className="newsletter-form" onSubmit={handleNewsletter}>
-            <label htmlFor="newsletter-email">Email address</label>
-            <div className="newsletter-row">
-              <input
-                id="newsletter-email"
-                data-testid="newsletter-email"
-                type="email"
-                name="email"
-                placeholder="you@example.com"
-                autocomplete="email"
-                value={emailDraft}
-                onFocus={warmUpSearch}
-                onInput={(event) => setEmailDraft(event.target.value)}
-              />
-              <button type="submit" className="btn btn-clay" data-testid="newsletter-submit" disabled={newsletterState === 'loading'}>
-                {newsletterState === 'loading' ? 'Joining…' : 'Join the list'}
-              </button>
-            </div>
-            <p className="newsletter-message" data-testid="newsletter-message" role="status">
-              {newsletterMessage || 'No spam. Unsubscribe whenever you like.'}
-            </p>
-          </form>
-        </div>
-      </section>
+      <Newsletter />
     </div>
   );
 }

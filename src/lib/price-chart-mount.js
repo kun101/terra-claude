@@ -1,4 +1,5 @@
-import { drawPriceChart } from './price-chart-static.js';
+import { whenIdle } from './idle.js';
+import { drawPriceChart, measurePriceChart } from './price-chart-static.js';
 
 const POINTER_EVENTS = ['pointerenter', 'pointermove', 'pointerdown', 'click'];
 
@@ -13,9 +14,24 @@ export function mountPriceChart(canvas, history) {
   let pending = null;
 
   const redraw = () => {
-    if (!loading && !drawPriceChart(canvas, history)) activate();
+    if (!removed && !loading && !drawPriceChart(canvas, history)) activate();
   };
-  const resizes = new ResizeObserver(redraw);
+
+  // The first drawing is split over two idle moments, so that it is never part of a frame that answers a tap.
+  let drawn = false;
+  let waiting = false;
+  const resizes = new ResizeObserver(() => {
+    if (drawn) redraw();
+    if (waiting) return;
+    waiting = true;
+    whenIdle(() => {
+      measurePriceChart(canvas, history);
+      whenIdle(() => {
+        drawn = true;
+        redraw();
+      });
+    });
+  });
 
   const onPointer = (event) => {
     // Keeps the latest position, but a click (on a legend entry) must not be lost to a later move.
@@ -39,6 +55,7 @@ export function mountPriceChart(canvas, history) {
     loading.catch(() => {
       // Offline, for example: the drawing stays, and the next contact tries again.
       loading = null;
+      if (!removed) drawPriceChart(canvas, history);
     });
   }
 

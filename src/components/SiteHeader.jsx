@@ -1,14 +1,25 @@
 import logo from '../logo-128.avif?inline';
-import { useStore } from '../context/StoreContext.jsx';
+import { useCart } from '../context/StoreContext.jsx';
 import { Link, NavLink } from '../lib/router.jsx';
 
 // The server puts the logo (0.7 KB) into the HTML. Hydration leaves the attribute alone; the client bundle only needs
 // the URL.
 const LOGO = import.meta.env.SSR ? logo : '/images/opt/logo-128.avif';
 
-export default function SiteHeader() {
-  const { cartCount } = useStore();
+function CartLink() {
+  const { cartCount } = useCart();
+  return (
+    <Link to="/cart" className="cart-link" data-testid="cart-link" aria-label={`Cart, ${cartCount} items`}>
+      <i className="fa-solid fa-bag-shopping" aria-hidden="true" />
+      <span>Basket</span>
+      <span className="cart-count" data-testid="cart-count">
+        {cartCount}
+      </span>
+    </Link>
+  );
+}
 
+export default function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header-inner">
@@ -41,13 +52,7 @@ export default function SiteHeader() {
         </nav>
 
         <div className="header-actions">
-          <Link to="/cart" className="cart-link" data-testid="cart-link" aria-label={`Cart, ${cartCount} items`}>
-            <i className="fa-solid fa-bag-shopping" aria-hidden="true" />
-            <span>Basket</span>
-            <span className="cart-count" data-testid="cart-count">
-              {cartCount}
-            </span>
-          </Link>
+          <CartLink />
         </div>
       </div>
     </header>

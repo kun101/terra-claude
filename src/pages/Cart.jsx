@@ -1,11 +1,11 @@
 import { useState } from 'preact/hooks';
 import { ProductPicture } from '../components/Picture.jsx';
-import { useStore } from '../context/StoreContext.jsx';
+import { useCart } from '../context/StoreContext.jsx';
 import { formatPrice, readQuantity } from '../lib/format.js';
 import { Link } from '../lib/router.jsx';
 
 export default function Cart() {
-  const { cart, cartSubtotal, updateQuantity, removeItem, clearCart } = useStore();
+  const { cart, cartSubtotal, updateQuantity, removeItem, clearCart } = useCart();
   const [promoInput, setPromoInput] = useState('');
   const [promoState, setPromoState] = useState('idle');
   const [promoMessage, setPromoMessage] = useState('');

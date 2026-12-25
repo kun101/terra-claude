@@ -1,11 +1,11 @@
-import { useStore } from '../context/StoreContext.jsx';
+import { usePromo } from '../context/StoreContext.jsx';
 
 const PROMO_TEXT = 'Free studio shipping over $75 · Use code TERRA10 for 10% off your first order';
 
 // Part of the server-rendered page. When it was dismissed on an earlier visit, the inline script in index.html hides
 // it before first paint and the store removes it here after hydration.
 export default function PromoBanner() {
-  const { promoDismissed, dismissPromo } = useStore();
+  const { promoDismissed, dismissPromo } = usePromo();
 
   if (promoDismissed) return null;
 
