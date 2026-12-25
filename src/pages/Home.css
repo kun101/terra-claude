@@ -211,7 +211,7 @@
   gap: 20px;
   padding: 16px 4px;
   border-bottom: 1px solid #d4d8c8;
-  font-family: "Kiln Serif", "Kiln Serif Fallback", Georgia, serif;
+  font-family: "Kiln Serif", "Kiln Serif Complete", "Kiln Serif Fallback", Georgia, serif;
   font-size: 19px;
 }
 
@@ -220,7 +220,7 @@
 }
 
 .pairing-price {
-  font-family: "Kiln Sans", "Kiln Sans Fallback", sans-serif;
+  font-family: "Kiln Sans", "Kiln Sans Complete", "Kiln Sans Fallback", sans-serif;
   font-size: 13px;
   color: var(--muted);
 }
@@ -251,7 +251,7 @@
 
 .testimonials blockquote {
   margin: 0 0 22px;
-  font-family: "Kiln Serif", "Kiln Serif Fallback", Georgia, serif;
+  font-family: "Kiln Serif", "Kiln Serif Complete", "Kiln Serif Fallback", Georgia, serif;
   font-size: 16.5px;
   line-height: 1.5;
   color: var(--ink-soft);

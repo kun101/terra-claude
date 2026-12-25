@@ -1,22 +1,5 @@
 /* Generated font files: see tools/generate-fonts.sh. */
 
-/* Complete fonts, only fetched when a page needs a character outside the subsets below. */
-@font-face {
-  font-family: "Kiln Sans";
-  src: url("./fonts/inter-regular-full.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Kiln Serif";
-  src: url("./fonts/lora-bold-full.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 @font-face {
   font-family: "Kiln Sans";
   src: url("./fonts/inter-regular.woff2") format("woff2");
@@ -33,6 +16,29 @@
   font-style: normal;
   font-display: swap;
   unicode-range: U+20, U+24, U+26, U+2C-2E, U+30-39, U+3B, U+41-50, U+52-54, U+56, U+57, U+61-7A, U+2014, U+2026;
+}
+
+/*
+ * Complete fonts, only fetched when a page needs a character outside the subsets above. They are families of their own,
+ * after the subset in every font-family list: as further faces of the same family they would double the time that text
+ * takes to lay out for as long as they are not loaded. The ranges are everything the subsets leave out.
+ */
+@font-face {
+  font-family: "Kiln Sans Complete";
+  src: url("./fonts/inter-regular-full.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0-1F, U+7F-9F, U+A1-A8, U+AA-B6, U+B8-D6, U+D8-E0, U+E2-2012, U+2015-2017, U+201A-201B, U+201E-2025, U+2027-2211, U+2213-10FFFF;
+}
+
+@font-face {
+  font-family: "Kiln Serif Complete";
+  src: url("./fonts/lora-bold-full.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0-1F, U+21-23, U+25, U+27-2B, U+2F, U+3A, U+3C-40, U+51, U+55, U+58-60, U+7B-2013, U+2015-2025, U+2027-10FFFF;
 }
 
 /* System fonts scaled to the web fonts' metrics so that text does not move when the web fonts arrive. */
