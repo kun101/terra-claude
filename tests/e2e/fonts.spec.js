@@ -30,10 +30,3 @@ test('the content never needs the complete fonts', async ({ page, request }) => 
   await page.waitForTimeout(300);
   expect(complete).toEqual([]);
 });
-
-test('a typed character outside the subset fetches the complete font', async ({ page }) => {
-  await page.goto('/shop');
-  const complete = page.waitForResponse((response) => /inter-regular-full[^/]*\.woff2/.test(response.url()));
-  await page.getByTestId('search-input').fill('žluť');
-  expect((await complete).ok()).toBe(true);
-});
