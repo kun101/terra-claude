@@ -40,7 +40,7 @@ export default function Product({ data }) {
 
 // Each interactive part is a component of its own, so that using it does not render the rest of the page.
 
-function ProductInfo({ detail }) {
+const ProductInfo = memo(function ProductInfo({ detail }) {
   const { addToCart } = useCart();
   const [selectedSize, setSelectedSize] = useState('S');
   const [quantity, setQuantity] = useState(1);
@@ -172,9 +172,9 @@ function ProductInfo({ detail }) {
       </dl>
     </div>
   );
-}
+});
 
-function PriceHistory({ history }) {
+const PriceHistory = memo(function PriceHistory({ history }) {
   const canvasRef = useRef(null);
   const prices = history.map((point) => point.price);
   const lowPrice = Math.min(...prices);
@@ -209,7 +209,7 @@ function PriceHistory({ history }) {
       </div>
     </section>
   );
-}
+});
 
 /** Dates are formatted for the visitor's clock and time zone once `now` is known; until then, for the server's. */
 const Review = memo(({ review, now }) => {
@@ -237,7 +237,7 @@ const Review = memo(({ review, now }) => {
 const REVIEWS_PER_FRAME = 8;
 
 /** The page data only carries the first reviews; the rest come from the product API. */
-function Reviews({ detail }) {
+const Reviews = memo(function Reviews({ detail }) {
   const [now, setNow] = useState(null);
   const [reviews, setReviews] = useState(detail.reviews);
   const [showAllReviews, setShowAllReviews] = useState(false);
@@ -300,7 +300,7 @@ function Reviews({ detail }) {
       )}
     </section>
   );
-}
+});
 
 function ProductDetail({ detail }) {
   return (

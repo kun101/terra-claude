@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { CollectionPicture } from '../components/Picture.jsx';
 import ProductCard from '../components/ProductCard.jsx';
+import { bySlug } from '../lib/format.js';
 import { later } from '../lib/later.js';
 import { Link, useRouter } from '../lib/router.jsx';
 import { useSearch } from '../lib/use-search.js';
@@ -17,9 +18,9 @@ const SORTS = {
   featured: (a, b) =>
     (b.featured ? 1 : 0) - (a.featured ? 1 : 0) ||
     (a.featuredRank ?? 999) - (b.featuredRank ?? 999) ||
-    a.slug.localeCompare(b.slug),
-  'price-asc': (a, b) => a.price - b.price || a.slug.localeCompare(b.slug),
-  'price-desc': (a, b) => b.price - a.price || a.slug.localeCompare(b.slug),
+    bySlug(a, b),
+  'price-asc': (a, b) => a.price - b.price || bySlug(a, b),
+  'price-desc': (a, b) => b.price - a.price || bySlug(a, b),
   // Ties keep their search relevance order.
   rating: (a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount,
 };
@@ -46,8 +47,8 @@ export default function Shop({ data }) {
 
   const rows = useMemo(() => {
     if (!results) return products.slice().sort((a, b) => a.relevance - b.relevance);
-    const bySlug = new Map(products.map((product) => [product.slug, product]));
-    return results.slugs.map((slug) => bySlug.get(slug));
+    const found = new Map(products.map((product) => [product.slug, product]));
+    return results.slugs.map((slug) => found.get(slug));
   }, [products, results]);
 
   const visible = useMemo(

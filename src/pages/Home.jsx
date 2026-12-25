@@ -39,7 +39,7 @@ const Slide = memo(({ slide }) => (
   </article>
 ));
 
-function Carousel({ slides }) {
+const Carousel = memo(function Carousel({ slides }) {
   const [carouselIndex, setCarouselIndex] = useCarousel();
   const carouselRef = useRef(null);
 
@@ -108,10 +108,10 @@ function Carousel({ slides }) {
       </div>
     </section>
   );
-}
+});
 
 /** The pairings follow whatever is typed into the newsletter field. */
-function Pairings({ initial }) {
+const Pairings = memo(function Pairings({ initial }) {
   const [emailDraft] = useNewsletterDraft();
   const [search] = useSearch(emailDraft !== '');
   const pairings = useMemo(
@@ -143,9 +143,9 @@ function Pairings({ initial }) {
       </div>
     </section>
   );
-}
+});
 
-function Newsletter() {
+const Newsletter = memo(function Newsletter() {
   const [emailDraft, setEmailDraft] = useNewsletterDraft();
   const [newsletterState, setNewsletterState] = useState('idle');
   const [newsletterMessage, setNewsletterMessage] = useState('');
@@ -206,7 +206,7 @@ function Newsletter() {
       </div>
     </section>
   );
-}
+});
 
 export default function Home({ data }) {
   const { slides, newArrivals, testimonials } = data;

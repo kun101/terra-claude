@@ -2,6 +2,7 @@ import { hydrate, render } from 'preact';
 import App from './App.jsx';
 import { layOutLater } from './lib/later.js';
 import { loadData, loadPage, stylesAreInline } from './lib/loaders.js';
+import { hydrateInSteps, nextTask } from './lib/memo.js';
 import { matchRoute } from './lib/routes.js';
 import './fonts.css';
 import './base.css';
@@ -24,25 +25,32 @@ if (import.meta.env.DEV) {
   loadPage(route.page).then(async (Page) => {
     // Analytics has to be in place before anything can navigate or fill the basket.
     await window.analyticsReady;
-    const typed = [...root.querySelectorAll('input, select')]
-      .filter((field) => field.value !== (field.defaultValue ?? field.options[0].value))
-      .map((field) => [field, field.value]);
+    // Not in the task that has just run all the modules.
+    await nextTask();
+    const data = JSON.parse(document.getElementById('page-data').textContent);
 
-    hydrate(app(Page, JSON.parse(document.getElementById('page-data').textContent)), root);
+    // What the visitor has typed or chosen; the first render after hydration would reset it.
+    const typed = new Map();
+    const rememberInput = () => {
+      for (const field of root.querySelectorAll('input, select')) {
+        if (field.value !== (field.defaultValue ?? field.options[0].value)) typed.set(field, field.value);
+      }
+    };
+    await hydrateInSteps(() => hydrate(app(Page, data), root), rememberInput);
+    rememberInput();
 
     // Replay what the visitor did while the page was still static, letting each step render before the next.
-    const rendered = () => new Promise((resolve) => setTimeout(resolve));
     removeEventListener('click', earlyClicks.listener, true);
     for (const [field, value] of typed) {
       field.value = value;
       field.dispatchEvent(new Event(field.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }));
     }
     for (const button of earlyClicks) {
-      await rendered();
+      await nextTask();
       button.click();
     }
     // In a task of its own: this runs every load listener right away.
-    await rendered();
+    await nextTask();
     window.allowLoadEvent();
     await layOutLater();
   });

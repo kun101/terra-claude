@@ -1,5 +1,6 @@
 import logo from '../logo-128.avif?inline';
 import { useCart } from '../context/StoreContext.jsx';
+import { memo } from '../lib/memo.js';
 import { Link, NavLink } from '../lib/router.jsx';
 
 // The server puts the logo (0.7 KB) into the HTML. Hydration leaves the attribute alone; the client bundle only needs
@@ -19,7 +20,7 @@ function CartLink() {
   );
 }
 
-export default function SiteHeader() {
+const SiteHeader = memo(function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header-inner">
@@ -57,4 +58,6 @@ export default function SiteHeader() {
       </div>
     </header>
   );
-}
+});
+
+export default SiteHeader;
