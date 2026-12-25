@@ -6,6 +6,7 @@ import { useCart } from '../context/StoreContext.jsx';
 import { formatPrice, readQuantity } from '../lib/format.js';
 import { daysBetween, formatDay, parseDay, timeAgo } from '../lib/dates.js';
 import { fetchOnce } from '../lib/loaders.js';
+import { whenIdle } from '../lib/idle.js';
 import { later } from '../lib/later.js';
 import { memo } from '../lib/memo.js';
 import { useNearViewport } from '../lib/near-viewport.js';
@@ -66,15 +67,9 @@ const ProductInfo = memo(function ProductInfo({ detail }) {
       quantity,
     });
 
-    if (window.__tkAnalytics) {
-      window.__tkAnalytics.track('add_to_cart', {
-        slug: detail.slug,
-        name: detail.name,
-        size: selectedSize,
-        quantity,
-        price: unitPrice,
-      });
-    }
+    // Sending takes a few milliseconds, so the page answers first.
+    const details = { slug: detail.slug, name: detail.name, size: selectedSize, quantity, price: unitPrice };
+    whenIdle(() => window.__tkAnalytics?.track('add_to_cart', details));
     setFlash(`Added ${quantity} × ${detail.name} (${selectedSize}) to your basket.`);
   };
 
