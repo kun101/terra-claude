@@ -4,6 +4,8 @@
 // titles and openings. The index (built by server/search-index.js) stores each distinct text once, so a query
 // compares against each text once and the per-review work is an array lookup.
 
+import { bySlug } from './format.js';
+
 export function levenshtein(a, b) {
   if (a === b) return 0;
   const m = a.length;
@@ -88,7 +90,7 @@ function correctionFor(vocabulary, query) {
   return best ? { suggestion: `Did you mean “${best}”?`, corrected: best } : none;
 }
 
-const byScore = (a, b) => b.score - a.score || a.slug.localeCompare(b.slug);
+const byScore = (a, b) => b.score - a.score || bySlug(a, b);
 
 /** Slugs matching `rawQuery`, best first. An empty query matches everything. */
 export function searchCatalog(index, rawQuery) {

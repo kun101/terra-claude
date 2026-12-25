@@ -1,7 +1,8 @@
 import { later } from '../lib/later.js';
+import { memo } from '../lib/memo.js';
 import { Link } from '../lib/router.jsx';
 
-export default function SiteFooter() {
+const SiteFooter = memo(function SiteFooter() {
   return (
     <footer className={later('site-footer')}>
       <div className="site-footer-inner">
@@ -52,4 +53,6 @@ export default function SiteFooter() {
       </div>
     </footer>
   );
-}
+});
+
+export default SiteFooter;
