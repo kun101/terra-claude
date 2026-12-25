@@ -1,5 +1,5 @@
 // Draws the price history exactly as Chart.js does with the options in price-chart.js, in a fraction of the time and
-// size. Chart.js itself is only loaded when somebody points at the chart (see useChart in Product.jsx).
+// size. Chart.js itself is only loaded when somebody points at the chart.
 
 const FONT = "normal 12px 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif";
 const LINE_HEIGHT = 14.4;
@@ -60,23 +60,41 @@ function traceCurve(ctx, points, area) {
   }
 }
 
+const DEMANDS = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+const measured = new WeakMap();
+
+/** Label sizes, measured once per history. The first time, that takes about as long as the drawing itself. */
+export function measurePriceChart(canvas, history) {
+  if (!measured.has(history)) {
+    const ctx = canvas.getContext('2d');
+    ctx.font = FONT;
+    const widthOf = (text) => ctx.measureText(text).width;
+    const widest = (texts) => Math.max(...texts.map(widthOf));
+    const months = history.map((point) => point.label);
+    const prices = priceTicks(history.map((point) => point.price));
+    measured.set(history, {
+      months,
+      prices,
+      monthWidth: widest(months),
+      priceWidth: widest(prices.map((price) => `$${price}`)),
+      demandWidth: widest(DEMANDS.map(String)),
+      legendWidths: [widthOf(PRICE.label), widthOf(DEMAND.label)],
+    });
+  }
+  return measured.get(history);
+}
+
 /** Returns false, without drawing, for sizes that need Chart.js' full layout. */
 export function drawPriceChart(canvas, history) {
   const { width, height } = canvas.getBoundingClientRect();
   const ratio = window.devicePixelRatio || 1;
   const ctx = canvas.getContext('2d');
   ctx.font = FONT;
-  const widthOf = (text) => ctx.measureText(text).width;
-  const widest = (texts) => Math.max(...texts.map(widthOf));
-
-  const months = history.map((point) => point.label);
-  const prices = priceTicks(history.map((point) => point.price));
-  const demands = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
-  const left = widest(prices.map((price) => `$${price}`)) + TICK + 2 * TICK_PADDING;
-  const right = width - widest(demands.map(String)) - TICK - 2 * TICK_PADDING;
-  const monthWidth = widest(months);
+  const { months, prices, monthWidth, priceWidth, demandWidth, legendWidths } = measurePriceChart(canvas, history);
+  const left = priceWidth + TICK + 2 * TICK_PADDING;
+  const right = width - demandWidth - TICK - 2 * TICK_PADDING;
   const spacing = (right - left) / (months.length - 1);
-  const legend = [PRICE, DEMAND].map((item) => ({ ...item, width: 18 + widthOf(item.label) }));
+  const legend = [PRICE, DEMAND].map((item, index) => ({ ...item, width: 18 + legendWidths[index] }));
   const legendWidth = legend[0].width + legend[1].width + 2 * LEGEND_PADDING;
 
   // Month labels are either flat or, when there is no room, at 50 degrees.
@@ -157,7 +175,7 @@ export function drawPriceChart(canvas, history) {
   line(borderColor, crisp(left), edge(area.top, -1), crisp(left), edge(area.bottom, 1));
   for (const price of prices) label(`$${price}`, 'right', left - TICK - TICK_PADDING, priceY(price));
   line(borderColor, crisp(right), edge(area.top, -1), crisp(right), edge(area.bottom, 1));
-  for (const demand of demands) label(String(demand), 'left', right + TICK + TICK_PADDING, demandY(demand));
+  for (const demand of DEMANDS) label(String(demand), 'left', right + TICK + TICK_PADDING, demandY(demand));
 
   const curve = ({ border }, points, dash) => {
     ctx.lineWidth = 2;

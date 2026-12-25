@@ -1,34 +1,15 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import { CollectionPicture, ProductPicture, RoomPicture } from '../components/Picture.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import Stars from '../components/Stars.jsx';
-import { useStore } from '../context/StoreContext.jsx';
+import { useCart } from '../context/StoreContext.jsx';
 import { formatPrice, readQuantity } from '../lib/format.js';
 import { daysBetween, formatDay, parseDay, timeAgo } from '../lib/dates.js';
 import { fetchOnce } from '../lib/loaders.js';
 import { later } from '../lib/later.js';
+import { memo } from '../lib/memo.js';
+import { useNearViewport } from '../lib/near-viewport.js';
 import { Link } from '../lib/router.jsx';
-
-/** Calls `callback` once, when the element is within `margin` of the viewport. */
-function useNearViewport(ref, margin, callback) {
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return callback();
-    let cleanup;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        cleanup = callback();
-      },
-      { rootMargin: `${margin}px 0px` },
-    );
-    observer.observe(ref.current);
-    return () => {
-      observer.disconnect();
-      cleanup?.();
-    };
-  }, []);
-}
 
 export default function Product({ data }) {
   if (!data) {
@@ -57,67 +38,16 @@ export default function Product({ data }) {
   return <ProductDetail detail={data} />;
 }
 
-/** The page data only carries the first reviews; the rest come from the product API. */
-function useReviews(detail) {
-  const [now, setNow] = useState(null);
-  const [all, setAll] = useState(null);
+// Each interactive part is a component of its own, so that using it does not render the rest of the page.
 
-  // The server's ages use its own clock and time zone, so they are refreshed with the visitor's.
-  useEffect(() => setNow(new Date()), []);
-
-  const loadAll = useCallback(() => {
-    fetchOnce(`/api/products/${encodeURIComponent(detail.slug)}`).then(
-      (product) => setAll(product.reviews),
-      () => {},
-    );
-  }, [detail]);
-
-  const reviews = useMemo(() => {
-    if (!now) return detail.reviews;
-    return (all || detail.reviews).map((review) => {
-      const date = parseDay(review.date);
-      return {
-        ...review,
-        formattedDate: formatDay(date),
-        age: timeAgo(date, now),
-        daysOwned: daysBetween(date, now),
-      };
-    });
-  }, [detail, all, now]);
-
-  return [reviews, loadAll];
-}
-
-function ProductDetail({ detail }) {
-  const { addToCart } = useStore();
+function ProductInfo({ detail }) {
+  const { addToCart } = useCart();
   const [selectedSize, setSelectedSize] = useState('S');
   const [quantity, setQuantity] = useState(1);
-  const [showAllReviews, setShowAllReviews] = useState(false);
   const [flash, setFlash] = useState('');
-  const [reviews, loadAllReviews] = useReviews(detail);
-  const canvasRef = useRef(null);
-  const reviewsRef = useRef(null);
-
-  // The chart sits far below the fold, so its code is only fetched when it is about to be seen.
-  useNearViewport(canvasRef, 400, () => {
-    let active = true;
-    let unmount = null;
-    import('../lib/price-chart-mount.js').then(({ mountPriceChart }) => {
-      if (active) unmount = mountPriceChart(canvasRef.current, detail.priceHistory);
-    });
-    return () => {
-      active = false;
-      unmount?.();
-    };
-  });
-  useNearViewport(reviewsRef, 800, loadAllReviews);
 
   const sizeInfo = detail.sizes.find((size) => size.code === selectedSize) || detail.sizes[0];
   const unitPrice = detail.price + sizeInfo.priceDelta;
-  const visibleReviews = showAllReviews ? reviews : reviews.slice(0, 5);
-  const historyPrices = detail.priceHistory.map((point) => point.price);
-  const lowPrice = Math.min(...historyPrices);
-  const highPrice = Math.max(...historyPrices);
 
   const handleSize = (code) => {
     setSelectedSize(code);
@@ -148,11 +78,230 @@ function ProductDetail({ detail }) {
     setFlash(`Added ${quantity} × ${detail.name} (${selectedSize}) to your basket.`);
   };
 
+  return (
+    <div className={later('product-info')}>
+      <p className="eyebrow">
+        {detail.badge} · {detail.sku}
+      </p>
+      <h1 data-testid="product-title">{detail.name}</h1>
+      <div className="rating-row">
+        <span className="rating-value" data-testid="rating-average">
+          {detail.rating.toFixed(1)}
+        </span>
+        <Stars rating={detail.rating} />
+        <span className="rating-count">{detail.reviewCount} reviews</span>
+      </div>
+      <p className="product-price" data-testid="product-price">
+        {formatPrice(unitPrice)}
+        {detail.compareAtPrice ? <s>{formatPrice(detail.compareAtPrice)}</s> : null}
+      </p>
+      <p className="edition-line" data-testid="edition-sold">
+        Batch {detail.edition.batch} · {detail.edition.sold} of {detail.edition.total} sold
+      </p>
+      <div className="edition-meter" aria-hidden="true">
+        <span style={{ width: `${Math.round((detail.edition.sold / detail.edition.total) * 100)}%` }} />
+      </div>
+
+      <p className="product-description">{detail.description}</p>
+      <p className="product-materials">
+        {detail.materials.clay} · {detail.materials.glaze} · {detail.materials.finish}
+      </p>
+
+      <div className="size-selector">
+        <div className="size-label-row">
+          <span>Size</span>
+          <span className="muted">{sizeInfo.label}</span>
+        </div>
+        <div className="size-options">
+          {detail.sizes.map((size) => (
+            <button
+              key={size.code}
+              type="button"
+              className={`size-option${selectedSize === size.code ? ' selected' : ''}`}
+              data-testid={`size-${size.code}`}
+              aria-pressed={selectedSize === size.code}
+              onClick={() => handleSize(size.code)}
+            >
+              <strong>{size.code}</strong>
+              <span>{size.priceDelta ? `+${formatPrice(size.priceDelta)}` : 'base'}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="buy-row">
+        <label className="quantity-field" htmlFor="quantity">
+          Qty
+          <input
+            id="quantity"
+            data-testid="quantity-input"
+            type="number"
+            min="1"
+            max="99"
+            value={quantity}
+            onInput={(event) => setQuantity(readQuantity(event.currentTarget))}
+          />
+        </label>
+        <button type="button" className="btn btn-clay add-to-cart" data-testid="add-to-cart" onClick={handleAddToCart}>
+          Add to basket — {formatPrice(unitPrice * quantity)}
+        </button>
+      </div>
+      <p className="buy-note" role="status">
+        {flash || 'Ships within 3–5 days · Free studio shipping over $75'}
+      </p>
+
+      <dl className="spec-list">
+        <div>
+          <dt>Dimensions</dt>
+          <dd>
+            {detail.attributes.heightCm} × {detail.attributes.widthCm} cm
+          </dd>
+        </div>
+        <div>
+          <dt>Weight</dt>
+          <dd>{detail.attributes.weightKg} kg</dd>
+        </div>
+        <div>
+          <dt>Care</dt>
+          <dd>{detail.attributes.dishwasherSafe ? 'Dishwasher safe' : 'Hand wash'}</dd>
+        </div>
+        <div>
+          <dt>Edition</dt>
+          <dd>Batch of {detail.edition.total}</dd>
+        </div>
+      </dl>
+    </div>
+  );
+}
+
+function PriceHistory({ history }) {
+  const canvasRef = useRef(null);
+  const prices = history.map((point) => point.price);
+  const lowPrice = Math.min(...prices);
+  const highPrice = Math.max(...prices);
+
+  // The chart sits far below the fold, so its code is only fetched when it is about to be seen.
+  useNearViewport(canvasRef, 400, () => {
+    let active = true;
+    let unmount = null;
+    import('../lib/price-chart-mount.js').then(({ mountPriceChart }) => {
+      if (active) unmount = mountPriceChart(canvasRef.current, history);
+    });
+    return () => {
+      active = false;
+      unmount?.();
+    };
+  });
+
+  return (
+    <section className={later('chart-section')}>
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">Past twelve months</p>
+          <h2>Price &amp; demand history</h2>
+        </div>
+        <p className="chart-note">
+          Range {formatPrice(lowPrice)} – {formatPrice(highPrice)}
+        </p>
+      </div>
+      <div className="chart-card" data-testid="price-chart">
+        <canvas ref={canvasRef} height="280" />
+      </div>
+    </section>
+  );
+}
+
+/** Dates are formatted for the visitor's clock and time zone once `now` is known; until then, for the server's. */
+const Review = memo(({ review, now }) => {
+  const date = now && parseDay(review.date);
+  return (
+    <article className="review-item" data-testid="review-item">
+      <header>
+        <h3 className="review-title">{review.title}</h3>
+        <Stars rating={review.rating} label={false} />
+      </header>
+      <p className="review-body">{review.body}</p>
+      <footer>
+        <strong>{review.author}</strong>
+        <span>{review.location}</span>
+        <span>{date ? formatDay(date) : review.formattedDate}</span>
+        <span>{date ? timeAgo(date, now) : review.age}</span>
+        <span>{review.size}</span>
+        <span>used for {date ? daysBetween(date, now) : review.daysOwned} days</span>
+        <span>{review.helpful} found this helpful</span>
+      </footer>
+    </article>
+  );
+});
+
+const REVIEWS_PER_FRAME = 8;
+
+/** The page data only carries the first reviews; the rest come from the product API. */
+function Reviews({ detail }) {
+  const [now, setNow] = useState(null);
+  const [reviews, setReviews] = useState(detail.reviews);
+  const [showAllReviews, setShowAllReviews] = useState(false);
+  const [shown, setShown] = useState(detail.reviews.length);
+  const reviewsRef = useRef(null);
+  const visibleReviews = reviews.slice(0, shown);
+
+  // The server's ages use its own clock and time zone, so they are refreshed with the visitor's.
+  useEffect(() => setNow(new Date()), []);
+
+  const loadAllReviews = useCallback(() => {
+    fetchOnce(`/api/products/${encodeURIComponent(detail.slug)}`).then(
+      (product) => setReviews([...detail.reviews, ...product.reviews.slice(detail.reviews.length)]),
+      () => {},
+    );
+  }, [detail]);
+  // Early enough that the button below them never has to wait, but not before the visitor scrolls.
+  useNearViewport(reviewsRef, 1400, loadAllReviews);
+
+  // The full set is added over a few frames, so that the page keeps responding meanwhile.
+  useEffect(() => {
+    if (!showAllReviews || shown >= reviews.length) return undefined;
+    const frame = requestAnimationFrame(() => setShown(shown + REVIEWS_PER_FRAME));
+    return () => cancelAnimationFrame(frame);
+  }, [showAllReviews, shown, reviews]);
+
   const handleShowAll = () => {
     loadAllReviews();
     setShowAllReviews(true);
   };
 
+  return (
+    <section className={later('reviews-section')} ref={reviewsRef}>
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">Studio notes from owners</p>
+          <h2>
+            Reviews <span className="review-total">({detail.reviewTotal})</span>
+          </h2>
+        </div>
+        <div className="review-summary">
+          <Stars rating={detail.rating} />
+          <span>{detail.rating.toFixed(1)} average</span>
+        </div>
+      </div>
+
+      <div className="review-list">
+        {visibleReviews.map((review) => (
+          <Review key={review.id} review={review} now={now} />
+        ))}
+      </div>
+
+      {!showAllReviews ? (
+        <button type="button" className="btn btn-outline" data-testid="show-all-reviews" onClick={handleShowAll}>
+          Show all {detail.reviewTotal} reviews
+        </button>
+      ) : (
+        <p className="reviews-expanded">Showing all {detail.reviewTotal} reviews for this piece.</p>
+      )}
+    </section>
+  );
+}
+
+function ProductDetail({ detail }) {
   return (
     <div className="product-page">
       <div className="container">
@@ -214,114 +363,10 @@ function ProductDetail({ detail }) {
             </div>
           </div>
 
-          <div className={later('product-info')}>
-            <p className="eyebrow">
-              {detail.badge} · {detail.sku}
-            </p>
-            <h1 data-testid="product-title">{detail.name}</h1>
-            <div className="rating-row">
-              <span className="rating-value" data-testid="rating-average">
-                {detail.rating.toFixed(1)}
-              </span>
-              <Stars rating={detail.rating} />
-              <span className="rating-count">{detail.reviewCount} reviews</span>
-            </div>
-            <p className="product-price" data-testid="product-price">
-              {formatPrice(unitPrice)}
-              {detail.compareAtPrice ? <s>{formatPrice(detail.compareAtPrice)}</s> : null}
-            </p>
-            <p className="edition-line" data-testid="edition-sold">
-              Batch {detail.edition.batch} · {detail.edition.sold} of {detail.edition.total} sold
-            </p>
-            <div className="edition-meter" aria-hidden="true">
-              <span style={{ width: `${Math.round((detail.edition.sold / detail.edition.total) * 100)}%` }} />
-            </div>
-
-            <p className="product-description">{detail.description}</p>
-            <p className="product-materials">
-              {detail.materials.clay} · {detail.materials.glaze} · {detail.materials.finish}
-            </p>
-
-            <div className="size-selector">
-              <div className="size-label-row">
-                <span>Size</span>
-                <span className="muted">{sizeInfo.label}</span>
-              </div>
-              <div className="size-options">
-                {detail.sizes.map((size) => (
-                  <button
-                    key={size.code}
-                    type="button"
-                    className={`size-option${selectedSize === size.code ? ' selected' : ''}`}
-                    data-testid={`size-${size.code}`}
-                    aria-pressed={selectedSize === size.code}
-                    onClick={() => handleSize(size.code)}
-                  >
-                    <strong>{size.code}</strong>
-                    <span>{size.priceDelta ? `+${formatPrice(size.priceDelta)}` : 'base'}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="buy-row">
-              <label className="quantity-field" htmlFor="quantity">
-                Qty
-                <input
-                  id="quantity"
-                  data-testid="quantity-input"
-                  type="number"
-                  min="1"
-                  max="99"
-                  value={quantity}
-                  onInput={(event) => setQuantity(readQuantity(event.currentTarget))}
-                />
-              </label>
-              <button type="button" className="btn btn-clay add-to-cart" data-testid="add-to-cart" onClick={handleAddToCart}>
-                Add to basket — {formatPrice(unitPrice * quantity)}
-              </button>
-            </div>
-            <p className="buy-note" role="status">
-              {flash || 'Ships within 3–5 days · Free studio shipping over $75'}
-            </p>
-
-            <dl className="spec-list">
-              <div>
-                <dt>Dimensions</dt>
-                <dd>
-                  {detail.attributes.heightCm} × {detail.attributes.widthCm} cm
-                </dd>
-              </div>
-              <div>
-                <dt>Weight</dt>
-                <dd>{detail.attributes.weightKg} kg</dd>
-              </div>
-              <div>
-                <dt>Care</dt>
-                <dd>{detail.attributes.dishwasherSafe ? 'Dishwasher safe' : 'Hand wash'}</dd>
-              </div>
-              <div>
-                <dt>Edition</dt>
-                <dd>Batch of {detail.edition.total}</dd>
-              </div>
-            </dl>
-          </div>
+          <ProductInfo detail={detail} />
         </div>
 
-        <section className={later('chart-section')}>
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">Past twelve months</p>
-              <h2>Price &amp; demand history</h2>
-            </div>
-            <p className="chart-note">
-              Range {formatPrice(lowPrice)} – {formatPrice(highPrice)}
-            </p>
-          </div>
-          <div className="chart-card" data-testid="price-chart">
-            <canvas ref={canvasRef} height="280" />
-          </div>
-        </section>
+        <PriceHistory history={detail.priceHistory} />
 
         <section className={later('room-section')}>
           <div className="room-copy">
@@ -345,49 +390,7 @@ function ProductDetail({ detail }) {
           />
         </section>
 
-        <section className={later('reviews-section')} ref={reviewsRef}>
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">Studio notes from owners</p>
-              <h2>
-                Reviews <span className="review-total">({detail.reviewTotal})</span>
-              </h2>
-            </div>
-            <div className="review-summary">
-              <Stars rating={detail.rating} />
-              <span>{detail.rating.toFixed(1)} average</span>
-            </div>
-          </div>
-
-          <div className="review-list">
-            {visibleReviews.map((review) => (
-              <article key={review.id} className="review-item" data-testid="review-item">
-                <header>
-                  <h3 className="review-title">{review.title}</h3>
-                  <Stars rating={review.rating} label={false} />
-                </header>
-                <p className="review-body">{review.body}</p>
-                <footer>
-                  <strong>{review.author}</strong>
-                  <span>{review.location}</span>
-                  <span>{review.formattedDate}</span>
-                  <span>{review.age}</span>
-                  <span>{review.size}</span>
-                  <span>used for {review.daysOwned} days</span>
-                  <span>{review.helpful} found this helpful</span>
-                </footer>
-              </article>
-            ))}
-          </div>
-
-          {!showAllReviews ? (
-            <button type="button" className="btn btn-outline" data-testid="show-all-reviews" onClick={handleShowAll}>
-              Show all {detail.reviewTotal} reviews
-            </button>
-          ) : (
-            <p className="reviews-expanded">Showing all {detail.reviewTotal} reviews for this piece.</p>
-          )}
-        </section>
+        <Reviews detail={detail} />
 
         <section className={later('related-section')} data-testid="related-products">
           <div className="section-heading">
