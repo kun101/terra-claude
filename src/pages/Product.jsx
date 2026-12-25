@@ -257,11 +257,12 @@ function Reviews({ detail }) {
   // Early enough that the button below them never has to wait, but not before the visitor scrolls.
   useNearViewport(reviewsRef, 1400, loadAllReviews);
 
-  // The full set is added over a few frames, so that the page keeps responding meanwhile.
+  // The full set is added over a few frames, so that the page keeps responding meanwhile. Effects already run after a
+  // frame; waiting for another one would stop in background tabs, which have none.
   useEffect(() => {
     if (!showAllReviews || shown >= reviews.length) return undefined;
-    const frame = requestAnimationFrame(() => setShown(shown + REVIEWS_PER_FRAME));
-    return () => cancelAnimationFrame(frame);
+    const timer = setTimeout(() => setShown(shown + REVIEWS_PER_FRAME));
+    return () => clearTimeout(timer);
   }, [showAllReviews, shown, reviews]);
 
   const handleShowAll = () => {
